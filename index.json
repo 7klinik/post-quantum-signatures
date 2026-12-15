@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Two-dimensional grid Winternitz OTS exact frontier: capacity min(a,b)+1, sharp diagonal, chain domination, 36-vs-30 at 144 bits (formal)",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1704-5ffa6d588499-315df5bf1a81.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/49540151389",
-      "updatedAt": "2026-12-15T14:23:37.606Z",
+      "updatedAt": "2026-12-15T14:23:44.505Z",
       "commentId": 7708535422,
       "githubAuthorId": 283516480,
       "prCreatedAt": "2026-12-14T15:08:39Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T14:23:44.505Z"
     },
     {
       "id": "pr-1708-37263ad6f1e5-a1c85871984a",
