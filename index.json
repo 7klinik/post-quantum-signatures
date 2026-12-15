@@ -13,17 +13,19 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "Deniable hash-based signatures: exact key-fiber frontier and transcript dichotomy",
-      "status": "provisional",
+      "status": "rejected",
       "points": "0",
       "impact": null,
       "dependencies": [],
       "report": "reports/pr-1717-a8579b5300bd-1008aa0885b1.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/49599959436",
-      "updatedAt": "2026-12-15T17:57:20.202Z",
+      "updatedAt": "2026-12-15T17:57:24.748Z",
       "commentId": 7721626999,
       "githubAuthorId": 283516992,
       "prCreatedAt": "2026-12-14T15:12:18Z",
-      "needsResume": true
+      "failureKind": "jury-rejection",
+      "needsResume": true,
+      "decidedAt": "2026-12-15T17:57:24.748Z"
     },
     {
       "id": "pr-1571-e71b0308b874-bdf6eeb18c1d",
