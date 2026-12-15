@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Padded signer-grinding work-shaping frontier: exact counts, padding price, support c-tau+1, unique budget optimum",
+  "claim": "Exact work-shaping frontier for a hash-based signer grinding a predicate with G good and r bad outcomes per trial (WOTS+C constant-sum, FORS+C forced-zero, or any counter predicate), attempt cap c and padding floor tau, where observable signer work is clamp(first success, tau, c) and failure work is c. For every 1<=tau<=c: failure count is exactly r^c and success+failure=(G+r)^c, so padding never changes failure; tail count #{work>w}=r^w(G+r)^(c-w) for tau<=w<c; per-value counts are r^(w-1)G(G+r)^(c-w) for tau<w<c, count(tau)+r^tau(G+r)^(c-tau)=(G+r)^c, and count(c)=r^(c-1)(G+r) when tau<c; the exact expected-work numerator is sum_{w<c} (w<tau ? (G+r)^c : r^w(G+r)^(c-w)); raising the floor t->t+1 costs exactly expNum(t+1)+r^t(G+r)^(c-t)=expNum(t)+(G+r)^c, strictly positive expected work for 1<=t<c and G>0; for G,r>0 the observable support is exactly {tau,...,c} of size c-tau+1, so zero observable-work leakage holds iff tau=c; degenerate G=0 collapses work to c and r=0 collapses it to max(tau,1); and under a support budget s the unique expected-work minimizer is tau=c-s+1, every larger floor being strictly worse. Instance G=r=1 (a one-bit FORS+C-style predicate), c=128, tau=127: failure count 1 of 2^128, support {127,128} of size 2, expected-work numerator 127*2^128+2. Signature 5-tuple in this signer model: (signature bytes unchanged by padding, verifier hashes unchanged, EIP-7623 gas unchanged and not modelled, signing hashes = observable work in [tau,c] with the exact expectation above, q_s arbitrary with per-signature failure (r/(G+r))^c); no FORS predicate is changed, the predicate is abstracted by (G,r).",
+  "novelty": "First padded/clamped observable-work law on this track: title scans of all 473 open PRs and the 300 most recent merged PRs (2026-12-16) return zero matches for pad-to, padded, clamp, shaping, smoothing or jitter, and no credited slug covers a padding floor. Unlike truncated-moment and retry-cap laws, the object is the observable-work distribution after work shaping: the exact price of each unit of leakage reduction (one fewer observable work value) is identified, the support is classified exactly including degenerate predicates, and the budget-optimal floor is proved unique. Padding is the exact dual of early-abort grinding: forced delay instead of forced stop, with a complete Pareto frontier rather than a single cap statistic.",
+  "prior_art": [
+    {
+      "reference": "pr-489 Exact Prefix-Failure Counts, Truncated First & Second Work Moments, Conditional Accepted Work, and Exponential Halving for Hash-Based Signature Grinding (merged)",
+      "relationship": "Unpadded capped grinding moments and prefix-failure counts; this result adds the padding floor tau, the clamped observable-work counts, support classification and budget-optimal floor, none of which pr-489 states."
+    },
+    {
+      "reference": "pr-373 Exact 99% and 99.9% retry caps for the lifetime-2^32 leanSig WOTS+C signer (merged)",
+      "relationship": "Concrete cap quantiles for one signer; here the cap is paired with a variable padding floor and the full leakage-versus-expected-work frontier is classified for all G,r,tau,c."
+    },
+    {
+      "reference": "pr-1404 Exact WOTS+ timing-leakage law: total chain steps reveal exactly the checksum block floor(C/w) (merged)",
+      "relationship": "Observable verifier/signer chain work as a leakage channel; this result shapes observable grinding work itself and prices each unit of support reduction exactly."
+    },
+    {
+      "reference": "pr-1479 Exact early-abort frontier for WOTS+C grinding: forced-stop digit inspection is pointwise optimal (merged)",
+      "relationship": "Forced-stop dual: early abort minimizes work per trial, padding floor maximizes work regularity; the frontier, support size and unique optimum here are the opposite shaping direction."
+    },
+    {
+      "reference": "pr-1501 Exact tail-quantile sandwich for FORS+C forced-zero grinding (merged)",
+      "relationship": "Tail quantiles of unpadded FORS+C grinding; the tail counts here are for clamped work and are packaged with per-value counts, expectation price and degenerate classification."
+    },
+    {
+      "reference": "pr-2147 Observable WOTS+ verifier work: exact optimal-guessing law, distinct-work count, zero-leakage frontier (open)",
+      "relationship": "Observable verifier work guessing; this is observable signer grinding work under an explicit padding policy, with exact counts and a unique budget optimum rather than a guessing law."
+    }
+  ],
+  "research_direction": "Signer retry/grinding distributions: observable-work shaping, padding floors, leakage-versus-expected-work frontiers.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Scanned all 473 open PR titles and 300 most recent merged PR titles on 2026-12-16 plus keyword searches for grinding/retry/memoryless/quantile/pad/clamp/shaping; generic grinding is saturated (pr-489, pr-373, pr-1501 merged) but no padding-floor work-shaping law exists. Stated the clamped-work model from scratch and proved it in core Lean with an explicit weighted outcome-sequence enumeration; verified numerically by brute force for all G,r<=3, c<=6, tau<=c."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/padded-grinding-work-shaping-frontier.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and imports []; exit code 0 in about 7 s, zero compiler output, and #print axioms Contribution.result lists only propext, Classical.choice, Quot.sound. Or run pnp check research/submissions/padded-grinding-work-shaping-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6753dba61e6b09d79a3a7fe4ec54b4faee0b9094",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unclaimed target from live open/merged PR scans, stated the exact frontier, and wrote and locally verified the core-Lean proof and independent numeric checks."
+  },
+  "limitations": "Abstract predicate model: trials are independent with fixed good/bad counts G,r, so correlated-trial grinding and early-abort digit inspection are not modelled; padding hides only the observable work value, not a transmitted counter or randomizer, and the exact price shows full zero-leakage padding (tau=c) costs the whole cap in expected work. Gas and signature bytes are unchanged by construction and are not re-derived for a concrete parameter set."
+}
