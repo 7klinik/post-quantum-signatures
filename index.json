@@ -13,13 +13,15 @@
       "evidenceKind": "formal",
       "verification": "verified",
       "title": "leanXMSS seed derivations meet leanSPHINCS hashes only at tree-0 F calls (chain steps, FORS leaves), never its PRF, T or H, under the real payloads (formal)",
-      "status": "verifying",
+      "status": "submitted",
       "points": "0",
       "impact": null,
-      "dependencies": [],
+      "dependencies": [
+        "pr-711-19fbb109ac98-3c6013c745b3"
+      ],
       "report": "reports/pr-1535-b50bd49677f0-43de26cc4f24.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/49491661298",
-      "updatedAt": "2026-12-15T08:15:02.206Z",
+      "updatedAt": "2026-12-15T08:15:06.931Z",
       "commentId": 7726496180,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-14T09:29:32Z",
