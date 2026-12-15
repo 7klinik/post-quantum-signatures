@@ -20,13 +20,30 @@
       "impactReserve": "45",
       "reserveReturned": "0",
       "reserveSettled": false,
-      "impact": null,
+      "impact": {
+        "downstream": "pr-1535-b50bd49677f0-43de26cc4f24",
+        "status": "provisional",
+        "budget": 45,
+        "band_points": 15,
+        "paid_points": "0",
+        "returned_points": "0",
+        "allocations": [
+          {
+            "band": 2,
+            "id": "pr-711-19fbb109ac98-3c6013c745b3",
+            "points": "30",
+            "reason_excerpt": "The downstream proof directly applies the earlier cross-format equality characterization to derive the 16-byte payload constraint and rewrites with its chain-pair equivalence for both chain-step and FORS-leaf cases. The remaining non-meeting clauses then use that constraint. This is substantive reuse of a scheme-specific mathematical classification, not merely an import or generic infrastructure; replacing it would require reconstructing the address-layout comparison. The downstream adds real-payload specialization and address-field arithmetic, so the records are not duplicates. The demonstrat",
+            "reason_hash": "f1cf0cecb84a96fcda0b4f1ba721099cea37d7d3ca05459c3282d72c2a657692"
+          }
+        ],
+        "reason": "Allocate two bands, totaling 30 points, from the existing 45-point downstream reserve. Return the remaining 15 points to the downstream contributor, leaving the upfront payout unchanged. The evidence shows a forward dependency supporting distinct additional conclusions, with no demonstrated circular attribution or artificial splitting. Repeated applications within this proof count as one impact assessment, not separate awards."
+      },
       "dependencies": [
         "pr-711-19fbb109ac98-3c6013c745b3"
       ],
       "report": "reports/pr-1535-b50bd49677f0-43de26cc4f24.json",
       "run": "https://github.com/MuncleUscles/post-quantum-signatures/actions/runs/49491661298",
-      "updatedAt": "2026-12-15T08:23:27.744Z",
+      "updatedAt": "2026-12-15T08:23:32.244Z",
       "commentId": 7726496180,
       "githubAuthorId": 81772833,
       "prCreatedAt": "2026-12-14T09:29:32Z",
