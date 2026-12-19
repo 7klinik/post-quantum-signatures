@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS forsLeafOfNat exact fiber frontier: FORS leaf alias iff congruent mod 1024, minimal period 1024, retraction onto 1024 leaves",
+  "claim": "Exact fiber frontier for pinned leanSPHINCS forsLeafOfNat (Statement.LeanSphincs, LeanVM b813e6792f81be77b6b6bef8baae539a0426fe48), theorem Contribution.result. A FORS instance has k = forsTreeCount = 24 trees of height a = forsTreeHeight = 10, so 1024 leaves per tree and 24576 leaves in all. Reading a number as a FORS leaf is exactly reduction modulo 1024: (forsLeafOfNat v).val = v % 1024, the identity below 1024, and forsLeafOfNat v = forsLeafOfNat w iff v and w are congruent modulo 1024. Hence 1024 is a period and the exact minimal positive period (every 0 < p < 1024 moves leaf 0), forsLeafOfNat retracts onto every ForsLeafIndex (forsLeafOfNat s.val = s, every leaf attained from below 1024), it is injective on the box [0,1024) with the sharp alias forsLeafOfNat 1024 = forsLeafOfNat 0 just outside, addition of leaf numbers wraps modulo 1024, reducing first changes nothing, and every v decomposes as v = 1024*k + (forsLeafOfNat v).val with the leaf below 1024. Signature 5-tuple: (sig_bytes unchanged at 7740, verifier_hashes unchanged, EIP-7623 gas unchanged since no bytes move, signing_hashes unchanged, q_s arbitrary since this is a property of the FORS leaf index layout, not of a signing distribution). FORS predicate: this characterizes exactly which numbers name the same FORS leaf s in each of the 24 trees; no FORS opening predicate is changed or assumed.",
+  "novelty": "Checked live 2026-12-19: full-text PR search in MuncleUscles/post-quantum-signatures for forsLeafOfNat returned zero PRs and the exact slug returned zero; 435 open PR titles and 939 merged submission slugs on research contain no forsLeafOfNat fiber law. Neighbouring work covers FORS leaf selection byte-locality and leaf-tuple censuses (open #2757/#2887/#2882, via digestForsLeaves) and the hypertree leafOfNat fiber (open #2853, a different map into TreeLeafIndex modulo 2^10 at the top layer), but none states the forsLeafOfNat congruence-iff, minimal-period, retraction and sharp-alias package for the FORS leaf space.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned definitions forsTreeCount, forsTreeHeight, ForsLeafIndex and forsLeafOfNat proved about, without changing them."
+    },
+    {
+      "reference": "FIPS 205 section 8 (FORS: k trees of height a, leaf indices s in [0, 2^a))",
+      "relationship": "Source of the FORS leaf-index space; leanSPHINCS pins k = 24 and a = 10, so 1024 leaves per tree."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #2853 (leafOfNat exact fiber)",
+      "relationship": "Nearest neighbouring fiber law: the hypertree TreeLeafIndex map leafOfNat. This result is the disjoint FORS leaf map forsLeafOfNat, which no PR mentions."
+    }
+  ],
+  "research_direction": "leanSPHINCS FORS leaf-index layout: exact fiber, period and retraction frontier of forsLeafOfNat.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned source",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Pinned forsTreeCount/forsTreeHeight/ForsLeafIndex/forsLeafOfNat definitions proved about.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission; definitions read verbatim from the pinned source on 2026-12-19."
+      }
+    ],
+    "discovery_basis": "Exact fiber frontier of an untouched pinned leanSPHINCS map (forsLeafOfNat, zero full-text PR hits), found by searching open PR titles, merged submission slugs and full-text PR search after the previous slot contribution merged, discarding touched neighbours (AddressType.word now merged, TweakFields, hashHalfForChain/upperHalfOfHash paired halves, framedMessage, leafOfNat)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-forsleafnat-exact-fiber-frontier.json",
+    "reproduce": "pnp check research/submissions/leansphincs-forsleafnat-exact-fiber-frontier.json --lean with track-pinned tools (Policy v7, LeanVM@b813e679). Imports: Statement.LeanSphincs. Selected theorem Contribution.result. The identical proof script was compiled locally with Lean 4.36.0 (--trust=0, warningAsError) against a core-Lean mock whose definitions are copied character-for-character from the pinned Statement.LeanSphincs source, with axioms exactly propext, Quot.sound; hosted preflight is the first compile against the pinned LeanVM itself."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6753dba61e6b09d79a3a7fe4ec54b4faee0b9094",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the unclaimed forsLeafOfNat target after open-title, merged-slug and full-text deduplication across Statement.LeanSphincs/LeanXmss, HashSig and OptimalOTS symbols; designed the exact fiber/period/retraction statement, wrote the Lean proof, and verified the identical proof script locally against a core-Lean mock with verbatim pinned definitions. Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Characterizes only the FORS leaf-index map forsLeafOfNat, not which leaf a digest selects (digestForsLeaves) or the opening/path verification. The wrap modulo 1024 never triggers on the honest digest path, whose 10-bit leaf values are already below 1024; the fiber law pins exactly where aliasing would occur for any other caller."
+}
