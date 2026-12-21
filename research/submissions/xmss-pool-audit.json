@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "When overlapping EthLib XMSS aggregate checks certify every individual row",
+  "claim": "PoolAudit.result proves an exact criterion for replacing individual EthLib claim-set checks with a family of pooled checks on canonically encoded entries. For each row i and claim c there must be a pool containing i in which no other row requests c. The pool may depend on both. This is equivalent to agreement of the two overall verdicts for every Boolean signature checker and every assignment of entry lists. For three rows requesting distinct singleton claims, all three pairs suffice. If two rows request the same claim and always travel together, the criterion fails.",
+  "novelty": "A single merged proof can hide a missing claim or absorb a surplus one. We characterize exactly which overlapping tests restore individual accountability. First a separating pool forces every supplied entry to belong to its own row. With that fact, separation forces every requested claim to have a local witness. Conversely, failure of separation makes toggling a single row's membership of one claim invisible to every pool under the constant true checker. The proof follows the encoded bytes through the native verifier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1211",
+      "relationship": "A coding design locates a faulty signature using pool outcomes. Our question is when native checks of pooled bytes certify all rows despite repeated claims."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1986",
+      "relationship": "Studies diagnosis with heterogeneous pool limits. This proof derives a criterion for verdict preservation from the claim-set checker itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2858",
+      "relationship": "Shows how one merged verdict can lose part boundaries. Here a whole family of overlapping checks recovers the conjunction of individual verdicts under an exact separation condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2938",
+      "relationship": "Bisection seeks the first invalid signature. This theorem concerns simultaneous validation of arbitrary rows using a fixed family of pools."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3897",
+      "relationship": "Our verifier-upgrade submission changes the checker across accepted proofs. Here a common checker acts on different groupings of arbitrary entries, with no prior acceptance assumption."
+    }
+  ],
+  "research_direction": "Correctness of batched validation schedules for EthLib leanXMSS claim-set aggregates",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/ClaimSet.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.ClaimSet",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public implementation at the policy pin predates this work.",
+        "relationship": "Supplies the model, codec and verifier. The vector indexing argument in roundTrip adapts the private EthLib round-trip proof. The coverage characterization follows the native checker."
+      }
+    ],
+    "discovery_basis": "Searched Signatures evidence and open titles for pooling, group testing, merge boundaries and fault localization. Reviewed the pinned ClaimSet source and related PR descriptions. No exhaustive external priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-pool-audit.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-pool-audit.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed the separation theorem and proof for metaremover using the EthLib source credited above. Local Lean checks used selected pinned declarations and an equivalent termination argument for the decoder. Full-library verification is pending."
+  },
+  "limitations": "Applies to canonical lists of whole entries and a fixed family of pools. The necessity direction quantifies over all checkers and uses a permissive checker as a witness. It does not characterize each fixed verifier separately, diagnose an invalid row, minimize pool count or estimate runtime. No cryptographic security claim."
+}
