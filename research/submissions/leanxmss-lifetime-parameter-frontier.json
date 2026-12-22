@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS lifetime parameter frontier: strong unforgeability at m signings iff at min m lifetime, sharp in general",
+  "claim": "Contribution.result gives the exact lifetime frontier of the pinned leanXMSS strong-unforgeability statement. For every maxSignings m, slack s and security level b, with no hypotheses: StronglyUnforgeable sufCmaScheme m s b holds iff StronglyUnforgeable sufCmaScheme (min m lifetime) s b holds, where sufCmaScheme is LeanXmss.RandomPermutationModel.sufCmaScheme and lifetime = 2^32. So the signing budget of the pinned leanXMSS game caps exactly at the tree lifetime: any budget beyond 2^32 signings is free, because the winning condition's NoLeafIndexReused requirement forces every winning transcript to have at most lifetime entries. The cap is scheme-specific and sharp in general: for every m and every s < 2^b there is a scheme (the counting scheme, whose winning condition is that at least m+1 signatures were requested) that is strongly unforgeable at m signings but not at m+1, witnessed by a deterministic adversary that wins with probability 1 at m+1 signings. Deployed corollary: LeanXmssStronglyUnforgeable (maxSignings = lifetime, slack = 2^10, 127 bits) implies StronglyUnforgeable sufCmaScheme m securitySlack 127 for every m, so the deployed statement's maxSignings = lifetime is exact and may be raised to any m at no cost in slack or bits. The hard direction is a truncated-adversary coupling: an adversary with signing budget m is simulated by one that forwards only the first lifetime signing queries and answers later ones none; the two game runs are coupled by winning-probability domination until the log exceeds lifetime entries (DominatedUntilBad), and winning runs never reach that bad event because NoLeafIndexReused plus the pigeonhole principle bound the log length by lifetime.",
+  "novelty": "First exact classification of the maxSignings parameter of the pinned leanXMSS SUF-CMA statement. The single hardest obstacle is the truncated-adversary simulation with winning-probability domination until bad: an arbitrary m-budget adversary is coupled to a lifetime-budget adversary whose runs agree until the signing log would exceed lifetime entries, and the bad event is disjoint from winning via NoLeafIndexReused and pigeonhole on Fin lifetime; neither the coupling nor the domination follows from any credited law. The protocol consumer is the deployed end statement LeanXmssStronglyUnforgeable: its maxSignings = lifetime = 2^32 is proved exact (the iff at every m, s, b), and the corollary raises the budget to any m at the same slack 2^10 and 127 bits - the parameter accounting LeanXmss.lean asserts only informally. Credited SUF-CMA neighbours are transform preservations with parameter losses and none classifies maxSignings; credited #2099 classifies only (slack, bits) dominance/vacuity for a generic scheme. Merit-rejected #2264 was generic budget monotonicity; here the reverse direction (a larger budget is free) is exactly the coupling, not monotonicity. The pigeonhole step is not a fixed-point census of any credited permutation (#62): the headline is a security-statement parameter equivalence and the transcript bound enters only to exclude the bad event from winning. Generic sharpness (counting scheme, deterministic adversary winning with probability 1 at m+1) shows the cap comes from leanXMSS's winning condition, not a generic budget law.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2099",
+      "relationship": "Credited (merged) nearest parameter neighbour: StronglyUnforgeable dominance/vacuity are exact in the (slack, bits) plane (2 per bit, vacuity iff 2^s <= q + a) for a generic scheme. It classifies slack/bits only, not maxSignings, and is not leanXMSS-specific."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2264",
+      "relationship": "Closed merit-rejected (0/0/0): SUF-CMA query-cost partition and generic parameter monotonicity, rejected as routine bookkeeping covered by #2099. Disclosed proactively: this submission uses monotonicity only for the easy direction SU(m) -> SU(min m lifetime)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/xmss-parallel-signing-transcript.json",
+      "relationship": "Credited NoLeafIndexReused neighbour: crash-safe parallel XMSS reservations imply the honest signer's real transcript never reuses a leaf index. It is a statement about honest-signer executions and their alignment with a transcript; it makes no claim about the SUF-CMA game, adversary budgets, or StronglyUnforgeable at any maxSignings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-same-message-resign.json",
+      "relationship": "Credited leanXMSS game neighbour: re-signing the same message at a leaf index keeps the SUF-CMA bound, by an exact reduction between a relaxed game (same-message re-signatures identified) and the pinned game, at the same signing budget n. It modifies the winning condition's treatment of repeated requests and keeps the budget fixed; it does not compare StronglyUnforgeable across different maxSignings values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/certchain-winning-condition-equivalence-dichotomy.json",
+      "relationship": "Credited equivalence neighbour: a certificate-chain winning condition equals the usual returned-forgery notion iff the certificate request determines the key, under injectivity hypotheses on abstract schemes. An equivalence of winning conditions for composed schemes, not a parameter equivalence for a pinned scheme."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3563",
+      "relationship": "Open unjudged neighbour (read at claim-time rescan): pinned leanXMSS signing transcript exact capacity - pairwise distinct leaf indices iff no reuse, length at most 2^32, saturation iff every leaf used. It classifies transcripts as combinatorial objects, never StronglyUnforgeable or game probabilities. Here the capacity fact is only the pigeonhole step excluding the bad event inside a probability coupling;"
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/derandomized-signing-suf-cma.json",
+      "relationship": "Credited tool neighbour: derandomized signing keeps SUF-CMA at a cost of 2 bits, coupling coin oracles until bad. The shared DominatedUntilBad tool is not the obstacle here: this submission couples an m-budget adversary to a lifetime-truncated adversary with bad := lifetime < log.length, and the new content is the truncation simulation plus exclusion of bad from winning by NoLeafIndexReused pigeonhole, yielding a budget equivalence derandomization does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-evm-blueprints/blob/research/research/submissions/pq-duty-leaf-indices-no-leaf-index-reused.json",
+      "relationship": "Credited (blueprints track) NoLeafIndexReused neighbour found at 2026-12-22 rescan: one honest signer run within 2^32 leaves meets NoLeafIndexReused and past it every leaf assignment repeats. Honest-signer execution only; no SUF-CMA game, adversary budget or StronglyUnforgeable claim. This submission is adversary-side: it couples arbitrary adversaries and classifies maxSignings of StronglyUnforgeable itself."
+    }
+  ],
+  "research_direction": "Exact lifetime frontier of pinned leanXMSS strong unforgeability: maxSignings caps at min m lifetime, sharp for general schemes, deployed statement exact.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanVM Statement.LeanXmss (pinned commit b813e679)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines the pinned leanXMSS SUF-CMA scheme sufCmaScheme, its winning condition with SigningTranscript.NoLeafIndexReused, lifetime = 2^32 and the deployed statement LeanXmssStronglyUnforgeable (maxSignings = lifetime, securitySlack = 2^10, 127 bits) whose maxSignings parameter is classified here. The lifetime frontier equivalence, the truncated-adversary coupling and the generic sharpness witness are proved in this submission, not taken from the source.",
+        "priority_evidence": "Pinned leanVM commit b813e6792f81be77b6bef8baae539a0426fe48 in the track Policy v7 toolchain."
+      }
+    ],
+    "discovery_basis": "Four-gate dedup, fresh rescan 2026-12-22: novelty index (3,213 records) per-key scan StronglyUnforgeable 16 / NoLeafIndexReused 2 / maxSignings 2 / forgeryGame 7 / signingRequestCost 9 / QueryCostAtMost 41 / DominatedUntilBad 0 - no SU(m) iff SU(min m lifetime) record; credited SUF-CMA records are transform preservations at fixed budget, #2099 classifies only (slack,bits), and the honest-signer NoLeafIndexReused capacity record (pq-duty-leaf-indices, blueprints) is distinguished in prior_art. GitHub open searches lifetime+StronglyUnforgeable, maxSignings, truncated-adversary+XMSS all return 0; open StronglyUnforgeable only #1568 (multi-key factor N); slug 404 on research; nearest open neighbours #3563/#3862/#3825 read in full and distinguished in prior_art. Closed scan: only #512/#532 already distinguished; #2264 was merit-rejected as generic budget-monotonicity bookkeeping - the present reverse direction is the opposite phenomenon (budget beyond lifetime is free for this scheme), proved by truncated-adversary coupling, not monotonicity. Corollary audit (#61/#62/#63/#64/#66): monotonicity gives only SU(m) -> SU(min m lifetime), #2099 gives (s,b) tradeoffs, transcript/honest-signer capacity gives no game coupling; the headline reverse direction needs the truncated-adversary simulation with DominatedUntilBad domination until lifetime < log.length plus the NoLeafIndexReused pigeonhole, and the counting-scheme sharpness witness - no credited law assembles it, and no fibre/census is classified. Proved in Lean 4.36.0 against the pinned Statement stack (SufCma, LeanXmss at LeanVM b813e679, VCVio de1c84d6). Further neighbours read and distinguished: certificate-chain SUF-CMA preservation, #2847 sequential budget composition, #1488 crash-safe counter front-end, #3862 generic WeightedCap law-equality, #3825 SUF/EUF same-message binding price - none couples adversaries across maxSignings budgets."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-lifetime-parameter-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leanxmss-lifetime-parameter-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ef81C58221B09FC01F0e0191b7CE8A4a33759F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact lifetime frontier of pinned leanXMSS strong unforgeability: SU(m) iff SU(min m lifetime) for all m, s, b with no hypotheses, by truncated-adversary coupling (DominatedUntilBad until the log exceeds lifetime entries, bad event excluded from winning by NoLeafIndexReused pigeonhole); generic sharpness via a counting scheme with a probability-1 deterministic adversary at m+1 signings; deployed corollary that LeanXmssStronglyUnforgeable yields SU(m) at slack 2^10 and 127 bits for every m."
+  },
+  "limitations": "The equivalence SU(m) iff SU(min m lifetime) is specific to the pinned leanXMSS scheme sufCmaScheme, whose winning condition includes NoLeafIndexReused; the sharpness half shows it fails for general schemes (the counting scheme separates every m from m+1 when s < 2^b). The statement is about the StronglyUnforgeable parameter maxSignings only: slack and security bits are unchanged (their tradeoffs are the credited #2099 territory), and no claim is made about adversaries that reuse leaf indices under a modified winning condition. The deployed corollary reads LeanXmssStronglyUnforgeable as StronglyUnforgeable sufCmaScheme lifetime securitySlack 127, which is its pinned definition."
+}
