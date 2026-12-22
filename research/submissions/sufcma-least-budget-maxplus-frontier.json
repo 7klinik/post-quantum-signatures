@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact least-budget max-plus frontier of pinned SUF-CMA query budgets: caps compose result-sensitively, summed maxima overcount",
+  "claim": "Contribution.result computes the exact least budget of oracle computations in the pinned random-permutation SUF-CMA model (Statement.SufCma, Common.QueryCostAtMost): a path's cost is the sum of its query costs, a computation's least budget the supremum of its path costs in ℕ∞. (1) Threshold: QueryCostAtMost oa cost Q iff leastBudget oa cost ≤ Q. (2) Max-plus composition: leastBudget (oa >>= k) cost = ⨆ x in the support of oa, (leastBudgetTo oa x cost + leastBudget (k x) cost) — result-sensitive, not a fixed split. (3) Strictness: under Common.SufCma.signingRequestCost over the pinned oracles plus a unit signing oracle, stages exist with composed least budget 2, first-stage 2, continuation suprema 1, so 2 < 2 + 1 (signing queries spent on opposite coin branches). Caps for reductions over the pinned game thus compose by the max-plus law; summed stage caps are an upper bound improved exactly when expensive branches differ.",
+  "novelty": "Single obstacle: path-sensitive cost semantics — path-cost decomposition for bind (every path of oa >>= k splits at a first-stage result x, costs adding), the ℕ∞ supremum algebra turning it into an equality, and attainment along reachable results. Credited #2847 gives only the forward fixed-split bound plus a no-split witness: no least budget, no threshold iff, and its bound cannot yield the max-plus equality, whose reverse direction needs the decomposition (not a two-line corollary). Consumer: reduction budget accounting over the pinned SUF-CMA game — exact composite caps by max-plus combination instead of summed caps. #3492 (expected state-potential charge), #3738 (expected leakage, Markov split), #3545 (additive RomQueryBound transformer) and #2565 (one hash family's block count) state no worst-path least-budget semantics or composition equality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2847",
+      "relationship": "Credited nearest neighbour (merged 2026-12-19): fixed-split forward composition (caps a,b compose to a+b), StronglyUnforgeable instantiation, no-fixed-split witness. No least budget, threshold iff or max-plus equality. Here: QueryCostAtMost iff leastBudget ≤ Q, max-plus equality, strictness 2<2+1; reverse direction needs the path decomposition, #2847 gives only the summed-cap bound part (3) shows untight."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3492",
+      "relationship": "Credited (merged 2026-12-21): state-only potential bounds expected weighted bad-state charge iff it bounds each query. Expectation/potential test; no path costs, least budget or composition law. Here: worst-path supremum semantics, threshold iff, max-plus composition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3738",
+      "relationship": "Open neighbour: expected/per-round-average leakage laws (Markov split). Expectation in a leakage game; no worst-path least budget, threshold iff or composition law. Here: worst-path query budgets and composition, no leakage/expectation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2264",
+      "relationship": "Merit-rejected (0 pts): per-query cost partition + parameter monotonicity, rejected as routine bookkeeping subsumed by credited parameter-order result. Rejection does not cover path-cost decomposition, supremum equality or strictness witness proved here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/merkle-signatures-from-one-time-suf-cma.json",
+      "relationship": "Representative credited SUF-CMA transform consuming QueryCostAtMost caps as hypotheses for probability bounds. No credited transform computes least budgets or cap composition equality; this is the budget semantics those hypotheses quantify over."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/optimalots-verifycostatmost-least-cost.json",
+      "relationship": "Credited least-cost dichotomy for Scheme.VerifyCostAtMost (least c, iff c≤n, uniqueness): monotone-predicate least element for one scheme's verification cost. No oracle path costs, result-sensitive budgets, bind equality or strictness. Here: least budgets of arbitrary OracleComp under QueryCostAtMost with max-plus bind equality."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3545",
+      "relationship": "Open withPost transformer: RomQueryBound moves additively (qh+v,qs) under post programs — additive upper-bound law. No least budget, threshold iff or result-sensitive equality. Here: exact max-plus equality plus strictness showing summed maxima overcount."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2565",
+      "relationship": "Open hash-call frontier: n-byte hash fits Q iff n/136+1≤Q (least budget of one hash family by block counting). No general least-budget semantics, threshold iff or composition law. Here: general path-cost theory and max-plus bind equality."
+    }
+  ],
+  "research_direction": "Exact least-budget max-plus frontier of pinned SUF-CMA query budgets: threshold iff, composition equality, strictness.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean",
+        "title": "leanVM Statement.SufCma (pinned commit b813e679)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines signingRequestCost/adversaryPermutationCost and StronglyUnforgeable budgets; threshold iff, max-plus equality and strictness are proved here, not taken from source.",
+        "priority_evidence": "Pinned leanVM commit b813e6792f81be77b6b6bef8baae539a0426fe48 in the track Policy v7 toolchain."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/RandomPermutation.lean",
+        "title": "leanVM Statement.RandomPermutation (pinned commit b813e679)",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Defines QueryCostAtMost and RandomPermutationOracles, whose exact least-budget semantics is computed here.",
+        "priority_evidence": "Pinned leanVM commit b813e6792f81be77b6b6bef8baae539a0426fe48 in the track Policy v7 toolchain."
+      }
+    ],
+    "discovery_basis": "Four-gate dedup 2026-12-21/22: credited ledger per key (QueryCostAtMost hits are transforms using it as hypothesis; nearest #2847 read in full, no least budget/threshold/max-plus); novelty index 3,213 records zero leastbudget/maxplus/pathcost; open #3738/#3545/#2565 and merged #3492 distinguished; closed #2264 rejection does not cover path-cost composition. Deduction audit: #2847 yields only summed-cap bound; reverse max-plus needs path decomposition + supremum attainment here."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sufcma-least-budget-maxplus-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sufcma-least-budget-maxplus-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5ef81C58221B09FC01F0e0191b7CE8A4a33759F4",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Four-gate dedup (nearest #2847 fixed-split composition; #3738/#3492/#2264 distinguished); proved threshold iff, max-plus equality, strictness 2<2+1 in Lean 4.36.0 over pinned Statement.SufCma/RandomPermutation via path decomposition and supremum algebra; lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound, reconstruction/render/triviality gates measured."
+  },
+  "limitations": "Worst-path semantics only (supremum of path costs; top if unbounded, 0 to unreachable results; max-plus over reachable first-stage results). No expected-cost/probability bound reproved. Threshold for finite Q, nonempty answer types (pinned specs satisfy); strictness pinned to signingRequestCost over RandomPermutationOracles + unit oracle. Sequential bind only."
+}
