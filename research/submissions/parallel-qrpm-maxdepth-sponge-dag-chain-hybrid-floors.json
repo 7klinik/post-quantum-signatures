@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Parallel-QRPM (MAXDEPTH) sponge DAG second-preimage, chain-swap hybrid, conditioned preimage, and inverse-oracle collapse floors (formal)",
+  "claim": "Proves `P.result` (0 deps, 0 self-defs in statement, Policy v7 `semantics()` 25,237 B, `IntakeProbe` 3 PolyFun + 8 QuantumFoundations + 17 VCVio decls, `truncated: false`, `fallen: 0`, 6/6 kernels PASS) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`.\n\nEstablishes six bidirectional parallel-QRPM (`MAXDEPTH`, queries `φ, φ⁻¹` on `X × C`) theorems for truncated-rate tweaked sponges `truncH eY φ tw x = (eY (φ (x, tw)).1).1` (`eY : X ≃ Y × Rest`) on ONE shared random permutation `φ ∈ Perm (X × C)`:\n\n1. **Sponge DAG Second-Preimage Master Theorem**: For `2 <= |Y|`, any `M`-node adaptive sponge DAG `(τ : Fin M ↪ C, step)` evaluated under one `φ`, and any `(d, q)`-bounded bidirectional parallel-QRPM algorithm `x(tr)` outputting `(i, ox)`:\n`Pr[ox ≠ step i (tr|_{<i}) ∧ truncH eY φ (τ i) ox = (eY (tr i).1).1] <= M.choose 3 / |Y|^2 + 4/|Y| + 16*d*q*(1/|Y| + 2/|C|)`.\n2. **Sponge Chain-Prefix Involutive Swap Hybrid**: For `eY : X ≃ Y × Rest`, `eW : Y ↪ X`, `tj ∈ C`, any `(d', Q')`-bounded game `g1 φ y` and event `ev1 φ y` invariant under swapping `ψ(eW u, tj)` with any `s₀ ∉ uO ψ y` (`|uO ψ y| <= mU`):\n`sqrt(Avg_{φ, u} Pr[ev1 φ y_real (g1 φ y_real)]) <= sqrt(Avg_{ψ, y} Pr[ev1 ψ y (g1 ψ y)]) + sqrt(2*mU/|C| + 8*d'*Q'*(1/|Y| + 1/|C|))`, where `y_real = truncH eY φ tj (eW u)`.\n3. **Conditioned-DAG Preimage Base (Zero `M` Loss)**: Conditioned on any `M`-node sponge DAG `tr` with tweaks `τ : Fin M ↪ C` excluding `tTgt`, any `(d', Q')`-bounded algorithm `gm tr` outputting `u : Y` satisfies:\n`Pr[truncH eY φ tTgt (eW u) = yTgt tr] <= 4/|Y| + 16*d'*Q'*(1/|Y| + 1/|C|)`.\n4. **Zero-Capacity `|C| = 1` Exact `(h+1)`-Query `π⁻¹` Tweaked Merkle Collapse**: For `eY : X ≃ Y × Y` (`2 <= |Y|`, `|C| = 1`), `h >= 1`, any `tw : ℕ → ℕ → C`, `ℓ`, `pkR`, `(hLf, hSb)`, constructs an `(h+1, h+1)` `π⁻¹` algorithm returning fresh `(lf*, path*)` with `(lf*, path* 0) ≠ (hLf, hSb)` verifying to `pkR` with **exact probability `1`** for every `φ`.\n5. **Arbitrary-Capacity `r`-Query `π⁻¹` Preimage Floor**: For `eY : X ≃ Y × Rest`, `c₀ ∈ C`, `y ∈ Y`, `c_seq : Fin r ↪ C`, constructs an `(r, r)` `π⁻¹` algorithm achieving `pH >= 1 - (|X|(|C|-1)).descFactorial r / (|X||C|).descFactorial r >= 1 - (1 - 1/|C|)^r` (`r = 1 -> pH >= 1/|C|`, `|C| = 1, 1 <= r -> pH = 1`).\n6. **Forward-Only Parallel-QROM Preimage Upper Bound**: For any `(d, q)`-bounded forward-only parallel-QROM algorithm querying uniform `H : Y → Y`, `Avg_H Pr[H(y') = y] <= 2/|Y| + 8*d*q/|Y|` (capacity-independent separation).",
+  "novelty": "First machine-checked single-permutation bidirectional parallel-QRPM (`MAXDEPTH`) framework combining: (i) an arbitrary `M`-node adaptive truncated-rate sponge DAG second-preimage master theorem with `M.choose 3 / |Y|^2` triple-collision accounting; (ii) a reusable sponge chain-prefix involutive swap hybrid (`sqrt(2 mU / |C| + 8 d' Q' (1/|Y| + 1/|C|))`) and zero-`M`-loss conditioned-DAG preimage base theorem (direct building blocks for single-permutation sponge `XMSS^MT`/hypertree SUF-CMA); and (iii) matching constructive `π⁻¹` collapse/preimage floors (exact `(h+1)`-query zero-capacity tweaked Merkle forgery at prob `1`, `r`-query falling-factorial preimage floor) plus the forward-only parallel-QROM separation.\n\nChecked 2026-12-22 against `MuncleUscles/post-quantum-signatures`: #3559 (merged) proved single-tree QRPM sponge WOTS+C/Merkle without a general `M`-node sponge DAG 2nd-preimage theorem, without the `uO`-parametrized chain-prefix swap hybrid or zero-`M`-loss conditioned-DAG preimage base, and without the exact `(h+1)`-query `π⁻¹` tweaked Merkle walk collapse or forward-only QROM separation; #3908 (open) treats single-block `FORS+C`/`PORS+FP` grinding ITSR; #3891/#3927 (open) and #3125/#3414 (merged) treat random-function QROM without `φ⁻¹`. Key proof steps: conditioned-permutation relation bound over `M`-node sequential DAGs (`(|X||C|-M)!` fiber counting), 3-way collision counting (`M.choose 3 / |Y|^2`), involutive swap pairing `(φ, u) <-> (ψ, y)` with Cauchy-Schwarz/Minkowski `rpow (1/2)`, and top-down `invMerkleWalk` + `invSeqQuery` witnesses.",
+  "research_direction": "Single-permutation bidirectional parallel-QRPM (MAXDEPTH) sponge DAG security, chain-prefix hybrid reductions, and inverse-oracle capacity floors",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Comp.Hybrid`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`): quantum runtime, O2H/hybrid infrastructure, and total query bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #3559, #3908, #3927, #3891, #3125, #3414",
+      "relationship": "#3559 (merged) proves single-tree QRPM sponge WOTS+C/Merkle only; #3908 (open) proves QRPM sponge FORS+C/PORS+FP ITSR; #3891/#3927 (open) and #3125/#3414 (merged) work in random-function QROM. Here we prove the general single-permutation sponge DAG 2nd-preimage master theorem, reusable chain-prefix swap hybrid, zero-M-loss conditioned-DAG preimage base, exact (h+1)-query zero-capacity tweaked Merkle collapse, r-query truncated-rate inverse preimage floor, and forward-only QROM separation."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2021/1630",
+      "relationship": "Czajkowski et al. / parallel-QRPM sponge security literature (and Hülsing-Kudinov ePrint 2022/346 for multi-target hash-based signature DAGs): extended here to formal single-permutation bidirectional MAXDEPTH sponge DAG, chain-prefix hybrid, and constructive inverse-oracle collapse floors."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hülsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Multi-target tweaked hash DAG and WOTS+/hypertree chain-hybrid methodology lifted here to a single-permutation bidirectional parallel-QRPM sponge framework with matching inverse-oracle floors.",
+        "priority_evidence": "IACR ePrint 2022/346."
+      }
+    ],
+    "discovery_basis": "Survey of merged and open records on this track found no formal single-permutation bidirectional parallel-QRPM (MAXDEPTH) adaptive sponge DAG second-preimage master theorem, general chain-prefix involutive swap hybrid, zero-M-loss conditioned-DAG preimage base, or exact (h+1)-query zero-capacity tweaked Merkle forgery collapse with forward-only QROM separation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrpm-maxdepth-sponge-dag-chain-hybrid-floors.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrpm-maxdepth-sponge-dag-chain-hybrid-floors.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`). Local: `lean --trust=0 -DwarningAsError=true`, axioms `['Classical.choice', 'Quot.sound', 'propext']`, `leanexport` 253.31 MB / 4,953,317 lines, `bundle_hash` `1683686b175f57f664e7228164b581a7c27ed2afd89462157013d5b3e182fbe5`, `statement_hash` `25fd302a670fd7378666cbb475cd4ec415d01cfd429533b9104a86326dc0f846`, kernels (234.5s total): `leanchecker` 42.62s, `leanchecker-paranoid` 51.34s, `lean4lean` 51.71s, `nanoda_bin` 13.21s, `con-leche` 33.73s, `con-ron` 41.89s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `P.result` and ran the Policy v7 export, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models the ideal single-block truncated-rate tweaked sponge `x -> (eY (φ (x, tw)).1).1` over one uniform random permutation `φ ∈ Perm (X × C)` on finite `[AddCommGroup]` rate `X` and capacity `C` (without multi-block absorb/squeeze chaining or concrete Keccak/Poseidon instantiation). The DAG second-preimage bound includes a combinatorial `M.choose 3 / |Y|^2` triple-collision term alongside `16 d q (1/|Y| + 2/|C|)`, and the chain-prefix swap hybrid reports a `sqrt(...)` step bound (standard in O2H/hybrid telescoping); full adaptive `XMSS^MT` hypertree SUF-CMA instantiation is left for a follow-up brick importing these theorems."
+}
