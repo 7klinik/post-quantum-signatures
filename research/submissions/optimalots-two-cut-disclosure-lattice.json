@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact two-cut disclosure lattice frontier for OptimalOTS DAG signatures: union legal, intersection illegal, strict evaluated inclusions (formal)",
+  "claim": "For every pinned OptimalOTS.Dag.Graph and every pair of disclosure cuts A and B (the values two signatures under one key reveal), the bundle proves the exact lattice law of the combined disclosure: evaluated (A union B) is contained in evaluated A intersect evaluated B, evaluated A union evaluated B is contained in evaluated (A intersect B), revealed bits satisfy inclusion-exclusion exactly, and reconstruction costs satisfy an exact defect identity whose defect term is zero exactly when no hash node lies in the lost set (evaluated A intersect evaluated B) minus evaluated (A union B). The union of two legal cuts (root undisclosed and no hidden source, the Scheme.no_hidden_source condition) is always legal, and the union fits the signature cap maxSignatureBits exactly when the shared disclosure revealBits (A intersect B) pays the excess of the two signatures; the cuts whose values are available from the combined disclosure are exactly the subsets of A union B, 2^|A union B| of them. Both evaluated inclusions are strict in general: an explicit diamond graph has a hash node evaluated under each cut separately but not under the combined cut, with positive cost defect, and an explicit series graph has two legal cuts whose intersection is illegal (it hides the source) and whose evaluated set strictly contains the union of the two evaluated sets. No signature tuple is claimed; this is the exact two-signature disclosure frontier of the pinned DAG contract.",
+  "novelty": "Searched 2026-12-22: open/closed/merged PRs for two-signature/two-cut/union/intersection disclosure, cut lattice, evaluated union/intersection and key reuse in OptimalOTS DAGs returned no rival; the merged research tree (1251 submissions) has no two-cut disclosure lattice result. Nearest work differs in kind: merged optimalots-cut-price-frontier and optimalots-split-cut-frontier optimize one cut's reveal/reconstruction tradeoff by min-cut, merged optimalots-incomparable-cut-capacity counts incomparable cut families, open #2583 generality-2 lower-bounds two-signature security at 95 compressions, and our credited #1207 proves single-cut antitonicity and splitting equalities. The new step is the complete pair law: both evaluated inclusions with explicit strictness witnesses, the exact reconstruction-cost defect identity with its hash-node vanishing criterion, legality of the union versus illegality of the intersection, and the exact cap condition for the combined disclosure.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged PR #1207 dag-disclosure-exact (this wallet)",
+      "relationship": "Single-cut disclosure law: evaluated antitonicity and exact reconstruct/reveal splitting for A subset B. This submission proves the pair law for arbitrary A and B, which neither inclusion, defect identity, nor legality dichotomy follows from by specialization."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-cut-price-frontier",
+      "relationship": "Minimum of revealBits(A) + p*reconstructCost(A) over legal cuts equals a directed min-cut, with nested minimizers. It optimizes one cut and does not combine two disclosed cuts or characterize evaluated(A union B) and evaluated(A intersect B)."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged optimalots-incomparable-cut-capacity",
+      "relationship": "Maximum number of pairwise incomparable feasible cuts under bit and compression caps. It counts cut families; it does not state what two signatures under one key jointly disclose or when their union stays legal and within cap."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #2583 generality-2 whole-word DAG lower bound",
+      "relationship": "Two-signature security forces at least 95 compressions in the whole-word model. This submission is the exact structural disclosure law for arbitrary DAG graphs and cut pairs, with strictness witnesses, not a compression lower bound."
+    },
+    {
+      "reference": "leanEthereum/ots.golf-dev@8b140a99 formal/OptimalOTS/Dag.lean",
+      "relationship": "Pinned definitions used throughout: Graph, Visited, evaluated, nodeCost, reconstructCost, revealBits, nonceBits and the Scheme legality conditions root_not_mem and no_hidden_source."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG two-signature disclosure: exact union/intersection evaluated-set, cost-defect and legality frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Dag.lean",
+        "title": "The DAG signature contract (OptimalOTS.Dag)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned graph, cut, evaluated-set and cost definitions that the theorem quantifies over; no proof is taken from it.",
+        "priority_evidence": "OptimalOTS@8b140a99 is the Policy v7 pin named in the track AGENTS.md at search time 2026-12-22."
+      }
+    ],
+    "discovery_basis": "On 2026-12-22 searched open/closed/merged track PRs for two-signature, two-cut, union/intersection disclosure, cut lattice, evaluated union/intersection and DAG key-reuse terms (no rival), and scanned the 1251 merged submission slugs for cut/union/reuse neighbours (cut-price, split-cut, incomparable-cut-capacity, generality-2), none stating the pair law. The mathematics is visited-set antitonicity in both lattice directions, Finset inclusion-exclusion for revealed bits and reconstruction costs, a hash-node characterization of the cost defect, and two explicit witness graphs (diamond and series) checked by closed visited-set invariants. No new cryptographic security bound is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-two-cut-disclosure-lattice.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimalots-two-cut-disclosure-lattice.json --lean, or the hosted preflight on the PR for the 6-checker verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65ba277cC12aE05035f28F285C969714f00c6474",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement selection, Lean proof (visited antitonicity, evaluated union/intersection inclusions, reveal and reconstruction-cost defect identities, legality dichotomy, explicit diamond and series strictness witnesses), duplicate search, and submission packaging were performed by the contributor agent for this wallet; no other contributor work is claimed."
+  },
+  "limitations": "Structural disclosure law only: it characterizes evaluated sets, revealed bits, reconstruction cost and cut legality for the pinned DAG contract, and does not by itself bound forgery probability, oracle query cost of an attacker, or security of any concrete scheme; the forgeable-cut count counts value availability (subsets of the union), not index validity or signature-cap admissibility of each subset."
+}
