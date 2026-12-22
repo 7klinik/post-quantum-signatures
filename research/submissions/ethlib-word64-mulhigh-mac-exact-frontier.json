@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "EthLib Word64 mulHigh/mac exact frontier: unique 128-bit split, sharp overflow threshold, carry classification (formal)",
+  "claim": "Over the pinned EthLib 64-bit word arithmetic (EthLib@7e6e4b91, EthLib.Cryptography.Word64: mulHigh, mac, plus, minus; the wide-product and carry primitives under the Montgomery word arithmetic EthLib runs for its signature base fields), the frontier is classified exactly in one conjunction: (1) for every pair of words, the low word a*b and the high word mulHigh a b are the unique base-2^64 split of the full product, (a*b).toNat + 2^64*(mulHigh a b).toNat = a.toNat*b.toNat, and mulHigh a b = 0 iff the product fits in one word, a.toNat*b.toNat < 2^64, the sharp no-overflow threshold; (2) mulHigh is sharply bounded, (mulHigh a b).toNat <= 2^64-2 for all words, and the bound is attained at the maximal words; (3) mac represents the exact integer total a.toNat*b.toNat + w.toNat + cin.toNat in its two words, with high word zero iff that total fits in one word; (4) for carry <= 1, the plus carry-out is 1 iff 2^64 <= a.toNat+b.toNat+carry.toNat and the minus borrow-out is 1 iff a.toNat < b.toNat+carry.toNat, so carry propagation is decided exactly by the 2^64 threshold on both sides.",
+  "novelty": "No prior result states this frontier: slug and theorem name are absent from the 709 research-branch slugs (word64/mulhigh grep 0), novelty_index.sqlite returns no word64 or mulhigh entry, and GitHub search in MuncleUscles/post-quantum-signatures returns 0 PRs for word64, mulHigh, Words64 and mac_spec. The new step is the exact overflow-threshold classification (mulHigh and mac high word vanish iff the represented integer fits in one word), the sharp attained mulHigh maximum 2^64-2, and the plus/minus carry-out iff classification, proved against the real pinned EthLib Word64 module; upstream states only the representing equations mulHigh_spec/mac_spec/plus_spec/minus_spec, not these iff frontiers or the sharp bound.",
+  "prior_art": [
+    {
+      "reference": "Own in-judging #3909 unicode-canonical-order-exact-frontier; credited #2836 sha512-bigsigma-permutation-exact; rejected #3084 sha256-round-permutation-exact, #2517 merkle-siblings-path-segment-exact; stopped #3057 sha512-digest-encoding-exact",
+      "relationship": "Unicode ordering, SHA-2 compression/encoding and Merkle families, explicitly not retried. This is a different structural family: 64-bit wide-product and carry arithmetic over EthLib.Cryptography.Word64."
+    },
+    {
+      "reference": "Closed PRs #3747/#3420 HMAC, #2217 HKDF, #2495 PBKDF2, #3371 BIP-39 codec, #2685 hexBytes, #2038 Merkle-Damgard padding (checked 2026-12-22)",
+      "relationship": "Key-derivation, mnemonic, hex and padding encoding frontiers already occupied, so not used. No HMAC/HKDF/PBKDF2/BIP39/hex/padding statement is repeated."
+    },
+    {
+      "reference": "Upstream EthLib.Cryptography.Word64 theorems mulHigh_spec, mac_spec, plus_spec, minus_spec at the pin",
+      "relationship": "Upstream representing equations only. This result adds the vanishing iff thresholds, the sharp attained bound 2^64-2, and the carry/borrow-out iff classification, none of which upstream states."
+    }
+  ],
+  "research_direction": "Pinned EthLib Word64 wide-product/carry arithmetic: unique 128-bit split, sharp overflow threshold, attained mulHigh maximum, exact carry classification",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Searched 2026-12-22 before writing: research-branch slugs (709; word64/mulhigh 0 hits), novelty_index.sqlite (word64 and mulhigh no entry), GitHub search in MuncleUscles/post-quantum-signatures (word64 0, mulHigh 0, Words64 0, mac_spec 0; hkdf 5, hmac 6, pbkdf2 3, hexBytes 2, paddingZeros 2 occupied alternatives distinguished). AGENTS.md main blob sha fba5616ab1537a0f894993b8ff113579a4f141e1 rechecked unchanged, EthLib pin 7e6e4b91. Search is limited to track records and keyword variants, not proof of global priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-word64-mulhigh-mac-exact-frontier.json",
+    "reproduce": "Fetch ethereum/EthLib@7e6e4b9152463e04e21d1597bcfcd17cd3ca823c EthLib/Cryptography/Word64.lean (no imports), build its olean with Lean 4.36.0 (lean --root=<src> -o <build>/EthLib/Cryptography/Word64.olean), then ELAN_HOME=~/workspace/ethpq/.elan LEAN_PATH=<build> flock ~/workspace/ethpq/state/lean.lock ~/workspace/ethpq/.elan/bin/lean --trust=0 ~/workspace/ethpq/proofs/pqsig-word64-mulhigh-mac-exact.lean (exit 0). For submission strip the module/public-import header and put EthLib.Cryptography.Word64 in bundle imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x21Ec313ec0fcD2E91593f5F2Eae9577e12c0112F",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact classification of the pinned Word64 wide-product/carry frontier: unique base-2^64 product split with mulHigh vanishing iff the product fits in one word, sharp attained mulHigh maximum 2^64-2, mac exact total with high word vanishing iff the total fits in one word, and plus/minus carry-out iff the 2^64 overflow/borrow threshold."
+  },
+  "limitations": "Word-arithmetic frontier only: no claim about Montgomery reduction correctness, any field or curve law, constant-time behaviour, or signature security. The representing equations are upstream; the new content is the iff thresholds, sharp bound and carry classification over arbitrary 64-bit words."
+}
