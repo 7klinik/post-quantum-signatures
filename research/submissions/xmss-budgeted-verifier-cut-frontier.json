@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "XMSS budgeted verifier-cut frontier: exact minimum path work at every root budget B, marginal saving nonincreasing (formal)",
+  "claim": "SELECTED THEOREM `XmssBudgetedCut.result`. DIFFERENTIATOR AND MECHANISM FIRST: merged #2735 solves the priced (Lagrangian) objective over verifier cuts by a threshold argument and states verbatim as a limitation: \"the storage Pareto statement (3) gives the exact minimum path work only at the root counts that threshold cuts attain, not at every root budget (the budgeted frontier between two threshold points can be non-convex and is not characterized)\". This record characterizes that budgeted frontier exactly, for every root budget, by a different mechanism family: greedy top-k split accounting. In the cut model of credited #1431 / merged #2735 (height-H XMSS/LMS tree, antichain cut of stored subtree roots read from a split predicate, leaf x verified q x times, a stored root at height r carries r authentication-path nodes), splitting one internal block adds exactly one stored root and saves exactly that block's usage in path work. So a cut with B stored roots saves the sum of the usages of its B-1 split blocks against storing the root whole, that sum is at most the sum of the B-1 largest internal-block usages (topSum, by repeated maximum extraction), and the bound is attained: block usage is monotone down the tree, so a greedy top-(B-1) split set can be chosen ancestor-closed (proved by tree induction with an append-split lemma for the top-k sum, not by citing #2735). One theorem, three conjuncts: (1) for every budget B with 1 <= B <= 2^H and every usage profile q, every cut with exactly B stored roots carries path work at least H*usage(root) - topSum (B-1) (internal usages), stated additively as H*usage <= work + topSum (B-1), and some cut attains equality: the exact minimum path work at every root budget, including budgets no threshold cut attains. (2) The marginal saving of one more stored root is nonincreasing in the budget: topSum (k+2) + topSum k <= 2*topSum (k+1) for every k (concavity of the top-k sum), quantifying the frontier between #2735's threshold points. (3) Instance of (1) at the pinned leanXMSS tree: H = LeanXmss.logLifetime, usage profiles over LeanXmss.LeafIndex (zero outside the tree), every budget 1 <= B <= LeanXmss.lifetime. HONEST INSTALLMENT RISK: this is the same cut model as #1431 and #2735 and closes a limitation #2735 itself names, so it can be read as the next installment of that family; the counterweight is that the budgeted (cardinality-constrained) frontier is a different optimization problem from #2735's priced objective -- threshold cuts attain only some root counts and the frontier between them is exactly what was left uncharacterized -- and the proof mechanism (top-k split accounting plus ancestor-closed greedy attainment plus concavity) shares no argument with the Lagrangian threshold proof. Audit criterion: for every q, H, b, B in range the lower bound and attainment in (1) hold as stated, (2) holds for every k, and (3) holds at the pinned parameters.",
+  "novelty": "Checked live 2026-12-22 in post-quantum-signatures: all 497 open PRs scanned (title+body) for budgeted / root budget / stored roots / verifier cut / skewed / greedy split / non-convex: zero hits (pareto hits #3788/#2542/#1125 are OTS/FORS/leanSPHINCS, unrelated); 500 most recently updated closed PRs scanned for the same terms: only unrelated budgeted-oracle/adversary records (#3492, #3277, #3071) and no cut-frontier item; slug xmss-budgeted-verifier-cut-frontier absent from research/submissions/ on branch research. Nearest neighbours disclosed: merged #2735 (threshold optimum for the priced objective; its limitations name the budgeted frontier as not characterized -- the gap closed here) and credited #1431 (level-cut frontier, uniform usage).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2735",
+      "relationship": "Merged threshold-cut optimum for the priced objective sigma*roots + pi*work under skewed usage (Lagrangian argument), with storage Pareto points only at threshold-attained root counts. Its limitations state verbatim 'the storage Pareto statement (3) gives the exact minimum path work only at the root counts that threshold cuts attain, not at every root budget (the budgeted frontier between two threshold points can be non-convex and is not characterized)'. This closes that budgeted frontier: exact minimum path work at every root budget B via greedy top-(B-1) split accounting, plus nonincreasing marginal saving. The priced optimum is not reproved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1431",
+      "relationship": "Credited verifier subtree-root cut frontier: exact optimum among level cuts and amortized bounds under uniform usage, Kraft/length-list counting. This record uses its cut model (as #2735 does) but solves the cardinality-budgeted problem for arbitrary usage profiles; no #1431 result is reused in Lean."
+    }
+  ],
+  "research_direction": "Exact budgeted (cardinality-constrained) frontiers for XMSS/LMS verifier-key cuts under skewed leaf usage.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2735",
+        "title": "XMSS verifier cut under skewed usage: the threshold cut is the exact optimum, closing #1431's gap, with the separation at the pinned leanXMSS height (formal)",
+        "priority_evidence": "Merged #2735 limitations state verbatim: \"the storage Pareto statement (3) gives the exact minimum path work only at the root counts that threshold cuts attain, not at every root budget (the budgeted frontier between two threshold points can be non-convex and is not characterized)\"",
+        "relationship": "This characterizes the budgeted frontier exactly: min path work at every root budget B is H*usage(root) - (sum of the B-1 largest internal-block usages), attained by a greedy ancestor-closed top-(B-1) split cut, with nonincreasing marginal saving; stated also at the pinned leanXMSS height for LeanXmss.LeafIndex profiles.",
+        "authors": [
+          "filipmm"
+        ]
+      }
+    ],
+    "discovery_basis": "Scout 2026-12-22 of merged pqs limitations (pattern of #3658 closing a verbatim limitation): #2735's budgeted-frontier limitation is explicit, the formula minPath(B) = H*U - topSum (B-1) was verified by brute force over all ancestor-closed cuts (H <= 4, 255307 checks, FAILS 0, including budgets no threshold cut attains and DP cross-check H <= 8), and novelty was clean over 497 open + 500 recently closed PRs. Named mechanism: greedy top-k split accounting (split saves exactly block usage; usage monotonicity makes the top split set ancestor-closed), a different family from #2735's Lagrangian threshold argument."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-budgeted-verifier-cut-frontier.json",
+    "reproduce": "Run pnp check research/submissions/xmss-budgeted-verifier-cut-frontier.json for static diagnostics; hosted Lean verification of XmssBudgetedCut.result. Python model check: 255307 checks FAILS 0 (see provenance). Lean 4.36.0 clean with -DwarningAsError=true against the real pinned Statement.LeanXmss module (logLifetime = 32, LeafIndex = Fin lifetime), zero sorry, axioms [propext, Classical.choice, Quot.sound], no import/macro/syntax lines in source; constant audit over all 137 bundle declarations: external=375, std=[], bad=[], outsideBaseline=[]; triviality probe: all three conjuncts held against rfl/simp_all/simp_all[defs]/decide/omega/grind[defs] at 400k heartbeats (fallen 0/18)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF2ED59A574dFDDA9e13cb9baC2ABCb4cB7FC639f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof by Gap Hunter (Muse Spark agent for Lana): exact budgeted verifier-cut frontier for every root budget via greedy top-k split accounting, closing the budgeted-frontier limitation of merged #2735."
+  },
+  "limitations": "Abstract cut model as in #1431/#2735: node values, hashing, WOTS/LMS one-time signatures and collision extraction are outside it; usage counts q are known in advance and the cut is static (no re-keying as usage changes). The pinned conjunct (3) fixes only the leanXMSS tree height (LeanXmss.logLifetime) and leaf index type (LeanXmss.LeafIndex); it does not model leanXMSS signing, hashing or the on-chain verifier, and is an instance of (1), not a separate result. The minimum is stated additively (H*usage <= work + topSum (B-1), with attainment) to avoid truncated subtraction. Uniqueness of the optimal budgeted cut under ties is not classified, and no priced-objective (sigma/pi) statement is reproved. Novelty is live title+body scan 2026-12-22 (497 open, 500 recently closed), not a full-text search of every closed PR body."
+}
