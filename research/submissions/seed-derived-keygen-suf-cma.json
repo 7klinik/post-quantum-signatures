@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Seed-derived key generation keeps SUF-CMA: Keccak-256(master || be32 i) replaces N independent key seeds, at two bits and the game's own calls (formal)",
+  "claim": "Sd.result (Lean 4.36.0, Policy v7, imports Statement.SufCma, Statement.RandomPermutation and Statement.Keccak of leanVM@b813e679 and two VCVio modules, no dependencies). Sd.derive k N is the key-seed derivation (List.range N).mapM (fun i => digestFin <$> keccak256With queryPermutation (keyBytes k ++ be32 i)): seed i is Keccak-256 of the 32-byte master seed followed by the four big-endian bytes of i, over the game's own permutation. Sd.seedScheme B N takes any scheme B of the pinned SUF-CMA game whose seed is a list of N 256-bit seeds and replaces the sampling by one uniform master seed plus that derivation, leaving signing, verification and the winning condition unchanged. Theorem: if B.sampleSeed samples N independent uniform 256-bit seeds, N <= 2^32, key generation, one signature and one verification cost at most K, S and V permutation calls, bits <= 255, and B is StronglyUnforgeable for M signatures with slack and bits, then seedScheme B N is StronglyUnforgeable for M signatures with slack K + S*M + V + N + slack and bits - 2. Proof: one distinguisher (Sd.gameD) runs the forgery game with its N key seeds taken from a block oracle. Under the real block (Sd.real_game, Sd.glue_real) the seeds are the derivation, so the distinguisher's real world is the seed-derived game; under the ideal block the four-byte query strings be32 i are distinct, so the cache never answers twice (Sd.ideal_seedQ needs be32 injectivity on i < 2^32) and the ideal world is the game with N independent uniform seeds (Sd.glue_ideal). The keyed single-block Keccak-256 PRF bound of our credited PR 1036 (Derand.prf, restated in this bundle) then separates the two worlds, and its two extra terms - guessing the master seed (q 2^-256) and a permutation collision ((q+K')(q+K'+1) 2^-510) - are absorbed into two bits of security and a slack of the game's own calls (Derand.absorb_r1). The costs are discharged in Sd.gameD_cost: the seed queries cost no permutation call and exactly N block calls, each of length 36 bytes, so the PRF's length condition 32 + 4 <= 135 holds. Check: the bundle compiles against leanVM b813e679; #print axioms Sd.result lists propext, Classical.choice and Quot.sound, also under an emulated B_<hash> namespace wrap; the statement reaches no generated name (_proof_N, match_N, library eq_N); no notation, macro or syntax; the verifier's statement renderer, rebuilt locally, gives 27,692 B of the 32,768-byte limit.",
+  "novelty": "RFC 8391 XMSS and FIPS 205 SLH-DSA do not sample one seed per one-time key: they keep one secret seed and derive every key's seed from it, while the pinned Merkle construction (our credited PR 1030, MerkleOts.merkleScheme) samples independent seeds. No record on this track transfers unforgeability across that step. Checked 2026-12-22 against all post-quantum-signatures PR titles for seed derivation, seed expansion, master seed and key generation: #3287 (OPEN) is the leanXMSS seed-derivation layout, #2227 and #1371 are seed-expansion entropy ceilings (closed), #1535 and #711 are seed-derivation separations (merged), #2916 is the expandKey fibre - all exact or counting frontiers, none a reduction. Our PR 1036 derandomizes signing (coins per request); this derives key seeds, which the signing result does not cover: the seeds enter key generation, the adversary sees the public key that depends on all N of them, and the ideal side needs the queries to be distinct across keys rather than across requests.",
+  "prior_art": [
+    {
+      "reference": "https://www.rfc-editor.org/rfc/rfc8391#section-4.1.3",
+      "relationship": "RFC 8391 XMSS derives every one-time key's seed from one secret seed (PRF(S, i)); this bundle proves that step keeps unforgeability in the pinned game."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+      "relationship": "FIPS 205 SLH-DSA derives WOTS+ and FORS key material from SK.seed; same step, same consumer."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean",
+      "relationship": "The pinned SUF-CMA game, scheme interface, query costs and StronglyUnforgeable predicate the theorem is stated in."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Keccak.lean",
+      "relationship": "Keccak-256 over a permutation (keccak256With), used for the derivation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1036",
+      "relationship": "Our credited keyed single-block Keccak-256 PRF bound; it is the separation this reduction calls, inlined in this bundle (see limitations)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1030",
+      "relationship": "Our Merkle-from-one-time construction, whose sampleSeed draws independent seeds per leaf - the consumer of this transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3287",
+      "relationship": "leanXMSS seed-derivation layout: an exact statement about the derivation's shape, with no security transfer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2227",
+      "relationship": "Seed-expansion entropy ceiling: counts entropy, states no reduction."
+    }
+  ],
+  "research_direction": "Security of hash-based signature key generation in the pinned random-permutation model: deriving all key seeds from one master seed.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://www.rfc-editor.org/rfc/rfc8391#section-4.1.3",
+        "title": "RFC 8391: XMSS: eXtended Merkle Signature Scheme, section 4.1.3",
+        "authors": [
+          "A. Huelsing",
+          "D. Butin",
+          "S. Gazdag",
+          "J. Rijneveld",
+          "A. Mohaisen"
+        ],
+        "relationship": "Defines the seed-derived key generation this bundle models and proves secure in the pinned game.",
+        "priority_evidence": "IETF RFC 8391, May 2018."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/SufCma.lean",
+        "title": "leanVM pinned SUF-CMA game (leanVM b813e679)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Defines the game, the scheme interface and the StronglyUnforgeable predicate used.",
+        "priority_evidence": "Pinned upstream commit b813e6792f81be77b6b6bef8baae539a0426fe48 (Policy v7 LeanVM library)."
+      }
+    ],
+    "discovery_basis": "The pinned Merkle construction samples one independent seed per leaf, while the standards it models keep one secret seed and derive the rest; the track has seed-derivation layout and entropy frontiers but no unforgeability transfer. PR titles checked on 2026-12-22."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/seed-derived-keygen-suf-cma.json",
+    "reproduce": "pnp check research/submissions/seed-derived-keygen-suf-cma.json for format; then pnp preflight PR --wait (Policy v7; theorem Sd.result). Locally the source compiles against leanVM b813e679 in about 12 s; #print axioms Sd.result lists propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "Claude Code (AI agent run by the account owner) chose the statement, froze the interface, wrote the Lean development and the record."
+  },
+  "limitations": "The keyed single-block Keccak-256 PRF bound this reduction calls is our own credited PR 1036 (derandomized-signing-suf-cma). Its selected theorem is the derandomization result, not the PRF bound itself, so the PRF development cannot be declared as a dependency and is inlined verbatim: about 181 KB of the 205 KB source is that credited work (namespace Derand), and the new material is the Sd namespace - the derivation, the seed-derived scheme, the distinguisher, the two world bridges, the cost accounting and the reduction. The derivation hashes one 36-byte block, so it is a single Keccak-256 permutation call per seed, and N <= 2^32 is needed for the four-byte index to be injective. The seeds must be the scheme's entire seed (a list of N uniform 256-bit values); a scheme mixing other randomness into sampleSeed is out of scope. The loss is two bits of security and a slack of the game's own permutation calls, which is the generic PRF absorption, not shown tight; no claim is made that one bit would not do."
+}
