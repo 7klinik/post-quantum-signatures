@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio Fiat-Shamir exact: perfect completeness iff honest acceptance on every generator-supported key pair and challenge (formal)",
+  "research_direction": "VCVio Fiat-Shamir transform over pinned code: exact perfect-completeness frontier on the relation generator's support.",
+  "claim": "Over pinned Verified-zkEVM/VCVio@de1c84d6 (module VCVio.CryptoFoundations.FiatShamir.Sigma), for every statement, witness, commitment, prover-state, challenge, response and message type, every relation, every Sigma protocol sigma in ProbComp and every generable relation hr, with sampleable challenges and a nonempty message type, the Fiat-Shamir signature scheme FiatShamir.inROM sigma hr M is SignatureAlg.PerfectlyComplete under FiatShamir.runtime M if and only if for every key pair (pk, sk) in the support of hr.gen and every challenge, the honest commit-respond-verify run accepts with probability 1. The pinned library proves completeness from perfect completeness of sigma over every valid statement-witness pair, but key generation only produces generator-supported pairs and the random oracle only answers with a challenge, so that hypothesis is stronger than necessary: a Sigma protocol failing completeness only on valid pairs the generator never outputs still yields a perfectly complete signature scheme, and no weaker pointwise condition on the generator's support suffices.",
+  "novelty": "Dedup 2026-12-22: research-branch submission slug tree (1250 slugs, not truncated) has no fiat, shamir or completeness slug and the slug contents lookup is 404; live bricks index (generated 2026-12-22T06:12:12Z) has FiatShamir 0, perfectlyCorrect 0, GenerableRelation 0, inROM 0 (PerfectlyComplete 2, from a challenge-restriction statement); GitHub repo-limited PR search including closed: FiatShamir.inROM 1 (open #3717, support-level reachability, no completeness probability), Fiat-Shamir completeness exact 3 (none this statement), SigmaProtocol PerfectlyComplete 0, GenerableRelation 0. Near neighbour open #3717 is disclosed in prior_art.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma.lean",
+      "relationship": "Pinned FiatShamir.inROM, FiatShamir.runtime and FiatShamir.perfectlyCorrect used unchanged as the root anchor; pinned result gives sufficiency from sigma perfect completeness over all valid pairs, never the exact generator-support equivalence."
+    },
+    {
+      "reference": "Open PR #3717 Pinned VCVio Fiat-Shamir sigma exact support frontier: message invisible in sign/verify support, acceptance iff some challenge accepts",
+      "relationship": "Same FiatShamir.inROM construction, different property (support-level reachability of signatures and verification outcomes, no completeness probability or generator-support condition), disclosed to distinguish."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SigmaProtocol.lean",
+      "relationship": "Pinned ChallengeVerifyProtocol.PerfectlyComplete pointwise-challenge form and its uniform-challenge equivalence motivate the right-hand side; neither restricts to generator-supported key pairs nor mentions the Fiat-Shamir scheme."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Anchored on pinned non-Mathlib policy-library declarations (FiatShamir.inROM, FiatShamir.runtime, SignatureAlg.PerfectlyComplete) verified against pinned source; the generator-support equivalence stated here is not proved in the pinned file and no credited, open or closed result states it (dedup in novelty)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fiat-shamir-perfect-completeness-gen-support-exact-iff.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fiat-shamir-perfect-completeness-gen-support-exact-iff.json with the pinned verifier; the artifact theorem is Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: Pinned VCVio Fiat-Shamir exact: perfect completeness iff honest acceptance on every generator-supported key pair and challenge (formal). Work done by an AI coding agent operated by the account holder.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Completeness equivalence only: no unforgeability, zero-knowledge, special-soundness, query-bound or concrete Sigma-protocol instantiation claim is made here; the message type is assumed nonempty and challenges sampleable, as in the pinned completeness theorem."
+}
