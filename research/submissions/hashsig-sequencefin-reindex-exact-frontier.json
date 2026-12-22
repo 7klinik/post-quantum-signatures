@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "HashSig sequenceFin reindex exact frontier: free iff surjective in Option, iff identity in State (formal)",
+  "claim": "HashSig.OverPermutation.sequenceFin is the indexed computation collector shared by leanXMSS and leanSPHINCS (imports [Statement.HashSignatures], pinned HashSig.digestBits = 128): it runs the computations computation i for i : Fin n in index order and collects the results into a table, the batch shape behind leaf and chain computations in both schemes. Main theorem HashSigSequenceFinReindex.result proves, quantifying the upstream sequenceFin itself, exactly when reindexing a batch by e : Fin n -> Fin n and permuting the collected table afterwards is the same computation: (1) in Id reindexing is always free, for every e and every pure batch; (2) in Option, reindexing agrees with permuting the table for every digest-valued batch f : Fin n -> Option HashSig.Digest iff e is surjective -- no index may be dropped, because a dropped index can hide the unique failing computation, while surjectivity transfers success and failure exactly; (3) in StateM Nat, reindexing agrees for every stateful batch iff e = id -- the counter batch, whose coordinate i returns the current counter and increments it, records execution order exactly (coordinate i reads s + i.val, final state s + n) and detects every moved index. Pure and failure-only batches may be reordered subject to surjectivity; stateful oracle batches, the shape of a random-oracle table or a leaf counter, may not be reordered at all. The root statement uses no self-defined declarations, only the pinned upstream sequenceFin and Digest.",
+  "novelty": "Credited sequenceFin work proves the batch-split law: concatenated computation tables collect batchwise with oracle order preserved. No credited work classifies reindexing of the pinned collector: which reindexings e commute with collection, as an exact frontier in what the monad records -- always in Id, iff surjective in Option (a dropped index can hide the unique failure), and iff e = id in StateM Nat (the counter batch detects every moved index). This is the reordering/parallelisation interface for batch leaf and chain computations in leanXMSS/leanSPHINCS, not a digit-constraint encoding, census, readout or parameter scan. Disclosure: open competitor PR #2596 (progressbronce768-svg, hashsig-sequencefin milestone) exists; this submission differs by classifying exactly which reindexings commute with the pinned collector across Id/Option/StateM Nat, not the milestone statement itself.",
+  "prior_art": [
+    {
+      "reference": "HashSig sequenceFin batch-split exact (credited, PR #2723), this track",
+      "relationship": "Concatenated computation tables collect batchwise, oracle order preserved: a split law across batch concatenation. Here the reindexing law across index permutation: which e commute with collection in Id, Option and StateM Nat, with surjectivity and identity as the exact frontiers; no batch concatenation is claimed."
+    },
+    {
+      "reference": "HashSig sequenceFin exact failure spec (PR #3001, verification passed, merit-rejected), this track",
+      "relationship": "Option success iff pointwise success, failure iff some coordinate fails, Id identity. Disclosed as the nearest neighbour: the success characterization is used here only as an internal lemma; the root statement is the reindexing classification (Option iff surjective, StateM iff identity, Id always), which the failure spec does not state."
+    },
+    {
+      "reference": "HashSig sequenceFin and walkChain transport under pure/bind-preserving monad maps (open PR #3739), this track",
+      "relationship": "Transport of the collector along monad maps. Here reindexing inside one fixed monad: the index map e, not the monad, varies, and the frontier is surjectivity in Option versus identity in StateM Nat; no monad-map transport is claimed."
+    },
+    {
+      "reference": "HashSig sequenceFin evaluates every index exactly once in order (PR #1550, proof-invalid), this track",
+      "relationship": "Value, trace and cost laws for one fixed evaluation order. Here a comparison of two orders: reindexed batch versus permuted table, classified exactly in three monads; no trace or cost census is claimed."
+    },
+    {
+      "reference": "Pinned HashSig walkChain splits exactly at every point (credited, PR #2034), this track",
+      "relationship": "Chain-walk composition: signer opening plus verifier remainder is the full walk. Here the batch collector sequenceFin, not the chain walk: reindexing a table of computations, with no chain position, digit or endpoint classified."
+    },
+    {
+      "reference": "Winternitz digit-constraint OTS encodings (adjacency-free #2257, interval-support #2258, this account/track)",
+      "relationship": "Digit-word constraint families for one-time signatures, merit-saturated. This reserve deliberately leaves that family: the object is the shared batch collector and its reordering frontier, with no digit constraint, chain or digit sum."
+    }
+  ],
+  "research_direction": "Exact reordering interfaces for the shared XMSS/SPHINCS batch collector beyond digit-constraint OTS encodings",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-21: credited slug ledger pr-scan/pqsig-credited-slugs.txt (675 slugs) has no sequencefin or reindex slug; bricks index ethpq.org/bricks.json (4039 bricks generated 2026-12-21T02:28:29Z) has one sequenceFin brick (batch-split, PR #2723) and no HashSigSequenceFinReindex theorem, its only reindex title hit being an unrelated keccak brick (PR #702); GitHub PR search in MuncleUscles/post-quantum-signatures for sequenceFin reindex and HashSigSequenceFinReindex each returned 0 hits, sequenceFin permutation returned 5 hits with no reindexing classification, nearest neighbours being the credited batch-split #2723, the merit-rejected failure spec #3001 (disclosed in prior_art), the open monad-transport #3739 and the proof-invalid order/trace #1550. Chosen as a layer-10 reserve in a family distinct from the in-judgment hash-consed/HAMT/buildTree-split/xor-filter pieces and from digit-constraint encodings: the root quantifies the pinned upstream sequenceFin directly. Upstream declarations verified against leanVM@b813e679 formal/Statement/HashSignatures.lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hashsig-sequencefin-reindex-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hashsig-sequencefin-reindex-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact reindexing frontier for HashSig.OverPermutation.sequenceFin: reindexing a batch by e : Fin n -> Fin n and permuting the collected table agree in Id for every e (identity collection), in Option for every digest-valued batch iff e is surjective (a dropped index hides the unique failure; surjectivity transfers success and failure exactly via the success characterization of the collector), and in StateM Nat for every stateful batch iff e = id (the counter batch reads s + i.val at coordinate i with final state s + n and detects every moved index), with no self-defined declarations in the root statement; verified locally with Lean 4.36.0 lean --trust=0 against a verbatim same-name stub, axioms propext/Classical.choice/Quot.sound only, pp.all statement rendering 2099 bytes, no sorry/native_decide/bv_decide and no simp/simpa. AI-assisted formalization."
+  },
+  "limitations": "Collector-level theorem only: batches are abstract computations in Id, Option and StateM Nat, so it classifies exact reindexing freedom for pure, failure-only and stateful batches but does not model a concrete parallel scheduler, random-oracle table implementation, or wall-clock speedup, and makes no SUF-CMA claim by itself. The Option frontier is stated for digest-valued batches (HashSig.Digest); the StateM frontier uses a Nat counter state as the order-recording witness. The pinned anchor is HashSig.OverPermutation.sequenceFin and HashSig.Digest from Statement.HashSignatures (leanVM@b813e679)."
+}
