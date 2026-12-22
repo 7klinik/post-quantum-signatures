@@ -1,0 +1,93 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "A single sorted replay decides linearizability of overlapping EthLib XMSS leaf draws including overflow",
+  "claim": "Given initial and final XMSSLeafCounter states and a finite unordered log of completed calls with closed invocation and response intervals and optional returned UInt64 leaves, there exists a permutation with nondecreasing effect times inside those intervals replaying getNextXmssLeafIndex exactly between the states iff one canonical order passes two tests. Sort successes by leaf and place all overflow replies afterwards by response time. Check that each earlier call starts no later than every later call ends and replay the recorded responses once against the native counter. An overflow must be returned by the native function and leaves the state unchanged.",
+  "novelty": "EthLib requires one counter to follow a key and fail before wrapping. Concurrent clients may finish out of allocation order, so testing the recorded order can reject valid histories. A native success forces strict growth and exhaustion forces a suffix of overflow replies. Any feasible serialization therefore has the same response sequence as the canonical sort, even with repeated overflow replies. The proof transfers real-time constraints through that sort and constructs legal effect times by prefix maxima. It handles arbitrary overlaps, simultaneous calls and the final durable counter state without searching permutations.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss/Leaves.lean",
+      "relationship": "Native sequential checked draw, non-wrapping behavior and one-use requirement."
+    },
+    {
+      "reference": "https://doi.org/10.1145/78969.78972",
+      "relationship": "The interval specification uses the established linearizability criterion for completed calls."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3661",
+      "relationship": "Sequential draw iteration does not decide which overlapping observations can be serialized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3798",
+      "relationship": "Our previous work interleaves independent signer histories. Here callers share one counter and exact response times constrain serialization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2371",
+      "relationship": "Parallel signer vector clocks address causal order rather than native counter replay with overflow."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3896",
+      "relationship": "Bounded output reachability with crashes has no interval observation test for a single shared counter."
+    }
+  ],
+  "research_direction": "Functional correctness of the shared XMSS leaf counter",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Xmss/Leaves.lean",
+        "relationship": "Native sequential checked draw, non-wrapping behavior and one-use requirement.",
+        "title": "EthLib XMSS Leaves",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://doi.org/10.1145/78969.78972",
+        "relationship": "The interval specification uses the established linearizability criterion for completed calls.",
+        "title": "Linearizability: A Correctness Condition for Concurrent Objects",
+        "authors": [
+          "Maurice Herlihy",
+          "Jeannette Wing"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3661",
+        "relationship": "Sequential draw iteration does not decide which overlapping observations can be serialized.",
+        "title": "XMSS leaf-counter iteration exact frontier: pinned draws succeed iff nextLeafIndex+k<2^64, interval leaves, no reuse",
+        "authors": [
+          "liuyucc01"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3798",
+        "relationship": "Our previous work interleaves independent signer histories. Here callers share one counter and exact response times constrain serialization.",
+        "title": "Exact interleaving criterion for countably many independent EthLib XMSS signers",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Published before this submission."
+      }
+    ],
+    "discovery_basis": "Inspected pinned EthLib Leaves, the research ledger and public submissions on concurrent calls, sequential draws, interleaving and counter persistence."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/counter-audit.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/counter-audit.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa proved native replay order, response uniqueness under sorting, transfer of interval constraints including overflow ties, and the equivalence to timed serialization. Linearizability and sorting are established concepts."
+  },
+  "limitations": "One shared key, a complete log of draws, well-formed closed intervals on a common natural-number clock, and no counter replacement during the trace. Equal timestamps allow a serial tie break. This is a specification-level conformance theorem without a storage protocol or a concurrent runtime implementation. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, N/A). No FORS predicate or signing budget at 2^16 or 2^20 is assumed."
+}
