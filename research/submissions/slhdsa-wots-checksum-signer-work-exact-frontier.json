@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted: limitation hunt over the pinned Policy v7 VCVio HashSig SLH-DSA WOTS+ checksum surface, anti-duplication search across the pqs track (chainStepsCore, wotsFullDigits sum and fullDigits sum return zero records), exhaustive witness over small radices and payload lengths, Lean formalization over the pinned wotsFullDigits, wotsChecksumValue and digitsOfBaseW declarations and this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x8D008a725A3201F19CE5Cd45cFD9B30DB6e3A71f"
+  },
+  "claim": "The digit sum of the pinned FIPS 205 WOTS+ full word, ComplementaryChecksum.append (fun c => digitsOfBaseW c w l2) w dig, definitionally SLHDSA.WotsChecksum.wotsFullDigits dig w l1 l2 (HashSig/SLHDSA/WotsChecksum.lean at VCVio de1c84d6; HashSig is outside the Policy v7 import allowlist, so the statement uses its defining append form over the allowlisted VCVio.Algorithms modules), is the total number of hash chain steps a signer performs for that payload: message digits plus complementary-checksum digits. Upstream proves incomparability of distinct full words but never prices this total work. Contribution.result gives its exact two-sided frontier for every radix w > 1, payload length l1, checksum width l2 with l1 * (w - 1) < w ^ l2, and every bounded payload: the total lies between the base-w digit sum of the maximal checksum l1 * (w - 1) and l1 * (w - 1) itself. The upper end is attained exactly when the complementary checksum ComplementaryChecksum.value w dig is a single digit (< w); the lower end exactly when the checksum lies in the same block of w consecutive integers as the maximal checksum, (l1 * (w - 1)) / w = ComplementaryChecksum.value w dig / w. Both ends are attained: the all-zero payload pays the lower end and the all-top payload pays l1 * (w - 1). So WOTS+ signing work is never the naive len * (w - 1) worst case over all chains; its exact range and both extremal regimes are classified with no parameter left open.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/slhdsa-wots-checksum-signer-work-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean: pnp check research/submissions/slhdsa-wots-checksum-signer-work-exact-frontier.json and hosted preflight; artifact imports VCVio.Algorithms.ComplementaryChecksum.Basic and VCVio.Algorithms.RadixEncoding in the bundle imports array, no sorry, no native_decide, statement baseline-only with no self-definitions, namespace Contribution closed by exactly one end Contribution. Exhaustive witness: all payloads for radices 2..16 and payload lengths 1..6 at the minimal sufficient checksum width, 50871882 cases, both bounds and both equality classifications checked exactly. Compile: GitHub Actions inescz-cyber/ethpq-compile-check run 50807829481 SUCCESS, lake build VCVio.Algorithms.ComplementaryChecksum.Basic VCVio.Algorithms.RadixEncoding exit 0, candidate lean --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "kind": "lemma",
+  "limitations": "Digit-sum work only: this prices total chain steps of one WOTS+ word, not verifier steps (the complementary len * (w - 1) minus this total), not FORS or hypertree work, and no distribution over random payloads. The checksum-width hypothesis l1 * (w - 1) < w ^ l2 is the same sufficiency hypothesis upstream incomparability requires; truncated checksums are not classified here.",
+  "novelty": "Search-first 2026-12-21 via GitHub API on post-quantum-signatures: chainStepsCore total 0, wotsFullDigits sum total 0, fullDigits sum total 0, slug total 0. The nearest open record is #3796, the arbitrary-encoding checksum incomparability frontier over ComplementaryChecksum.append/value: it classifies when appended words stay incomparable and when a monotone decoder exists, but states no digit-sum or signer-work bound. Upstream WotsChecksum proves incomparability and the checksum value bound; RadixEncoding proves only the one-sided pred_le_sum_append lower bound w - 1 for the full-word digit sum, which is strictly weaker than the exact lower end here whenever the maximal checksum digit sum exceeds w - 1. No record states the exact total-work range or either equality classification.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio HashSig/SLHDSA/WotsChecksum.lean at de1c84d6 (wotsChecksumValue, wotsFullDigits, wots_fullDigits_incomparable)",
+      "relationship": "Pinned upstream FIPS 205 WOTS+ checksum word whose total signer chain-step count this record prices exactly."
+    },
+    {
+      "reference": "Verified-zkEVM/VCVio VCVio/Algorithms/RadixEncoding.lean at de1c84d6 (digitsOfBaseW, pred_le_sum_append_of_fromBaseW_add_sum)",
+      "relationship": "Pinned digit encoding; its w - 1 lower bound on the full-word digit sum is sharpened here to the exact digit sum of the maximal checksum with equality classification."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3796 exact checksum-encoding frontier (open)",
+      "relationship": "Arbitrary-encoding incomparability and monotone-decoder frontier over the same complementary checksum; no digit-sum work bound, disjoint statement."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Limitation hunt 2026-12-21 over the pinned Policy v7 stack avoiding the saturated draw/reservation/weight family: HashSig/SLHDSA/WotsChecksum.lean at VCVio de1c84d6 proves incomparability of the WOTS+ full word but never its digit sum, although that sum is the signer's total hash chain-step count and the track objective prices signing work quantitatively. Exhaustive witness over radices 2..16 and payload lengths 1..6 (50871882 payloads) confirmed the exact range and both equality classifications, then formalized over the pinned declarations via the digit-sum defect monotonicity c - digitSum c. Anti-duplication searches for chainStepsCore, wotsFullDigits sum, fullDigits sum and the slug returned zero records.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio Contributors"
+        ],
+        "priority_evidence": "wotsChecksumValue, wotsFullDigits, wotsFullDigits_length, wots_fullDigits_pointwiseLE_imp_dig_eq and wots_fullDigits_incomparable read in HashSig/SLHDSA/WotsChecksum.lean at de1c84d6; no digit-sum or total-work statement is present.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/HashSig/SLHDSA/WotsChecksum.lean",
+        "relationship": "Pinned upstream WOTS+ checksum word whose signer work this record prices.",
+        "title": "VCVio SLH-DSA WOTS+ checksum incomparability"
+      }
+    ]
+  },
+  "research_direction": "SLH-DSA WOTS+ checksum word: exact total signer chain-step frontier",
+  "schema_version": 3,
+  "title": "SLH-DSA WOTS+ signer work exact: full-word digit sum between maximal-checksum digit sum and l1*(w-1), equality iff checksum single-digit resp. same w-block"
+}
