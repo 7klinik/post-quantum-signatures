@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned EthLib SHA-256 exact round frontier: round and 16-round rounds are permutations, constant/schedule fiber is exactly K+W",
+  "claim": "For the pinned EthLib SHA-256 module (EthLib 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c, FIPS 180-4 section 6.2.2), the compression round layer is an exact permutation of the eight-word State, with no hypotheses. First, for every round constant K and schedule word W, the map s |-> Sha256.round s K W is bijective: the shift register returns a, b, c, e, f, g directly, T2 is recomputed from them, T1 is recovered from the new a, then d from the new e and h from T1, giving an explicit two-sided inverse, so distinct working states never merge in a round and every output state has exactly one preimage. Second, for every schedule Window w and every t with t + 16 <= 64, the pinned sixteen-round block Sha256.rounds s w t is bijective in s, as a composite of sixteen round permutations at the pinned constants K[t]..K[t+15]; in particular each of the four window blocks that Sha256.compress runs permutes the working state before the feed-forward addition. Third, the constant/schedule dependence is exact: for every state s and words K, W, K', W', round s K W = round s K' W' if and only if K + W = K' + W' in UInt32, so a round sees the constant and the schedule word only through their sum and every fiber of the (K, W) parametrization is exactly one sum class. SHA-256 is the hash of the SP 800-208 LMS/XMSS hash-based signature family and of HMAC/PBKDF2 seed derivation in the pinned stack; only the round-layer statements above are proved.",
+  "novelty": "Searched 2026-12-22: the live research-branch tree (1208 submission slugs; the four sha256 slugs are ch/maj fiber, chain split/resume, window block dependency and the SP 800-208 LMS/XMSS verify-cost law, none a round permutation or K+W fiber), the bricks index (Sha256.round, sha256-round and SHA-256 round all 0), and GitHub PR search open+closed (Sha256 round permutation bijective 0; SHA-256 compression permutation exact returns only the closed schedule-window permutation #2613 and a Joux multicollision note). EthLib's own Proofs module for SHA-256 proves the FIPS spec equivalence, padding and digest laws, but no round or rounds bijectivity and no constant/schedule fiber. Nearest work is distinguished in prior_art: credited SHA-512 round permutation is a different pinned hash with a 64-bit eight-word round; the SHA-256 schedule-window permutation permutes the message window, not the working state; own rejected ChaCha20 round permutation (#3571, decided 2026-12-22) is an AEAD round layer outside the hash-based signature scope, whereas SHA-256 is the SP 800-208 LMS/XMSS signature hash itself.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/ethlib-sha512-rounds-exact-permutation-frontier.json",
+      "relationship": "Credited pinned EthLib SHA-512 round exact permutation frontier. Different hash: 64-bit words, different Sigma/Ch/Maj round and no constant/schedule-word fiber; no SHA-256 round, rounds or K+W fiber proved there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2613",
+      "relationship": "Closed pinned SHA-256 schedule-window exact permutation: Window.next is bijective on the sixteen-word message window. This submission permutes the eight-word working State under round and rounds and classifies the (K, W) fiber; the window map is not reproved."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/ethlib-sha256-ch-maj-exact-fiber-frontier.json",
+      "relationship": "Credited SHA-256 Ch/Maj exact fiber frontier for the two Boolean round functions in isolation. No round or rounds bijectivity on State and no constant/schedule sum fiber is stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3571",
+      "relationship": "Own jury-rejected pinned EthLib ChaCha20 quarter/double-round permutation (decided 2026-12-22): an AEAD round layer. SHA-256 is instead the hash function of the SP 800-208 LMS/XMSS hash-based signatures in scope for this track, and the K+W fiber classification has no ChaCha analogue."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Hash/Sha256.lean",
+      "relationship": "Upstream EthLib proofs for the same pinned module: FIPS 180-4 spec equivalence of round/compress/digest, padding and length laws. No round or rounds bijectivity and no (K, W) fiber is stated or proved there."
+    }
+  ],
+  "research_direction": "Exact permutation and constant/schedule fiber frontier of the pinned EthLib SHA-256 round layer used by SP 800-208 LMS/XMSS hash-based signatures.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Hash/Sha256.lean",
+        "title": "EthLib SHA-256 (FIPS 180-4)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned definitions of State, Window, round, rounds and compress whose round layer is proved to be a permutation with exact K+W fiber here.",
+        "priority_evidence": "Pinned EthLib commit in the track Policy v7 stack, predating this submission."
+      }
+    ],
+    "discovery_basis": "Searched post-quantum-signatures on 2026-12-22: live research tree 1208 submission slugs (four sha256 slugs, none round permutation or K+W fiber), bricks index (Sha256.round/sha256-round/SHA-256 round 0), GitHub open+closed PR search (Sha256 round permutation bijective 0; compression permutation only closed schedule-window #2613). Nearest families (credited SHA-512 round permutation, SHA-256 window permutation and Ch/Maj fiber, upstream SHA-256 proofs, own rejected ChaCha20 round permutation) distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-sha256-round-rounds-permutation-exact-fiber.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and the listed imports (pinned EthLib.Cryptography.Hash.Sha256 plus Mathlib tactic/data imports), lean --trust=0 exit 0; audit Contribution.result axioms: propext, Classical.choice, Quot.sound only. No sorry/native_decide/bv_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4A0Bb66E18685edd000d5116A39DcDd7af48D388",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized in Lean the exact round frontier of pinned EthLib SHA-256: round bijective on the eight-word State for every constant and schedule word via the explicit shift-register inverse, the sixteen-round rounds block bijective for every window and admissible t, and the exact fiber round s K W = round s K' W' iff K + W = K' + W'."
+  },
+  "limitations": "Only the round-layer statements in the claim are proved. No claim is made about SHA-256 collision or preimage resistance, the feed-forward compress map as a function of the chaining value, the message schedule, padding, or any signature scheme's security; rounds bijectivity is for the working state at a fixed window and t, and the fiber statement fixes the state s. The result is the exact invertibility, non-merging and constant/schedule dependence of the pinned round functions."
+}
