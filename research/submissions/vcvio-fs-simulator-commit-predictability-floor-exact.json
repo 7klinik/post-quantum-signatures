@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio Fiat-Shamir simulator commit-predictability floor exact: beta >= 1/|Commit|, equality iff simulator commitments uniform",
+  "claim": "For the pinned VCVio Sigma-protocol layer behind the Fiat-Shamir signature transform, the CMA-to-NMA reduction prices random-oracle programming collisions by the HVZK simulator's commit predictability beta (ChallengeVerifyProtocol.simCommitPredictability: no single commitment value is output with probability above beta), entering the EUF-CMA bound as qS*(qS+qH)*beta. Over a finite nonempty commitment space with a nonempty statement space, every feasible beta satisfies 1/|Commit| <= beta, and beta = 1/|Commit| is feasible if and only if the simulator's commitment marginal is exactly uniform at every statement. The programming-collision term therefore has an exact floor qS*(qS+qH)/|Commit| that no simulator can price below, and attaining the floor is equivalent to uniform simulator commitments (the Schnorr case), not to a merely small min-entropy defect: any non-uniform commitment marginal forces beta strictly above the floor.",
+  "novelty": "Upstream VCVio defines simCommitPredictability as a hypothesis consumed by the Fiat-Shamir CMA-to-NMA and EUF-CMA bounds and instantiates it for Schnorr at beta = 1/|G|; it never determines the feasible range of beta or the equality case. Screening 2026-12-22: credited research submissions (1234 slugs, research head df0667d2; no predictability/simulator/fiat work, sigma hits are SHA-512 permutations and challenge-encoding injectivity), the bricks index (generated 2026-12-21T00:43:23Z, 4010 bricks; simCommitPredictability zero hits), GitHub open (495 titles) plus closed (2500 titles) PRs (no predictability/simulator-commit/Pointcheval work; Fiat-Shamir hits are with-aborts conservation/support/loss and a sigma support frontier #3717), and GitHub PR search for simCommitPredictability, predictability floor and programming-collision beta (zero hits each; commit predictability hits only the HVZK transfer frontier #3612) contain no such floor. The partition of unit mass over commitment values, with its equality case, is what forces both the floor and the uniformity classification.",
+  "limitations": "It prices only the simulator commitment marginal over a finite commitment space; it does not bound the HVZK distance zeta, the forking term, or simulator behaviour on challenge/response marginals, and it assumes a nonempty statement space (with no statements the predictability predicate is vacuous). Attaining the floor is a statement about the marginal law, not about computational simulatability of a uniform-commitment simulator for a concrete protocol.",
+  "research_direction": "Fiat-Shamir Sigma-transform parameter frontier: exact floor and equality classification for the simulator commit-predictability term in the EUF-CMA bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SigmaProtocol.lean",
+      "relationship": "Pinned upstream ChallengeVerifyProtocol.simCommitPredictability definition (commit marginal pointwise bound beta) and simChalUniformGivenCommit. Defines the parameter; no feasible-range floor or equality classification."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Security.lean",
+      "relationship": "Pinned upstream euf_cma_to_nma / euf_cma_bound consuming beta in the loss qS*zeta + qS*(qS+qH)*beta. Uses beta as a hypothesis; never lower-bounds it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3612",
+      "relationship": "Open: HVZK transfer frontier pricing honest joint mass via simulator conditional uniformity of the challenge given the commitment, within zeta of Pr[commit]/|Chal|. Conditional challenge law, not the commitment marginal predictability floor or its uniformity equality case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3959",
+      "relationship": "Open: Fiat-Shamir CMA-to-NMA exact frontier on hash-bound sufficiency and cache hit/miss signing charges. Reduction accounting, not the feasible range of the predictability parameter beta."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3717",
+      "relationship": "Open: Fiat-Shamir sigma support frontier (message invisible in sign/verify support). Reachability classification, not a probability floor for simulator commitments."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2877",
+      "relationship": "Credited vcvio-sigma-challenge-injectivity-exact: challenge-encoding injectivity iff special-soundness transfer under challenge restriction. Soundness transfer, not simulator predictability."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1234, research head df0667d2), bricks index (2026-12-21T00:43:23Z, simCommitPredictability zero hits), open PR titles (495), closed PR titles (2500) and GitHub PR search for simCommitPredictability/predictability floor/programming-collision beta (zero hits) on 2026-12-22; upstream consumes beta as a hypothesis in the Fiat-Shamir bound with no floor or equality case.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SigmaProtocol.lean",
+        "title": "VCVio Sigma protocols and simulator commit predictability (pinned Policy v7)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines ChallengeVerifyProtocol.simCommitPredictability, the parameter whose exact floor and equality case the root statement determines.",
+        "priority_evidence": "Pinned Policy v7 VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures .open-math/open-policy.json."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/FiatShamir/Sigma/Security.lean",
+        "title": "VCVio Fiat-Shamir EUF-CMA security bound (pinned Policy v7)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Consumes beta in the qS*(qS+qH)*beta programming-collision loss, the downstream term the floor prices.",
+        "priority_evidence": "Pinned Policy v7 VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures .open-math/open-policy.json."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-fs-simulator-commit-predictability-floor-exact.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-fs-simulator-commit-predictability-floor-exact.json --lean. Selected theorem Contribution.result, imports [VCVio.CryptoFoundations.SigmaProtocol]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact floor and uniformity equality classification for Fiat-Shamir simulator commit predictability (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
