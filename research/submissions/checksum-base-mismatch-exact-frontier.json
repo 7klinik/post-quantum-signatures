@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact checksum base-mismatch frontier: rigidity iff verifier base at least signer base, saturation identity (formal)",
+  "claim": "A Winternitz-style one-time signature encodes hash-chain positions as digits below a signer base b; its security is incomparability: a payload advancing coordinatewise whose complementary checksum (pinned VCVio value) does not increase must be identical. If the verifier evaluates that checksum at a different base c, a parameter mismatch or downgrade between signer and verifier configurations, theorem ChecksumBaseMismatch.result classifies exactly when security survives, with zero candidate-defined declarations in the root statement: for every b >= 2 and every c, rigidity for all b-bounded payloads (Forall2 (<=) xs ys and value c xs <= value c ys force xs = ys) holds iff b <= c. The necessity direction is witnessed explicitly: every smaller verifier base c < b admits an explicit one-digit forgery direction [c-1] advancing to [b-1] with saturated checksum value c equal on both sides. Unconditionally, for arbitrary digit lists, the saturation identity value c xs + sum of min d (c-1) = length * (c-1) holds, and value is monotone in the base with exact equality frontier: for c <= c', value c xs = value c' xs iff c = c' or every digit is at least c'-1.",
+  "novelty": "New structural family: classification of signer/verifier checksum-base mismatch, rather than a digit recoding, a specific encoding, a capacity or a census. The threshold b <= c is exact in both directions: at or above the signer base the pinned checksum rigidity transports unchanged, and below it checksum terms saturate at zero once a digit reaches c-1, giving a one-digit forgery direction for every smaller base with no exceptions at c = 0 or c = 1. The saturation identity and the base-monotonicity equality frontier (equality iff equal bases or all digits saturated) are proved for arbitrary unbounded digit lists, so the result also pins exactly what a mismatched verifier checksum can and cannot see. Three-gate check 2026-12-22: research ledger 1265 slugs zero hits for base-mismatch, downgrade and checksum-base; bricks live 1200 indexed zero matches for checksum base mismatch, base mismatch incomparability and checksum saturation; PR search ChecksumBaseMismatch 0 and base-mismatch checksum 0.",
+  "prior_art": [
+    {
+      "reference": "merged PR #2464 (VCVio complementary checksum exact frontier) and credited wots-checksum-incomparability",
+      "relationship": "Checksum value interval, extremal fibers and incomparability at the matched base. Here the classified object is the pair of bases itself: exactly the verifier bases c >= b transport that rigidity to b-bounded payloads, with a saturated one-digit forgery below the threshold. No value-interval or fiber claim is repeated."
+    },
+    {
+      "reference": "open PR #3796 checksum-encoding-exact-frontier (incomparability, monotone decoder, forgery witness)",
+      "relationship": "Encoding/decoder frontier at a fixed checksum base. Here there is no decoder and no encoding choice: the variable is the checksum base c against the signer digit bound b, and the result is the iff threshold b <= c plus the saturation identity and base-monotonicity equality frontier for arbitrary digit lists."
+    },
+    {
+      "reference": "author's closed PR #3758 digit-recoding checksum incomparability frontier (merit 0)",
+      "relationship": "Classification of digitwise recodings f preserving incomparability. Here digits are not recoded at all; the signer bound b and verifier base c are distinct parameters and the exact threshold, saturation identity and equality frontier are new."
+    },
+    {
+      "reference": "research ledger, bricks and PR search (2026-12-22)",
+      "relationship": "1265 credited submission slugs: base-mismatch, downgrade, checksum-base all zero hits (mismatch only leanxmss-mirror-mismatch-frontier, a mirror-input result). Bricks live 1200 indexed: three queries zero matches. PR search ChecksumBaseMismatch 0, base-mismatch checksum 0; nearest open #3796 distinguished above."
+    }
+  ],
+  "research_direction": "Winternitz checksum parameter mismatch: exact verifier-base threshold, saturation identity and equality frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate prior-art search 2026-12-22: research branch tree 1265 submission slugs scanned (base-mismatch/downgrade/checksum-base zero hits, slug absent upstream); pnp bricks --track post-quantum-signatures live queries (1200 indexed) for checksum base mismatch, base mismatch incomparability, checksum saturation and symbol ChecksumBaseMismatch returned 0 matches; GitHub PR search ChecksumBaseMismatch 0 and base-mismatch checksum 0, nearest neighbours merged #2464, open #3796 and closed #3758 distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/checksum-base-mismatch-exact-frontier.json",
+    "reproduce": "Version-2 bundle, imports [Mathlib.Tactic, VCVio.Algorithms.ComplementaryChecksum.Basic], theorem ChecksumBaseMismatch.result. Checked locally with Lean 4.36.0 (lean --trust=0, module header with the bundle imports; pinned VCVio ComplementaryChecksum.Basic olean) exiting 0, axioms only propext, Classical.choice, Quot.sound, no sorry/native_decide; pinned pnp check run before submission (see PR body)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xeD8989de283357ccf9E84eeAd43F0952ddb6Ab92",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "The contributor (AI-assisted, model muse-spark) ran the three-gate prior-art search, formulated the checksum base-mismatch classification (rigidity iff verifier base at least signer base, saturated one-digit forgery below, saturation identity, base-monotonicity equality frontier), formalized it with zero candidate-defined declarations in the root statement anchored at pinned VCVio value, and verified it locally."
+  },
+  "limitations": "The classification is for the complementary-checksum rigidity formulation of one-time security with a uniform verifier base c against signer digit bound b; concrete hash-chain instantiation, checksum digit encoding length, and per-coordinate bases are not formalized, and no new encoding or security improvement is claimed. Non-milestone jury route; fills the post-quantum-signatures slot after the author's #3758 closed merit 0, importing only Mathlib.Tactic and the pinned VCVio complementary-checksum module already merged hosted in #2464 (avoiding Sphincs.Constants and Statement.* imports)."
+}
