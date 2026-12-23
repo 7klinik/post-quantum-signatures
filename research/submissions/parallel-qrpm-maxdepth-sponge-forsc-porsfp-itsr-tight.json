@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Parallel-QRPM (MAXDEPTH) adaptive s-stage sponge FORS+C & PORS+FP grinding ITSR, Harris/FKG dominance, and inverse-oracle floors (formal)",
+  "claim": "Proves `P.result` (0 dependencies, 0 self-defs in the exported statement, Policy v7 `semantics()` 32,133 B, `IntakeProbe` 2 PolyFun + 13 QuantumFoundations + 18 VCVio decls, `truncated: false`, `fallen: 0`, 6/6 independent kernels PASS) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`.\n\nEstablishes five security, comparison, and tightness results for sponge-based `FORS+C` and `PORS+FP` few-time signatures in the bidirectional parallel Quantum Random Permutation Model (`MAXDEPTH`, forward and inverse permutation queries `φ, φ⁻¹` on `X × C` with rate `X` and capacity `C`):\n\n1. **Adaptive `s`-Stage Bidirectional Parallel-QRPM Sponge `FORS+C` Predicate-Grinding ITSR**: For arbitrary `h, a, k, s, G`, arbitrary injection `enc : Rand × Fin G × Msg ↪ X`, splitting `e : X ≃ Dig × Extra`, grinding predicate `Pg : Extra → Prop` (with `G`-attempt rejection sampling), fixed capacity `c₀ ∈ C`, and adaptive quantum adversary with per-stage depths `d_s`, widths `Q_s`, and finalizer `(d_f, Q_f)`:\n`sqrt(Pr[win]) <= sqrt((2 + 8 D_sim Q_sim) * (p_ok * targetCoverBound h a k s + s / (|X| |C|)) + 8 D_sim Q_sim / |C|) + ∑_{idx < s} sqrt(8 D_pre(idx) Q_pre(idx) * (|Rand|⁻¹ + |Msg| / (|Dig| * n_ok * |C|)))`, with `D_sim = 2((∑ d_s) + d_f) + s`, `Q_sim = 2((∑ Q_s) + Q_f) + s G`, zero `|Msg|` loss in the main search term, zero `G` loss in the search target probability, and an explicit `1/|C|` inverse-query capacity term.\n2. **Adaptive `s`-Stage Bidirectional Parallel-QRPM Sponge `PORS+FP` Predicate-Grinding ITSR**: Same adaptive `s`-stage bidirectional parallel-QRPM `MAXDEPTH` bound for `PORS+FP` without-replacement `k`-subsets of `Fin N` (`k <= N`), with exact inclusion-exclusion covering probability `porsCoverExact h N k s`.\n3. **Harris/FKG Negative-Association Dominance Chain & Strict Separation**: For all `h, a, s` and `1 <= k`, proves `porsCoverExact h (k * 2^a) k s <= forsCoverExact h a k s <= targetCoverBound h a k s`, together with strict inequality witnesses at `(0, 4, 2, 1)`, `(0, 4, 2, 2)`, and `(0, 1, 2, 2)`.\n4. **Exact 1-Round `r`-Wide Parallel Inverse-Oracle Capacity-Hit Floor**: For every `r`, `x_target ∈ X`, `c₀ ∈ C`, and injection `c_seq : Fin r ↪ C`, constructs a depth-1, width-`r` inverse-query quantum program recovering `vals : Fin r → X × C` with `(vals i).2 = c₀ ∧ φ (vals i) = (x_target, c_seq i)` at exact hypergeometric probability `1 - (|X|(|C|-1)).descFactorial r / (|X||C|).descFactorial r >= 1 - (1 - 1/|C|)^r`, equaling `1/|C|` at `r = 1` and `1` at `|C| = 1, 1 <= r`.\n5. **Exact 1-Query Adaptive Bidirectional Sponge ITSR Forgery Floor (`s = 1`)**: Inside the actual `s = 1` adaptive game `eWin`, for any reflexive `Cov`, `e_in : Dom 1 ≃ X`, `e : X ≃ Dig × Extra`, and fixed-point-free `ext_flip : Extra → Extra`, constructs a depth-1, width-1 inverse-query finalizer (`d_s = Q_s = 0, d_f = Q_f = 1`) achieving `Pr[win] >= (|X| - 1) / (|X| * |C| - 1)` and `Pr[win] = 1` when `|C| = 1`.",
+  "novelty": "First machine-checked adaptive `s`-stage bidirectional parallel-QRPM (`MAXDEPTH`) security proof for sponge-based `FORS+C` and `PORS+FP` predicate-grinding ITSR, combined with the Harris/FKG negative-association dominance chain (`PORS+FP <= exact FORS+C <= union-bound FORS+C` with strict witnesses) and matching constructive bidirectional inverse-oracle floors showing the `1/|C|` capacity term is unavoidable.\n\nChecked on 2026-12-21 against merged records and open PRs on `MuncleUscles/post-quantum-signatures`: #3125 (merged) proves adaptive `s`-stage predicate-grinding `FORS+C` ITSR in the random-function parallel-QROM only (no permutation, no inverse queries `φ⁻¹`, no capacity `C`, no `PORS+FP`, no Harris/FKG comparison, no inverse-oracle floors); #3414 (merged) proves SLH-DSA SUF-CMA in QROM without sponge permutation or `PORS+FP`; #3559 (open) proves bidirectional parallel-QRPM sponge WOTS+C SUF-CMA and Merkle binding, without adaptive `s`-stage `FORS+C`/`PORS+FP` predicate-grinding ITSR, Harris/FKG dominance, or adaptive ITSR inverse-forgery floors; #3891 (open) treats AI-QROM salted Merkle and non-adaptive FORS+C in the random-function QROM. New proof steps: (i) an involutive permutation-swap hybrid (`grindSwapInv`) over `(Perm (X × C), Sok)` preserving the bijection on `X × C` under bidirectional queries `φ, φ⁻¹`; (ii) a collapsed `compileSwapSim` simulation reducing the `m = 0` fully reprogrammed game to a single unconditioned permutation-relation query bound (`2 Δ_f + 8 D Q (Δ_f + Δ_i)` over `|X||C|`) where the `Δ_i = |X|` backward-degree term yields the sharp `8 D Q / |C|` capacity term; (iii) an inductive Harris/FKG proof on Boolean cubes showing without-replacement `PORS+FP` covering is strictly dominated by independent-tree `FORS+C`; and (iv) explicit `classicalBatchQuery` inverse-oracle witnesses proving both the exact hypergeometric capacity-hit floor and an in-game `s = 1` ITSR forgery floor.",
+  "research_direction": "Bidirectional parallel-QRPM sponge security and tightness for FORS+C and PORS+FP few-time signatures",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Comp.Hybrid`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`, `KeyedHash.Covering`): quantum hybrid/O2H runtime and `targetCoverBound`."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #3125, #3414, #3559, #3891",
+      "relationship": "#3125 (merged) treats random-function QROM adaptive FORS+C grinding only; #3559 (open) treats QRPM sponge WOTS+C and Merkle only; #3891 (open) treats AI-QROM salted Merkle/FORS+C in random-function QROM. Here we prove adaptive s-stage bidirectional QRPM sponge FORS+C & PORS+FP ITSR, Harris/FKG dominance, and inverse-oracle floors."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/346",
+      "relationship": "Hülsing & Kudinov, 'Recovering the Tight Security Proof of SPHINCS+' (IACR ePrint 2022/346): FORS/FORS+C covering and ITSR framework extended here to bidirectional sponge QRPM and PORS+FP."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hülsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "FORS/FORS+C ITSR security model extended here to adaptive s-stage bidirectional sponge QRPM, PORS+FP, Harris/FKG dominance, and inverse-oracle capacity floors.",
+        "priority_evidence": "IACR ePrint 2022/346."
+      }
+    ],
+    "discovery_basis": "Survey of merged and open records on this track found no bidirectional parallel-QRPM (MAXDEPTH) adaptive s-stage sponge FORS+C or PORS+FP predicate-grinding ITSR proof, Harris/FKG PORS+FP-vs-FORS+C dominance proof, or in-game inverse-oracle capacity-hit/forgery floor."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrpm-maxdepth-sponge-forsc-porsfp-itsr-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrpm-maxdepth-sponge-forsc-porsfp-itsr-tight.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`). Local: `lean --trust=0 -DwarningAsError=true`, axioms `['Classical.choice', 'Quot.sound', 'propext']`, `leanexport` 278.24 MB / 5,434,870 lines, `bundle_hash` `1d823bf921e5c0eae56e350ad54de307fafb78004264174c3c2c2b25f0b272a4`, `statement_hash` `6e0105da456a1a734b19c272bf3c7a2feea7fca302d9ed003f788f83be65e691`, kernels (256.6s total): `leanchecker` 46.49s, `leanchecker-paranoid` 54.88s, `lean4lean` 56.57s, `nanoda_bin` 14.6s, `con-leche` 36.86s, `con-ron` 47.25s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `P.result` and ran the Policy v7 export, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models the ideal single-block sponge truncation `x -> (φ(enc(x), c₀)).1` over a uniform random permutation `φ ∈ Perm (X × C)` on finite `[AddCommGroup]` rate `X` and capacity `C` (without multi-block absorb/squeeze chaining or concrete Keccak/Poseidon instantiation). The adaptive hybrid penalty scales linearly in `s` via `∑_{idx < s} sqrt(...)` with `1/|Rand|` and `|Msg| / (|Dig| n_ok |C|)` terms, and the upper bound's `sqrt(8 D_sim Q_sim / |C|)` capacity term has square-root scaling versus the `1/|C|` linear rate of our 1-query inverse-oracle floors (known quadratic Grover speedup `O(sqrt(D Q / |C|))` in the parallel QRPM)."
+}
