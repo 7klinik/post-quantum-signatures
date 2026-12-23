@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact frontier of pinned VCVio marked replies: q-epsilon bound iff per-address rate, sharp single query",
+  "claim": "For the pinned VCVio random-oracle marked-reply layer (randomOracle.hasMatch / occupiedAt over a lazy cache, the event that a selected address holds a reply satisfying a mark, charged once per distinct occupied selected address), the q*epsilon bound is exact: it holds for every program, starting cache with no match and budget q iff every selected address's fresh-reply mark probability is at most epsilon. A single fresh query at a selected address from a match-free cache with no occupied selected addresses attains its mark probability exactly, so the per-address rate cannot be lowered. Every run only extends the cache, matches and occupied selected addresses persist along it with occupied count monotone, and revisiting an occupied address returns the exact indicator of the pre-existing match-and-count condition, never a second charge, so an initially present match is detected with probability exactly 1 and the no-initial-match hypothesis is necessary.",
+  "novelty": "Upstream MarkedReplies proves only the one-way bound prEvent_hasMatch_and_count (probability at most q*epsilon under a per-address rate bound and no initial match) via a potential step; occupiedAt monotonicity there is private. Not stated upstream: the converse threshold (bound for all programs iff per-address rate at most epsilon), single-query sharpness attaining the mark probability, match/occupied persistence along arbitrary runs with count monotonicity, and the revisit indicator law giving necessity of the no-initial-match hypothesis. hasMatch/occupiedAt/marked-replies searches on the track return zero PRs and zero credited-ledger hits (2026-12-23).",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/RandomOracle/MarkedReplies.lean at pinned VCVio@de1c84d6 (occupiedAt, hasMatch, isPotentialStep_hasMatch, prEvent_hasMatch_and_count)",
+      "relationship": "Pinned upstream layer this result characterizes. Upstream states the q*epsilon upper bound only; the iff threshold, sharpness, persistence, hypothesis necessity and revisit indicator are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3862 (credited 225): exact frontier of pinned VCVio weighted query cap",
+      "relationship": "Nearest in-flight query-accounting work by this author; weighted budget refusal is a different object from marked-reply hit probability priced per distinct occupied address."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3857 (credited 150): exact frontier of pinned VCVio expected charged-query count",
+      "relationship": "Credited expected-query accounting by this author; charged-query expectations are disjoint from the marked-reply threshold and sharpness proved here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4191 (open): VCVio ObservationOracle trace exact frontier",
+      "relationship": "In-flight observation-trace leakage work by this author; side-channel traces are disjoint from random-oracle marked-reply hits."
+    }
+  ],
+  "research_direction": "ROM/QROM signature reductions: exact marked-reply hit bound for random-oracle query accounting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened pinned VCVio QueryTracking/RandomOracle modules against the credited ledger (711 submissions) and open+closed+merged PRs on 2026-12-23 behind credited #3531 DeferredSampling and #3857 ExpectedQueryCount and in-judging #3862 WeightedCap and #4191 ObservationOracle; SyncSignatureAlg was occupied (open #4148/#4149/#4166), MarkedReplies/hasMatch/occupiedAt zero hits in all gates, upstream proves only the one-way q*epsilon bound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-marked-reply-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-marked-reply-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact frontier for the pinned VCVio marked-reply layer: q*epsilon bound iff per-address mark rate at most epsilon, single-query sharpness, match/occupied persistence along runs, and revisit indicator law. AI-assisted (Muse)."
+  },
+  "limitations": "Threshold iff is stated for finite epsilon (epsilon != top, matching the upstream bound hypothesis) and for the joint event of a terminal match with at most q occupied selected addresses, exactly as upstream charges it. Sharpness is attained by a single fresh query from a match-free cache with no occupied selected addresses; no claim is made about programs that first occupy unselected addresses. Persistence is support-level, not a probability statement."
+}
