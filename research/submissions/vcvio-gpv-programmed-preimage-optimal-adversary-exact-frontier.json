@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75"
+  },
+  "claim": "VcvioGpvProgrammedPreimageOptimal.result computes the exact optimal value of the programmed-preimage experiment in the pinned VCVio GPV hash-and-sign framework (the lattice hash-and-sign paradigm behind Falcon), for finite public-key, secret-key, preimage-domain and target-range types. The supremum over all programmed-preimage adversaries of GPVHashAndSign.programmedPreimageAdvantage equals the average over public keys and uniform targets of the largest posterior preimage mass, where the posterior mass of a candidate preimage at an observed public key and target mixes over every secret key that key generation pairs with that public key: the key-generation mass of the pair times the trapdoor sampler mass on the candidate. The value is attained by the deterministic adversary that names a posterior-most-likely preimage for the observed public key and target. Upstream VCVio instead bounds every such adversary by the trapdoor guessing probability, the worst-case largest sampler mass over honest keys and targets; the exact value proved here is the average posterior peak, so a sampler whose largest mass occurs only at rare keys or targets is priced at its average posterior peak rather than at its worst-case peak.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/vcvio-gpv-programmed-preimage-optimal-adversary-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-gpv-programmed-preimage-optimal-adversary-exact-frontier.json (imports listed in the artifact, no dependencies). Local Lean 4.36.0 --trust=0 clean, axioms propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Finite public-key, secret-key, domain and range types and the classical single-target programmed-preimage experiment only. The formula is the exact value of that experiment; it does not by itself restate the GPV EUF-CMA bound with the sharper term substituted, estimate the posterior peak for a concrete Falcon or lattice trapdoor sampler, or give a QROM statement. A negligible bound still needs a sampler-specific estimate of the average posterior peak.",
+  "novelty": "Upstream VCVio proves only the worst-case bound programmedPreimageAdvantage_le_trapdoorGuessingProbability: every adversary is at most the supremum over honest keys, targets and preimages of the trapdoor sampler pointwise mass, and the headline GPV bound charges that guessing probability times the query budget. The nearest credited track result prices the guessing probability itself from below (at least 1/|Domain|, equality iff the sampler is uniform at every honest key and target), and a credited regularity result characterises PSF regularity by pointwise fiber mass; neither computes what an adversary who sees the public key and target but not the secret key can actually achieve. This bundle proves the matching exact value: posterior mixing over the secret keys behind the observed public key, averaged over keys and uniform targets, with an attaining deterministic adversary. Searches of open, merged and closed pull requests for GPV, programmed-preimage, trapdoorGuessingProbability, guessing-probability and min-entropy found no exact optimal-adversary or average-of-maxima value for this experiment.",
+  "prior_art": [
+    {
+      "reference": "VCVio.CryptoFoundations.GPVHashAndSign.MinEntropy trapdoorGuessingProbability, programmedPreimageAdvantage_le_trapdoorGuessingProbability (pinned VCVio)",
+      "relationship": "Strongest precedent: the upstream worst-case guessing-probability bound on every programmed-preimage adversary, whose exact average posterior value this bundle computes."
+    },
+    {
+      "reference": "VCVio.CryptoFoundations.GPVHashAndSign.Basic programmedPreimageExperiment, programmedPreimageAdvantage, PreimageSampleableFunction (pinned VCVio)",
+      "relationship": "The exact-match experiment, adversary interface and PSF abstraction whose optimal value is computed."
+    },
+    {
+      "reference": "VCVio.CryptoFoundations.GPVHashAndSign.Security euf_cma_collision_bound (pinned VCVio)",
+      "relationship": "Downstream consumer: the GPV EUF-CMA bound charging the guessing probability times the sign-plus-hash query budget for the exact-match branch."
+    },
+    {
+      "reference": "Gentry, Peikert, Vaikuntanathan, Trapdoors for Hard Lattices and New Cryptographic Constructions (STOC 2008)",
+      "relationship": "Classical background: preimage-sampleable functions and the hash-and-sign paradigm; sampler min-entropy prices exact-match forgery."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "The adversary view is the public key and target only, so its success mass at a candidate preimage is the posterior mass mixing over secret keys behind that public key; optimising the guess pointwise and averaging over keys and uniform targets gives the exact value, strictly below the worst-case guessing supremum when the sampler peak is concentrated on rare keys or targets.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "track contributors"
+        ],
+        "priority_evidence": "Upstream VCVio development precedes this formalisation; the exact optimal-adversary value is absent upstream.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "relationship": "Track territory and upstream VCVio development.",
+        "title": "VCVio GPV programmed-preimage exact optimal-adversary value: posterior average-of-max (formal)"
+      }
+    ]
+  },
+  "research_direction": "GPV hash-and-sign: programmed-preimage exact-match branch, trapdoor sampler min-entropy pricing.",
+  "schema_version": 3,
+  "title": "VCVio GPV programmed-preimage exact optimal-adversary value: posterior average-of-max (formal)"
+}
