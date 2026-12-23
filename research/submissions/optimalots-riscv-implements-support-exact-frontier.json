@@ -1,0 +1,68 @@
+{
+  "title": "Exact OptimalOTS RV64IM implements frontier: machine decisions are exactly the verifier decisions, never a trap",
+  "claim": "Contribution.result is the exact support frontier of a pinned OptimalOTS RV64IM submission that implements its verifier (OptimalOTS.Riscv.Submission.Implements and Submission.run, OptimalOTS@8b140a99). For every implementing submission, public key, message and signature bit string, a decision b is attained by the machine run at some cycle count on some oracle-answer path if and only if b is in the support of the Lean verifier, and the trap/fuel-exhaustion outcome none is in the support of no run. This is the acceptance agreement carrying Admissibility and strong unforgeability from the oracle-algorithm scheme onto the enrolled 340-cycle certificate machine.",
+  "novelty": "First exact Implements support classification on this ledger: credited-slug scan (research head ad311b72, 1331 submission slugs; implements 0 hits, riscv slugs only the four milestone records), live bricks index (4817 bricks generated 2026-12-23T09:50:30.915Z, 1265 on this track; Submission.Implements 0 hits, implements only #980 least-fuel/cycle frontier and an unrelated XMSS PathCache), and all-state PR search (Submission.Implements 0, Implements only milestone/certificate and unrelated XMSS items). The least-budget frontier #980 assumes CyclesAtMost and classifies fuel/cycle bounds; it does not state that reachable machine decisions equal reachable verifier decisions with no trap outcome.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#980 (closed, credited)",
+      "relationship": "Least uniform fuel and attained worst cycle count for an implementing submission under a cycle cap. Budget classification only; no decision-support equality or trap exclusion for arbitrary implementing submissions."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#518 (closed, credited)",
+      "relationship": "The enrolled 340-cycle RV64IM certificate itself. A single witness submission; no general Implements support frontier."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3293 (closed)",
+      "relationship": "Hinted-track accepting-cycle least bound over prover-chosen views. Different submission type (RiscvHint), cycle-bound readout only; no unhinted Implements decision agreement."
+    }
+  ],
+  "research_direction": "post-quantum-signatures: exact OptimalOTS RV64IM implementing-submission support frontier for the enrolled cycle certificates",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Slot refill after the hashInput framing family was merit-refused: searched the pinned OptimalOTS modules for an uncovered exact specification on the milestone dependency chain, deduplicated Submission.Implements/Submission.run against credited slugs, the live bricks index and all-state PRs, and selected the decision-support classification as the best uncovered near-miss.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Riscv.lean",
+        "title": "OptimalOTS.Riscv (pinned)",
+        "authors": [
+          "OptimalOTS contributors"
+        ],
+        "relationship": "Pinned Submission, Submission.run and Submission.Implements definitions the theorem is stated over.",
+        "priority_evidence": "Policy v7 library pin for post-quantum-signatures (OptimalOTS 8b140a99)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean",
+        "title": "OptimalOTS.OracleAlgorithm (pinned)",
+        "authors": [
+          "OptimalOTS contributors"
+        ],
+        "relationship": "Pinned oracle-algorithm Scheme whose verify computation the machine decisions are compared with.",
+        "priority_evidence": "Policy v7 library pin for post-quantum-signatures (OptimalOTS 8b140a99)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/Support.lean",
+        "title": "VCVio.OracleComp.Support (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned support API (support_map) used to transport reachable outputs across the Implements equation.",
+        "priority_evidence": "Policy v7 library pin for post-quantum-signatures (VCVio de1c84d6)."
+      }
+    ]
+  },
+  "limitations": "Decision-support agreement only: cycle bounds, image validity beyond the Implements hypothesis, oracle query sequences, admissibility, security and gas are not claimed, and no (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) tuple is proposed or changed, as no signature parameter is involved.",
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-riscv-implements-support-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-riscv-implements-support-exact-frontier.json (imports OptimalOTS.Riscv and VCVio.OracleComp.Support); hosted Lean verifies Contribution.result. Locally Lean 4.36.0 --trust=0 checks the assembled proof against stub definitions matching the pinned Submission/Implements equation and support_map, axioms only propext, Classical.choice and Quot.sound."
+  },
+  "attribution": {
+    "wallet": "0x56b98004B7236BF1190D47c1418018283fc2DA09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-slug, bricks and PR searches; formulated the exact decision-support classification over the pinned Submission.Implements; proved it by transporting support across the Implements map equation. AI assistance was used for search, drafting and checking; the contributor reviewed the statement and limits."
+  }
+}
