@@ -1,0 +1,102 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact buffer and read schedules for batched signature-tree openings in the pinned EthLib verifier",
+  "claim": "For any nonempty duplicate-free antichain of positions inside a tree, matched lists of values and helpers, any pure hash and any delivery permutation of the supplied positions, ProofBuffer.result fixes the exact EthLib verify trace and proves a sharp no-stall test. Number hashes from zero and drain the root at tick n. Let C(i) count cumulative read opportunities through i, M(i) count digest slots before issue, and x(i) be the read prefix length. Each operand at i must be a prior hash result or appear in both the first C(i) supplied positions and the first M(j)+j+max(0,C(i)−C(j)) supplied positions for every j from 0 to n. These tests suffice together. Every valid schedule has exactly x(i)−i live positions, and reads the full wire by the drain. When feasible, two schedules simultaneously attain the smallest and largest possible read counts at every tick. Each integer between them is attainable at that tick.",
+  "novelty": "The total hash count cannot predict whether a verifier can run under changing bandwidth and space. I turn #2157's reverse structural recording into a postorder program and execute it on the actual partitioned lists, relating each argument to the corresponding full rebuild via #3087. Distinct parents consume disjoint children. Combining that fact with prefix coverage turns subtraction of spent positions into the exact live count. The largest safe cumulative read count is the minimum of wire length, current cumulative bandwidth, and every space bound transported to the current tick. Future drops in space constrain earlier reads even if every current operand fits. I prove this envelope respects the per-tick bandwidth, then construct the opposite extremum with separate minimizing witnesses at adjacent ticks. Clamping a constant between the two schedules realizes the whole interval.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2157",
+      "relationship": "The census gives the successful placeholder run, hash count, separation and distinct positions. I reverse its trace into a program, realize the program over arbitrary values with the sorted helpers, and derive exact slot occupancy throughout the run."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3087",
+      "relationship": "The trace frontier identifies the operands of a recorded hash. I use it to label every step by rebuilt child values and prove the ordered input and buffer constraints for the complete trace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1272",
+      "relationship": "The closest open PR fixes the relative order of queries, allows early helper loads and varies the order of subtree evaluations. Here both the complete input permutation and the exact EthLib call order are fixed. I characterize variable read and space budgets and all attainable prefix lengths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1249",
+      "relationship": "Free-order hash-tree pebbling permits recomputation. My schedules preserve every EthLib call and retain each prefetched value until consumption."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1091",
+      "relationship": "Strahler register bounds optimize tree evaluation order. I handle input and memory constraints along the prescribed order, including stalls avoided by earlier reads."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3251",
+      "relationship": "The shard parser consumes a recursively ordered cut. I handle any given delivery permutation of an EthLib opening, including values followed by helpers in their native order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3258",
+      "relationship": "Optimizes caching of helper values between batches. This result concerns the live positions, read service and register pressure within a single multi-opening."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Multiproof.lean#L64-L112",
+      "relationship": "The pinned verifier forms the wire from opened and helper values, partitions by position, rebuilds in postorder and hashes the two children. Its observable call order and exact operands are the inputs to the resource theorem."
+    }
+  ],
+  "research_direction": "Batch signature aggregation. Size the digest buffer and schedule reads for mixed-height Merkle openings in EthLib verifier order.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2157",
+        "title": "EthLib multiproof hash-call conservation: supplied frontier = verifier hashes + 1, every helper necessary",
+        "authors": [
+          "zuotu295"
+        ],
+        "relationship": "The census gives the successful placeholder run, hash count, separation and distinct positions. I reverse its trace into a program, realize the program over arbitrary values with the sorted helpers, and derive exact slot occupancy throughout the run.",
+        "priority_evidence": "Credited PR head a75ef2c5e4bbc47657453a0e599aa2eecc973c17."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3087",
+        "title": "EthLib Merkle multiproof verifier hash-input trace exact frontier: recorded iff inside, not given, children rebuild, no given ancestor, left subtrees rebuild",
+        "authors": [
+          "rmib593193352"
+        ],
+        "relationship": "The trace frontier identifies the operands of a recorded hash. I use it to label every step by rebuilt child values and prove the ordered input and buffer constraints for the complete trace.",
+        "priority_evidence": "Credited PR head 1177b567e3fcd8e013697ff43fa4126a8ee96e8d."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Multiproof.lean#L64-L112",
+        "title": "Merkle multiproofs, helpers and verify",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "The pinned verifier forms the wire from opened and helper values, partitions by position, rebuilds in postorder and hashes the two children. Its observable call order and exact operands are the inputs to the resource theorem.",
+        "priority_evidence": "Pinned source at 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c."
+      }
+    ],
+    "discovery_basis": "Reviewed pnp list and multiproof bricks, the post-quantum-signatures evidence index and open research PRs including #1272, the cited register, cache and verifier proofs, and the pinned EthLib tree and trace definitions. The priority claim is limited to this search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/proof-buffer.json",
+    "reproduce": "Run pnp check research/submissions/proof-buffer.json --lean. Inspect structural, perform, exact_inputs, occupancy, necessary, sufficient, corridor and ProofBuffer.result."
+  },
+  "dependencies": [
+    {
+      "id": "pr-2157-a75ef2c5e4bb-f158df9d8d4a",
+      "use": "Use multiproof hash conservation on the antichain to obtain the successful structural run, its nodup positions, their separation from the wire and the exact final demand.",
+      "importance": "The reverse recorded order provides a value-independent execution trace. Its exact length and separation support the live-slot count and the output drain."
+    },
+    {
+      "id": "pr-3087-1177b567e3fc-977c6fa4e547",
+      "use": "Apply the verifier trace characterization to the actual hash arguments over arbitrary values and identify the stored value of each consumed child by its full-table rebuild.",
+      "importance": "The streaming criterion depends on positions. The trace theorem connects these positions to the exact operands of every observed hash even if supplied values coincide."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "claude-code"
+    },
+    "contributions": "With Codex, proved the transfer to the actual EthLib hash trace, the live-set invariant, the bandwidth and memory equivalence and the attainable prefix intervals. Checked synthetic EthLib traces against an independent finite state enumeration."
+  },
+  "limitations": "The proof models one ordered stream with no spills, reloads, early discards, recomputation or changes in hash order. Each position occupies a distinct digest slot even when values coincide. A tick reads first, then consumes two operands and writes their parent in a freed slot, or drains the root. It counts digest slots only, excluding position metadata, hash scratch and control state. The permutation describes delivery of values labeled by their original positions. The actual verify call keeps the original argument lists. The result assumes matching lengths and a valid antichain. It gives no serialization, gas, runtime or signature-security guarantee."
+}
