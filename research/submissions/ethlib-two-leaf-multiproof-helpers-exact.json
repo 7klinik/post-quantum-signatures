@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "EthLib@7e6e4b91 two-leaf Merkle multiproof helpers exact: h+ℓ-2 by LCA level, max 2h-2 iff opposite halves, min h-1 iff siblings (formal)",
+  "claim": "TwoLeafHelpers.result. For two distinct leaves a, b of a height-h EthLib Merkle tree (a, b < 2^h), let ℓ be the level of their lowest common ancestor (1 <= ℓ <= h, a/2^ℓ = b/2^ℓ, a/2^(ℓ-1) != b/2^(ℓ-1)). Then the multiproof helper list helpers h [⟨0,a⟩, ⟨0,b⟩] has exactly h+ℓ-2 nodes. Consequently two openings together need at most 2h-2 helpers, at least two fewer nodes than the 2h siblings of two standalone authentication paths, with equality iff the leaves lie in opposite halves of the tree (a/2^(h-1) != b/2^(h-1)), and the minimum h-1 iff they are sibling leaves (a/2 = b/2); both extremes are attained for every h >= 1. At the leanXMSS height h = 32 a two-leaf multiproof carries between 31 and 62 helper nodes, never the 64 of two separate paths.",
+  "novelty": "Prior records cover the single-leaf helper count and the adjacent-sibling pair saving, the helper membership characterization with the generic opened.length*h size bound, and the Position LCA order theory. None states the exact two-leaf helper count as a function of the lowest-common-ancestor level, nor the opposite-halves / sibling-leaf equality classifications of the maximum and minimum.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2618",
+      "relationship": "Single-leaf count and the adjacent-sibling pair (LCA level 1) saving only; no general two-leaf count by LCA level and no opposite-halves maximum classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2239",
+      "relationship": "Helper membership characterization and the generic opened.length*h bound; no exact two-leaf length formula or equality cases."
+    }
+  ],
+  "research_direction": "Merkle/hypertree geometry for hash-based signatures: exact multiproof helper counts.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2618",
+        "title": "Exact EthLib Merkle multiproof helper disjointness, single-leaf height conservation, and sibling-pair XMSS merge node savings",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Single-leaf count and the adjacent-sibling pair (LCA level 1) saving only; no general two-leaf count by LCA level and no opposite-halves maximum classification.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2239",
+        "title": "EthLib Merkle multiproof helpers exact frontier: membership iff sibling covers opened and helper covers none, antichain, size bound",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Helper membership characterization and the generic opened.length*h bound; no exact two-leaf length formula or equality cases.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Induction on tree height over the pinned EthLib helpers.go recursion, splitting on which subtree each leaf lies in; collision search over the credited corpus and open/closed PR titles for two-leaf helpers, lowest common ancestor multiproof and opposite halves found no such formula."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-two-leaf-multiproof-helpers-exact.json",
+    "reproduce": "Compile the artifact with Lean 4.36.0 against the pinned EthLib stack (imports EthLib.Cryptography.Merkle.Multiproof) and audit TwoLeafHelpers.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt over the pinned upstream definitions; no theorem of another record is used."
+  },
+  "limitations": "Exactly two distinct opened leaves inside the tree; opened nodes at mixed levels, duplicates and larger opening sets are not covered. Node byte size is not part of the statement."
+}
