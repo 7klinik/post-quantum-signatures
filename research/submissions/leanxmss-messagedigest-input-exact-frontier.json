@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanXMSS messageDigest hash-input exact frontier: 80-byte layout, joint injectivity in parameter/key/message/randomizer, sharp range",
+  "claim": "Over the pinned leanXMSS statement (leanVM b813e679, Statement.LeanXmss), the hash input of Verification.messageDigest is thInput P (tweakFields 12 0 0 key) (message bytes ++ littleEndianBytes 16 rho): the public parameter, the tag-12 address of the one-time key, the 32 message bytes and the 16 randomizer bytes. This input map is jointly injective with no slack: two such inputs are equal iff the public parameters, leaf keys, messages and randomizers are all equal, so no two distinct (P, key, message, randomizer) tuples ever hash the same addressed input and the message digest binds all four fields. The range is sharp: a byte string is such an input iff it has length 80, bytes 20-22 and 24-31 are zero and byte 23 is the tag 12; every such string arises from exactly one tuple. An implementation that drops the key or randomizer from the digest input, swaps message and randomizer, or writes a different tag byte diverges from this pinned specification.",
+  "novelty": "Fresh dedup 2026-12-22: research submission slugs (1246), PR titles (489 open, 3493 closed), bricks index from ethpq.org, and GitHub code search in the track repo. The name messageDigest occurs in no slug, no PR title and no code-search result for leanXMSS (bricks mentions are whole-signer and cost bricks only). Nearest work classifies the leanSPHINCS messageDigestCall input (closed PR #2424, a different scheme and function with a call counter), the tweak address and hasher input layout in general (closed PR #1407) and hasherInput fibers (closed PR #2523), and cross-scheme aliasing of the randomizer-base input (open PR #3960). None states the leanXMSS message-digest input's joint injectivity in parameter, leaf key, message and randomizer, or its sharp range characterization with the tag byte 12 and the zero address bytes.",
+  "prior_art": [
+    {
+      "reference": "Exact input law of pinned leanSPHINCS messageDigestCall: 84 bytes, injective in all five fields including the call counter (closed PR #2424, post-quantum-signatures)",
+      "relationship": "The leanSPHINCS message digest call input, a different scheme and function. This claim is the leanXMSS messageDigest input: 80 bytes, tag 12, jointly injective in public parameter, leaf key, message and randomizer, with its sharp range."
+    },
+    {
+      "reference": "leanXMSS tweak address and hasher input: exact 16-byte layout, range characterization and injectivity (addressBytes, hasherInput, thInput) (closed PR #1407, post-quantum-signatures)",
+      "relationship": "The general address and hasher-input layout for arbitrary fields and payload. This claim fixes the message-digest instance: the payload split into message and randomizer, joint injectivity in the four semantic fields, byte formulas for each field, and the exact range of 80-byte inputs."
+    },
+    {
+      "reference": "Pinned tweakable-hash input framing exact: hasherInput fibers are exactly same public parameter and same address-payload suffix (closed PR #2523, post-quantum-signatures)",
+      "relationship": "Fibers of the generic framing. This claim classifies the concrete message-digest input map itself, including that distinct messages or randomizers under one key never share an input and which byte strings occur."
+    },
+    {
+      "reference": "Remaining leanXMSS hash inputs never alias leanSPHINCS inputs: randomizer-base byte 23 is 7 against 0 in every addressed input (open PR #3960, post-quantum-signatures)",
+      "relationship": "Cross-scheme separation of the randomizer-base input. This claim is within leanXMSS: the message-digest input's own injectivity, layout and range, not aliasing against leanSPHINCS."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact hash-input layout, joint injectivity and sharp range of pinned leanXMSS one-time-signature message digests",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Dedup 2026-12-22 via local dedup data and GitHub API (gh_api.py, read-only): research submission slugs 1246, PR titles open 489 and closed 3493 keyword- and synonym-searched (messageDigest 0 in slugs/titles for leanXMSS; nearest #2424/#1407/#2523/#3960 distinguished), bricks.json from ethpq.org (messageDigest only inside whole-signer/cost bricks), GitHub code search for messageDigest in the track repo = 0 results. Anchor declarations read at leanVM pin b813e679 (Statement/LeanXmss.lean, Statement/HashSignatures.lean) and mirrored verbatim in a local stub for compilation; EthLib pin 7e6e4b91 Xmss directory checked (Checks/Leaves/Types only)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-messagedigest-input-exact-frontier.json",
+    "reproduce": "Assemble import Init + import Statement.LeanXmss + namespace B_audit + source + end B_audit + #print axioms B_audit.Contribution.result; compile with Lean 4.36.0 --trust=0 against a verbatim stub mirror of the pinned HashSig/LeanXmss declarations used: exit 0 in about 2 seconds, axioms [propext, Classical.choice, Quot.sound]. No sorry/native_decide/bv_decide, zero import lines in source, root statement references only pinned declarations, and no upstream equation lemmas: unfolding is definitional (an rfl input-form lemma in the bundle). The two conjuncts are universally quantified injectivity and range statements, none closed by simp_all with the pinned definitions unfolded in the triviality self-test (0/2)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x36A13A134494ed64476BD5AbCe91298a098914E8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the pinned leanXMSS messageDigest input after four-gate dedup showed the name unused in slugs, titles and code search; proved little-endian byte formulas and injectivity, the exact 80-byte input form, joint injectivity in parameter/key/message/randomizer and the sharp range characterization; wrote claim, novelty, prior-art distinctions and limitations."
+  },
+  "limitations": "This is an exact hash-input specification, not a security reduction: it classifies when message-digest inputs coincide and which byte strings occur, and does not bound forgery advantage or the codeword-grinding probability. Local verification used a stub mirror of the pinned declarations checked verbatim against leanVM b813e679; the hosted verifier re-checks against the real pinned build."
+}
