@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact VCVio HashAndSign EUF collision partition: scheme advantage is digest-reduction advantage plus fresh-message digest-collision mass",
+  "claim": "For every pinned VCVio short-message signature scheme sig (VCVio de1c84d6, HashAndSign.scheme), every keyed hash family H and every EUF-CMA adversary adv against HashAndSign.scheme sig H, with only DecidableEq on messages and digests: the scheme unforgeable advantage equals exactly the unforgeable advantage of HashAndSign.sigReduction sig H adv against sig plus the probability, over HashAndSign.forgeryRun and verification, that the forged message is fresh and verifies while its digest was already submitted to the signing oracle (the relabelled signing log was queried at the forged digest). The upstream bound scheme <= sigReduction + keyed-CR therefore has an exact collision-priced decomposition: every hash-and-sign forgery is either a digest forgery or a fresh-message digest collision, with no slack and no double counting. 5-tuple context: leanSPHINCS instance sig_bytes 7740, verifier_hashes 489, eip7623_total_gas 309600, signing_hashes about 118000 expected, q_s 1182000000, plain k-tree FORS predicate.",
+  "novelty": "Upstream VCVio HashAndSign proves only the inequality unforgeableAdvantage_le: scheme advantage at most sigReduction advantage plus keyed-CR advantage, via an up-to-bad argument that loses the exact collision mass. The new step is the exact partition: scheme advantage equals sigReduction advantage plus precisely the fresh-message, verifying, digest-already-queried mass on the common forgery run. This is the exact price of hashing long messages down to digests in hash-based signature reductions: a forgery that is not already a digest forgery must collide with a signing-queried digest, and that event accounts for the whole gap with no slack. Different axis from the credited hash-and-sign completeness transport (error delta, no adversary), the closed collision-transplant frontier (digest equality as sign/verify boundary, no advantage equality) and the digest-budget pigeonhole.",
+  "prior_art": [
+    {
+      "reference": "VCVio VCVio/Schemes/HashAndSign.lean at de1c84d6: scheme, sigReduction, forgeryRun, unforgeableAdvantage_le",
+      "relationship": "Upstream anchored interface and inequality bound. It bounds scheme advantage by sigReduction plus keyed-CR advantage; no exact partition or collision-mass equality."
+    },
+    {
+      "reference": "Merged research artifact vcvio-hash-and-sign-complete-delta-exact-transport (checked 2026-12-22)",
+      "relationship": "Nearest credited HashAndSign neighbour: completeness error delta transport with no adversary. Different statement; no EUF advantage decomposition."
+    },
+    {
+      "reference": "Closed PRs #3062/#3398 HashAndSign collision-transplant frontier and #3339 digest-budget pigeonhole (post-quantum-signatures, checked 2026-12-22)",
+      "relationship": "Nearest closed neighbours: digest equality sign/verify boundary and message/digest counting. Neither states an advantage equality partition."
+    },
+    {
+      "reference": "Open PR #3825 VCVio SUF/EUF same-message binding exact price (checked 2026-12-22)",
+      "relationship": "Discarded axis neighbour: strong-vs-ordinary unforgeability pricing. Different construction and declarations; no HashAndSign partition."
+    }
+  ],
+  "research_direction": "Hash-and-sign EUF-CMA exact collision partition: digest-reduction advantage plus fresh-message digest-collision mass",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Policy v7 library pin VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34 in lean_sphincs lake-manifest at LeanVM b813e679, re-verified 2026-12-22; declaration names text-verified in the pinned checkout and module built locally.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Schemes/HashAndSign.lean",
+        "relationship": "Pinned upstream anchored interface; defines scheme, sigReduction, forgeryRun and the inequality bound. No exact EUF partition.",
+        "title": "VCVio VCVio/Schemes/HashAndSign.lean at de1c84d6: hash-and-sign construction"
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-22: pin da044c0f re-verified; research tree 2500 paths not truncated, hashandsign slug 0 and hash-and-sign only the credited completeness-transport submission; open PRs 490-492 fetched (latest #3998) with no hash-and-sign title; GitHub search HashAndSign 7 hits, sigReduction 2, forgeryRun 1, all closed collision-transplant/completeness/digest-budget neighbours or unrelated open Fiat-Shamir/GPV titles, none stating an EUF advantage partition. SameMessageBinding SUF/EUF axis discarded: open #3825 occupies it. Own open #3957/#3969/#3985, cap4 headroom1."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-hashandsign-euf-collision-partition-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-hashandsign-euf-collision-partition-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the HashAndSign EUF partition family after the three-gate check showed no open HashAndSign EUF decomposition in this track; formulated the exact equality splitting scheme advantage into digest-reduction advantage plus fresh-message digest-collision mass, proved it by partitioning the common forgeryRun-plus-verify execution on whether the forged digest was signing-queried, anchored to upstream HashAndSign.scheme, sigReduction, forgeryRun and QueryLog.relabel with no self-defined statement symbols."
+  },
+  "limitations": "Exact EUF-CMA partition for the generic HashAndSign construction only: it does not bound the collision mass by a concrete collision-resistance advantage beyond identifying it, does not treat strong unforgeability, and is not a forgery bound for any concrete hash-based scheme."
+}
