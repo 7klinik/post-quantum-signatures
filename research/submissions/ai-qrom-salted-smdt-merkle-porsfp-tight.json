@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "AI-QROM tight salted SM-DT-rTCR, quadratic honest-tree Merkle binding, and PORS+FP grinding ITSR with Harris/FKG dominance (formal)",
+  "claim": "Proves `P.result` (0 dependencies, 0 self-defs in the exported statement, Policy v7 `semantics()` 31,870 B, `IntakeProbe` 6 QuantumFoundations + 11 VCVio decls, `truncated: false`, `fallen: 0`, 6/6 independent kernels PASS) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`.\n\nEstablishes tight auxiliary-input QROM (AI-QROM, classical preprocessing advice `α H ∈ Adv` computed from the full oracle before seeing uniform `PK.seed` salt `s ∈ Salt`) security bounds, matching 0-query `r`-salt `PK.seed` forgery floors, and exact negative-association dominance for salted hash-based signatures (`SM-DT-rTCR`, honest-tree Merkle binding, and `PORS+FP`):\n\n1. **AI-QROM Salted `SM-DT-rTCR` Upper Bound (Zero `p`-Tweak Loss) & Exact 0-Query `r`-Salt Floor**: For arbitrary `p` target tweaks, arbitrary `[AddCommGroup Y]`, `Q`-query quantum adversary, and `1 <= k <= |Salt|`:\n`Pr[SM-DT-rTCR win] <= min 1 ((k-1)/|Salt| + |Adv|^(1/k) * 48 (Q + 1)^2 / |Y|)` (independent of `p`), matched at `Q = 0` by an explicit `r`-salt `PK.seed` witness achieving `r/|Salt| + ((|Salt|-r)/|Salt|) * (1 - (1 - |Y|^-1)^p)`.\n2. **AI-QROM Salted Honest-Tree Height-`h` Merkle Target-Collision Binding (Quadratic `Q^2`, Zero `2^h` Loss)**: For arbitrary height `h`, arbitrary `[AddCommGroup Y]`, `Q`-query quantum adversary, and `1 <= k <= |Salt|`:\n`Pr[distinct leaf at idx < 2^h verifies to the honest tree root] <= min 1 ((k-1)/|Salt| + |Adv|^(1/k) * 48 (Q + h + 1)^2 / |Y|)` — improving cubic `k(Q+2h)^3/|Y|` binding to sharp quadratic `(Q+h+1)^2/|Y|` with zero `2^h` tree-size loss.\n3. **AI-QROM Salted `PORS+FP` Predicate-Grinding ITSR (Exact Inclusion-Exclusion, Zero Log Loss) & Exact 0-Query `r`-Salt Floor**: For `2^h` trees of `N` leaves (`k_p <= N` distinct leaves per signature), `q_s` revealed signatures, arbitrary grinding predicate `G_ok : G -> Prop`, `Q`-query adversary, and `1 <= k <= |Salt|`:\n`Pr[G_ok(y.2) and all k_p leaves covered] <= min 1 ((k-1)/|Salt| + |Adv|^(1/k) * 48 (Q + 1)^2 * (|G_ok|/|G|) * pCov(h, N, k_p, q_s))`, matched at `Q = 0` by an explicit `r`-salt witness achieving `(r/|Salt|) * (1 - (1 - |G_ok|/|G|)^|Msg|) * pCov(h, N, k_p, q_s)`.\n4. **Harris/FKG Negative-Association Dominance Chain & Strict Separation Witnesses**: For all `h, a, k_p, q_s` with `1 <= k_p`, `pCov(h, k_p * 2^a, k_p, q_s) <= fCov(h, a, k_p, q_s) <= KeyedHash.Covering.targetCoverBound h a k_p q_s`, with three strict-inequality witnesses (`pCov(0,4,2,1) < fCov(0,1,2,1)`, `pCov(0,4,2,2) < fCov(0,1,2,2)`, and `fCov(0,1,2,2) < targetCoverBound 0 1 2 2`).",
+  "novelty": "First machine-checked AI-QROM (classical preprocessing advice) sharp quadratic security proofs for salted `SM-DT-rTCR`, honest-tree height-`h` Merkle target-collision binding, and `PORS+FP` predicate-grinding ITSR, together with exact 0-query `r`-salt `PK.seed` forgery floors and the Harris/FKG negative-association chain connecting `PORS+FP` exact covering directly to `VCVio`'s `KeyedHash.Covering.targetCoverBound`.\n\nChecked on 2026-12-22 against merged records and open PRs on `MuncleUscles/post-quantum-signatures`: #3891 (open) proved cubic `k(Q+2h)^3/|Y|` Merkle binding and `FORS+C` ITSR without `SM-DT-rTCR`, without quadratic honest-tree Merkle target-collision binding, and without `PORS+FP` or Harris/FKG dominance; #3908 (open) treats parallel-QRPM sponge `FORS+C`/`PORS+FP` without preprocessing advice, without `SM-DT-rTCR`, without Merkle binding, and without `PK.seed` `r`-salt floors; #3633 (open) treats only AI-QROM WOTS+C SUF-CMA; #3125 (merged) and #3414 (merged) treat QROM `FORS+C` and SLH-DSA without preprocessing advice; #3559 (merged) treats bidirectional QRPM sponge without advice; `VCVio.CryptoFoundations.HardnessAssumptions.KeyedHash.Covering` defines `targetCoverBound` without `PORS+FP` without-replacement covering or AI-QROM bounds. The key new proof steps here are: (a) a zero-query-overhead Fourier-ancilla oracle-patching simulation (`patchSimToU0`/`wrapPatchSim`) lifting compressed-oracle search to multi-target `SM-DT-rTCR` with zero `p`-tweak loss and to honest-tree height-`h` Merkle target-collision binding at the sharp quadratic `48(Q+h+1)^2/|Y|` rate (eliminating both the `k` factor and cubic exponent); and (b) a combinatorial Harris/FKG negative-association proof for hypergeometric sampling without replacement establishing `pCov <= fCov <= targetCoverBound` with strict separations.",
+  "research_direction": "Tight preprocessing (AI-QROM) security for SM-DT-rTCR, Merkle target-collision binding, and PORS+FP few-time signatures",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio",
+      "relationship": "Imported unchanged (`Quantum.Oracle.Compressed.{Equivalence,Phase,Size}`, `Quantum.Comp.TotalQueryBound`, `CryptoFoundations.HardnessAssumptions.KeyedHash.Covering`): compressed oracle, query bounds, and `targetCoverBound`."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #3125, #3414, #3559, #3633, #3891, #3908",
+      "relationship": "#3891 (open) proved cubic k(Q+2h)^3 Merkle binding and FORS+C ITSR; #3908 (open) proved parallel-QRPM sponge FORS+C/PORS+FP without preprocessing advice or Merkle/SM-DT-rTCR; #3633 (open) proved AI-QROM WOTS+C only; #3125/#3414/#3559 proved non-advice QROM/QRPM bounds. Here we prove zero-p-loss AI-QROM SM-DT-rTCR, sharp quadratic 48(Q+h+1)^2 honest-tree Merkle target-collision binding, AI-QROM PORS+FP grinding ITSR with exact r-salt floors, and Harris/FKG dominance over targetCoverBound."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/1305",
+      "relationship": "Chung, Guo, Liu, Qian, 'Tight Quantum Time-Space Tradeoffs for Function Inversion' (FOCS 2020): advice-to-multi-instance reduction combined here with Fourier-ancilla oracle patching."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/346",
+      "relationship": "Hülsing, Kudinov, 'Recovering the Tight Security Proof of SPHINCS+' (EUROCRYPT 2022) and PORS+FP (Octopus / SPHINCS-alpha): SM-DT-rTCR and PORS+FP few-time signature security notions formalized here."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/1305",
+        "title": "Tight Quantum Time-Space Tradeoffs for Function Inversion",
+        "authors": [
+          "Kai-Min Chung",
+          "Siyao Guo",
+          "Qipeng Liu",
+          "Luowen Qian"
+        ],
+        "relationship": "Multi-instance advice reduction combined with our Fourier-ancilla oracle-patching simulation for SM-DT-rTCR, honest-tree Merkle binding, and PORS+FP.",
+        "priority_evidence": "FOCS 2020 / ePrint 2020/1305."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hülsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Salted SM-DT-rTCR and Merkle target-collision security notions lifted here to AI-QROM with sharp quadratic query dependence.",
+        "priority_evidence": "EUROCRYPT 2022 / ePrint 2022/346."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2025/2203",
+        "title": "SPHINCS-alpha / PORS+FP Few-Time Signatures",
+        "authors": [
+          "Mikhail Kudinov",
+          "Andreas Hülsing"
+        ],
+        "relationship": "PORS+FP without-replacement multi-tree covering formalized here with exact inclusion-exclusion, Harris/FKG dominance over FORS and VCVio targetCoverBound, and AI-QROM predicate-grinding ITSR.",
+        "priority_evidence": "PORS+FP design and covering analysis."
+      }
+    ],
+    "discovery_basis": "Built directly on our prior AI-QROM Merkle/FORS+C analysis (#3891) to close the cubic-to-quadratic gap on honest-tree Merkle binding via oracle patching, add zero-p-loss AI-QROM SM-DT-rTCR, and formalize PORS+FP grinding ITSR with Harris/FKG dominance."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ai-qrom-salted-smdt-merkle-porsfp-tight.json",
+    "reproduce": "Run `pnp check research/submissions/ai-qrom-salted-smdt-merkle-porsfp-tight.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`). Local: `lean --trust=0 -DwarningAsError=true`, axioms `['Classical.choice', 'Quot.sound', 'propext']`, `leanexport` 272.03 MB / 5,327,450 lines, `bundle_hash` `7c02b16d547384568c2133649c3bebbc621da693071acc3553e31835e383b098`, `statement_hash` `03edf47deb7b8b67fc0880bfebfca41adf700ca815323bd90d67c99c82cebd29`, kernels (252.4s total): `leanchecker` 45.55s, `leanchecker-paranoid` 53.71s, `lean4lean` 56.27s, `nanoda_bin` 14.01s, `con-leche` 37.23s, `con-ron` 45.68s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `P.result` and ran the Policy v7 export, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Advice is classical (not quantum). Oracles are uniform random functions over arbitrary finite `[AddCommGroup]` codomains without concrete Keccak/SHA instantiation. The honest-tree Merkle target-collision bound assumes the honest tree is fixed by the random oracle and bounds target-collisions against the honest tree root rather than arbitrary adversary-chosen colliding trees; the PORS+FP ITSR game models non-adaptive uniform revealed digests without full hypertree composition."
+}
