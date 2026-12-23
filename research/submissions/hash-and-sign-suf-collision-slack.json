@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "algorithm",
+  "title": "Hash-and-sign SUF exact: advantage = strong digest reduction + collision mass, CR slack exact (formal)",
+  "claim": "The selected theorem HashAndSignSufSlack.result prices strong unforgeability of the pinned VCVio HashAndSign.scheme exactly, on the common HashAndSign.forgeryRun with the short-message verification draw. The SUF-CMA advantage of the scheme equals the SUF-CMA advantage of HashAndSign.strongSigReduction plus the fresh-pair digest-collision mass: the probability that the relabelled signing log already contains the forged digest with the forged signature, the exact forged pair was never returned, and verification accepts. When verification is lossless, the keyed collision-resistance advantage of HashAndSign.strongCRReduction equals that same collision mass plus the exact slack mass, the probability that HashAndSign.collides holds but the run is not a fresh-pair verifying digest collision; hence the upstream bound, strong reduction plus keyed-CR, overestimates the scheme advantage by exactly the slack mass, with no other loss. If every hash function in the family is injective, the collision mass, the slack mass and the keyed-CR advantage are all zero and the scheme and reduction advantages are equal. Unconditionally, the collision mass and the slack mass are each at most the keyed-CR advantage, and the scheme advantage is at most the strong reduction advantage plus the keyed-CR advantage.",
+  "novelty": "Live-corpus and GitHub search of the Signatures track (2026-12-24, credited 1336 and open 498) finds no strong-unforgeability pricing of the pinned HashAndSign.scheme. The nearest credited paper, #4000, partitions the EUF-CMA advantage into a digest reduction plus fresh-message collision mass and states as a limitation that it does not bound the collision mass by a concrete collision-resistance advantage beyond identifying it and does not treat strong unforgeability; this paper closes both halves for SUF-CMA, where freshness is pair-level, and prices the keyed-CR term as collision mass plus an exact slack mass. The pinned upstream HashAndSign.strongUnforgeableAdvantage_le gives only the inequality SUF at most strong reduction plus keyed-CR, with no decomposition and no slack term. Credited #3695 transports completeness for hash-and-sign and proves no advantage identity. Closed #3398 characterised collision-transplant support and was merit-rejected; it states no advantage decomposition, and the EUF decomposition mechanism was credited afterwards in #4000.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Schemes/HashAndSign.lean",
+      "relationship": "Pinned upstream hash-and-sign scheme, strong digest and collision reductions, forgery run, collides predicate and the SUF inequality bound priced exactly here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4000",
+      "relationship": "Credited EUF-CMA collision partition for hash-and-sign; states the limitation, no concrete CR pricing and no strong unforgeability, that this SUF result closes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3695",
+      "relationship": "Credited hash-and-sign completeness transport; no advantage decomposition or collision pricing."
+    }
+  ],
+  "research_direction": "Hash-and-sign strong unforgeability exact collision pricing",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Schemes/HashAndSign.lean",
+        "title": "Pinned VCVio hash-and-sign scheme and strong reductions",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines HashAndSign.scheme, strongSigReduction, strongCRReduction, forgeryRun, collides and strongUnforgeableAdvantage_le; this paper proves the exact SUF decomposition and CR slack pricing over them.",
+        "priority_evidence": "Track-pinned VCVio revision de1c84d6a948a3f7f6b379d94dd4358904188b34; VCVio.Schemes.HashAndSign is a public import of VCVio.lean at that revision."
+      }
+    ],
+    "discovery_basis": "Screened the Signatures track on 2026-12-24 for the Sig cap gap after the queue audit closed #3612 and #4109, avoiding HVZK transfer, timing and prefix families, SM-DT exact-frontier, synchronized epoch counting and aggregate signing; the credited EUF partition #4000 explicitly left concrete collision-resistance pricing and strong unforgeability untreated, and live-corpus plus GitHub search found no SUF decomposition, no CR slack term and no other HashAndSign advantage paper beyond #4000 and completeness transport #3695."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hash-and-sign-suf-collision-slack.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/hash-and-sign-suf-collision-slack.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact SUF-CMA decomposition of pinned hash-and-sign into the strong digest reduction plus fresh-pair digest-collision mass, the lossless-verification keyed-CR decomposition into collision mass plus exact slack, the exact overestimate of the upstream bound, injective-hash vanishing and the unconditional CR domination bounds. Written with AI assistance (Muse) under the contributor's direction."
+  },
+  "limitations": "The inner scheme, keyed hash family and strong adversary are arbitrary, so the identities price the pinned reductions rather than a concrete post-quantum parameter set. The keyed-CR decomposition and the exact bound-slack identity assume lossless verification, stated explicitly as a hypothesis; without it, verification missing mass can separate the CR advantage from the joint collision and slack masses, and only the unconditional domination bounds are claimed. Decidable equality on messages, digests and signatures is assumed, as in the pinned upstream strong bound."
+}
