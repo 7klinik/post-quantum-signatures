@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanSPHINCS hypertree layer-key fibre exact: same one-time key iff indices agree above the layer, fibres 1/256/65536, sharp tree/leaf ranges",
+  "claim": "For every layer l of the pinned leanSPHINCS hypertree (heights 8, 8, 10 from the bottom, 26 index bits) and every pair of indices, the one-time key (Sphincs.treeOfIndex l, Sphincs.leafOfIndex l) named by the two indices is the same if and only if the indices agree after discarding the bits below the layer (idx / 2^bitsBelowLayer l): the layer key is exactly that quotient read in mixed radix. Hence each layer key is named by exactly 2^bitsBelowLayer l indices, enumerated injectively with range exactly the fibre: 1 index at the bottom layer, 256 at the middle layer and 65536 at the top layer, so a middle one-time key serves 256 hypertree indices and the top key serves all 65536 indices above its leaf. The tree index is always below treeBound l = 2^(26 - bitsBelowLayer l - layerHeight l) (2^18, 2^10, 1 trees) and the leaf below leafBound l = 2^layerHeight l (256, 256, 1024 leaves, sharper than the shared TreeLeafIndex type at the lower layers), and both bounds are sharp: every tree/leaf pair inside them is attained by some index.",
+  "novelty": "Closest prior: the hypertree forest geometry law (PR #2552, closed: internal-node and one-time-key counts at the pinned heights), the upper-layers index-locked result (PR #2537, closed: same-index signatures share middle and top layer signatures), the hypertree authentication-side frontier (PR #2846, closed: 26 sides partition the index bits), the message-digest bit partition (PR #1231, closed/credited: FORS/index fibres of size 64 over digests) and the FIPS 205 hypertree position trajectory (PR #2556, open, own: generic layer recurrence closed form). None states the layer-key fibre classification over the pinned Sphincs.treeOfIndex/leafOfIndex themselves: same key iff quotient equality, the exact fibre sizes 1/256/65536 with an injective enumeration of each fibre, or the sharp attained tree/leaf ranges per layer. Dedup 2026-12-22: research tree 2476 paths has no layer-key-fiber record; PR search for the theorem name, the slug, hypertree layer key fiber 65536 and treeOfIndex leafOfIndex pair fiber returned 0 for the exact phrases (one unrelated hit for the loose query).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2552: leanSPHINCS hypertree forest geometry law (closed)",
+      "relationship": "Counts internal nodes and one-time keys of the whole forest. This result classifies, per layer, which indices name a given one-time key and how many there are, which the forest count does not state."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2537: pinned leanSPHINCS upper layers are index-locked (closed)",
+      "relationship": "Same-index signatures share the middle and top layer signatures. Here the converse-side coordinate law: exactly which distinct indices share a middle or top one-time key (fibres of 256 and 65536), for every layer including the bottom."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2846: leanSPHINCS hypertree authentication-side frontier exact (closed)",
+      "relationship": "Authentication-path sides partition the 26 index bits. This is about the (tree, leaf) key coordinates and their fibres, not path sides."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #1231: leanSPHINCS message digest uses exactly 266 of 272 bits (closed)",
+      "relationship": "Fibres of the digest-to-(FORS leaves, index) map. Here the fibres are over hypertree indices naming one layer key, a different map with sizes 1/256/65536."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2556: pinned SLH-DSA hypertree position trajectory exact (open, own)",
+      "relationship": "Closed form of the generic FIPS 205 layer recurrence. This result is over the pinned leanSPHINCS treeOfIndex/leafOfIndex definitions and their exact fibres and ranges, not the generic trajectory."
+    },
+    {
+      "reference": "Pinned EthLib@7e6e4b91 Statement.LeanSphincs (via EthLib.Cryptography.Proofs.HashSignatures): Sphincs.treeOfIndex, leafOfIndex, bitsBelowLayer, layerHeight, indexBits",
+      "relationship": "Pinned definitions and parameters the statement is anchored to; no layer-key fibre or sharp range law is stated upstream."
+    }
+  ],
+  "research_direction": "leanSPHINCS hypertree geometry: exact layer-key fibres and sharp coordinate ranges of the pinned index decomposition.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205 SLH-DSA (hypertree layers and index decomposition)",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "A hypertree index decomposes per layer into a tree index and a leaf index; the bits below a layer are exactly the freedom that leaves that layer's one-time key unchanged.",
+        "priority_evidence": "Public standard, final 2024."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM (Statement.LeanSphincs, via EthLib@7e6e4b91 pinned in post-quantum-signatures Policy v7)",
+        "title": "leanSPHINCS pinned definitions",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Pinned treeOfIndex/leafOfIndex/bitsBelowLayer/layerHeight definitions and the 8/8/10 layer heights over 26 index bits read at the Policy v7 pin.",
+        "priority_evidence": "post-quantum-signatures .open-math/open-policy.json (Policy v7, EthLib@7e6e4b91)."
+      }
+    ],
+    "discovery_basis": "Read the pinned Sphincs.treeOfIndex/leafOfIndex definitions (tree = idx / 2^(bitsBelow+height), leaf = (idx / 2^bitsBelow) mod 2^height); observed the pair is the mixed-radix reading of the quotient idx / 2^bitsBelow, so its fibres are exactly the choices of the discarded low bits, of sizes 1, 256 and 65536 at the three layers, and the tree/leaf ranges are the corresponding sharp bounds, both attained by the mixed-radix construction."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pq-sphincs-hypertree-layer-key-fiber-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/pq-sphincs-hypertree-layer-key-fiber-exact.json; locally the B_test-wrapped assembly (import Init + imports + namespace B_test + source) compiles under Lean 4.36.0 with axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6510d6C38bD9eA919dd72152bE19FbEBa756A958",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact hypertree layer-key fibre classification over the pinned leanSPHINCS index decomposition: same one-time key iff quotient equality above the layer, injective enumeration of each fibre with sizes 1/256/65536, and sharp attained tree/leaf ranges per layer."
+  },
+  "limitations": "Exact statement about the pinned index decomposition only: it classifies which indices name the same layer one-time key and the sharp coordinate ranges. It proves no hash-security, forgery-probability, signature-sharing, byte/gas floor or counting claim beyond the fibre sizes stated, and does not analyse the FORS instance or digest selection."
+}
