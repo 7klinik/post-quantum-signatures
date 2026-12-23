@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact adjacent-pair threshold frontier for pinned WOTS+C codewords: 21 resp. 25 of 63 neighbouring pairs at combined depth at least 4, sharp",
+  "claim": "Exact adjacent-pair threshold frontier for the pinned leanSPHINCS and leanXMSS WOTS+C codewords in Lean 4.36.0 (imports [Statement.LeanSphincs, Statement.LeanXmss], dependencies []), anchored to Sphincs.Encoding, Sphincs.chainCount = 64, Sphincs.targetSum = 128, LeanXmss.chainCount = 64, LeanXmss.targetSum = 133 and HashSig.digitSum of LeanVM@b813e679, with 0 hypotheses. For a codeword x (64 digits in 0..3, digit sum the target sum), K x counts the 63 neighbouring chain pairs (i, i+1) whose combined opening depth x_i + x_{i+1} is at least 4, half the maximum pair depth 6; Ke x and Ko x count the even-start and odd-start pairs, K = Ke + Ko. Every leanSPHINCS codeword has 21 <= K x <= 63 with 11 <= Ke x and 10 <= Ko x, and every leanXMSS codeword has 25 <= K x <= 63 with 13 <= Ke x and 12 <= Ko x. Both lower bounds are sharp (explicit codewords attain K = 21 resp. 25) and both upper bounds are sharp (K = 63 attained in both schemes). At the lower frontier equality forces the exact split Ke = 11, Ko = 10 resp. Ke = 13, Ko = 12. The proof splits the 63 adjacent pairs into the 32 disjoint even-start pairs, which partition the digit sum, and the 31 disjoint odd-start pairs, which carry all but the two endpoint digits; each pair sum is at most 3 + 3 times its threshold indicator. Frontier connection: neighbouring WOTS+C chains are opened jointly by every valid signature encoding, so a verifier or leakage analysis that budgets joint neighbouring-chain opening depth faces this exact floor in every accepted codeword of both pinned schemes; no valid encoding concentrates its opening depth so as to leave fewer than 21 resp. 25 neighbouring pairs at combined depth 4 or more.",
+  "novelty": "Uncovered exact adjacent-pair threshold frontier, chosen by three-gate search on 2026-12-22: 1247 credited submission slugs on research (adjacent-pair only leansphincs-adjacent-pair-level-builder, a level builder; adjacent-sum, pair-threshold, window-sum all zero; slug absent), bricks index 1175 bricks via pnp bricks --query (adjacent pair threshold codeword, neighbouring chains combined opening, pair sum at least four WOTS, adjacent digit pair count all zero matches; symbol AdjPair zero), and 3985 open+merged PR titles refreshed same day (491 open; no adjacent-pair threshold count; nearest open #3787/#3823 chain-pair pair-sum/common-depth profiles over the disjoint pairs (2t, 2t+1), #3984 adjacent-pair maximum total, distinguished in prior_art). The even/odd disjoint-pair split giving the sharp 21 = 11 + 10 and 25 = 13 + 12 floors with forced equality splits is the new content.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned Policy v7 upstream (LeanVM@b813e679, Statement.LeanSphincs): defines Encoding, chainCount = 64, targetSum = 128 anchoring the leanSPHINCS clauses. Upstream states no adjacent-pair threshold count; that is the new content."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned Policy v7 upstream (LeanVM@b813e679, Statement.LeanXmss): defines chainCount = 64, targetSum = 133 anchoring the leanXMSS clauses, over the same HashSig.digitSum. No adjacent-pair frontier upstream."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3787 (open) and PR #3823 (open)",
+      "relationship": "Chain-pair profiles over the 32 disjoint seed pairs (2t, 2t+1): pair-sum attainability and pair-minimum spectrum. Those fix the disjoint pairing once; this result counts threshold crossings over all 63 overlapping neighbouring pairs and splits them even/odd, a different statistic with different sharp values."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3984 (open)",
+      "relationship": "Adjacent-pair maximum total: sum over neighbouring pairs of max(x_i, x_{i+1}) attains 67..96. A sum of maxima, not a threshold-crossing count; neither bound implies the other."
+    },
+    {
+      "reference": "research/submissions/wotsc-alternating-sum-fiber-law.json (credited slug)",
+      "relationship": "Alternating (even minus odd position) digit sum fibre law. A signed position-parity sum; this result is a nonlinear threshold count over adjacent pairs, not determined by the alternating sum."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+      "relationship": "FIPS 205 SLH-DSA WOTS+ (Algorithms 5-8): chain opening depths are the message digits. Normative reading behind combined neighbouring-chain opening depth; FIPS 205 gives no adjacent-pair threshold floor."
+    }
+  ],
+  "research_direction": "WOTS+C codeword geometry: exact neighbouring-chain joint opening-depth threshold floor for both pinned schemes (21 resp. 25 of 63 pairs at combined depth >= 4)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "leanVM Statement.LeanSphincs (pinned Policy v7 upstream)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned leanSPHINCS declarations anchoring the root theorem: Encoding, chainCount, targetSum.",
+        "priority_evidence": "Pinned in signatures track Policy v7 (LeanVM@b813e679); read locally 2026-12-22."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "leanVM Statement.LeanXmss (pinned Policy v7 upstream)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned leanXMSS declarations anchoring the root theorem: chainCount, targetSum.",
+        "priority_evidence": "Pinned in signatures track Policy v7 (LeanVM@b813e679); read locally 2026-12-22."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.205",
+        "title": "FIPS 205 Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Normative WOTS+ chain opening-depth reading behind combined neighbouring-pair depth.",
+        "priority_evidence": "Published standard; cited for WOTS+ opening semantics only."
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-22: (1) credited ledger 1247 submission slugs on research via recursive tree (adjacent-sum/pair-threshold/window-sum zero; slug absent); (2) bricks index 1175 bricks via pnp bricks --query/--symbol (four queries and AdjPair all zero matches); (3) 3985 open+merged PR titles refreshed same day (491 open; no adjacent-pair threshold count; nearest #3787/#3823/#3984 distinguished in prior_art)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-adjacent-pair-threshold-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-adjacent-pair-threshold-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by three-gate competition search (credited slugs, bricks index, open and merged PR titles), designed the exact adjacent-pair threshold frontier (21 = 11 + 10 resp. 25 = 13 + 12, sharp both ends, forced equality splits) via the even/odd disjoint-pair split; proved AdjPairThreshold.result in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Codeword level only: counts neighbouring-pair combined opening depth of valid target-sum encodings of the two pinned schemes; it does not classify which digests realize a codeword, grinding probabilities, hash-collision resistance, or pairs at distance other than 1. The threshold 4 is half the maximum pair depth 6; other thresholds are not classified here."
+}
