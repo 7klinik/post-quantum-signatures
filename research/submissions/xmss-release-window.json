@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Which leaf can a live or crashed leanXMSS signer release within k outputs and a durable ceiling?",
+  "claim": "ExposureWindow.result classifies whether any native signer run can emit a specified leaf x with at most k total outputs and final record at most cap. The initial record must fit, x must be strictly below cap and k positive. At or above the record that suffices. Below it the signer must already have a live cursor at or before x and enough outputs to advance through x. This gives a finite audit test for whether a particular previously logged leaf can appear again.",
+  "novelty": "A below-record output forces the intervening live draws even with arbitrary silent actions. Above the record a persist, restart and reservation can skip the gap entirely. Both bounds have run witnesses. For record 9 and live cursor 4, leaf 7 first becomes reachable at four outputs while leaf 12 is possible in one if cap is 13.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2648",
+      "relationship": "Our earlier interval recovery chooses a safe restart from reports. This result instead takes a concrete signer state and quantifies over its actual transitions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3674",
+      "relationship": "Endpoint reachability concerns prescribed states. Here the endpoint varies and the question is membership of a chosen output within two budgets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3766",
+      "relationship": "Intersection of future behaviors compares snapshots. This test computes a bounded observable for one snapshot."
+    }
+  ],
+  "research_direction": "Operational safety of persisted leanXMSS leaf counters",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.Leaves",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public EthLib source at the policy pin predates this submission.",
+        "relationship": "The signer run and all four transition constructors define the executions analyzed. The checked draw law supplies the unit increment."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned source, Signatures evidence index and open PR titles including the related work listed here. The integration uses elementary reasoning. The search is limited to the project and makes no broader priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-release-window.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-release-window.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed the theorem and Lean proof for metaremover. Local checking used selected pinned EthLib declarations. Full imports require hosted verification."
+  },
+  "limitations": "The output budget counts all releases, including the target. Silent steps are free. The cap constrains the abstract counter and the application must set it within the tree. Whether x was spent before the initial state is external. This is a reachability test, with no assertion that an actual signer rolls back."
+}
