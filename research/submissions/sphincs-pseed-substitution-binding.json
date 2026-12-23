@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS exclusive ownership against PK.seed substitution: (q+880)/2^48 up to the signature limit, adaptive SUF-CMA format, RP model (formal)",
+  "claim": "In leanVM's own random-permutation SUF-CMA format (Common.SufCma.StronglyUnforgeable, as LeanSphincsStronglyUnforgeable), leanSPHINCS has 48-bit exclusive ownership against public-parameter substitution: R16P1.SceoSub.parameterBinding : StronglyUnforgeable sceoSubScheme Sphincs.signatureLimit 880 48. The game is the statement's own key generation and signer (Sphincs.KeyGenerationAndSigning over queryPermutation) with an adaptive signing oracle for up to signatureLimit = 1,182,000,000 requests; the adversary outputs a claim (key, message, signature) and wins when claim.key.fields.publicSeed differs from the honest PK.seed, Sphincs.Verification.verify accepts, and the signature was returned by the signer for any message. Any adversary making q permutation calls wins with probability at most (q + 880)/2^48. Proof: a random-oracle bound on the crate's hash-query copy, RomBoundAdv crateSub 48 879 signatureLimit, transferred by the pinned Common.SufCma.stronglyUnforgeable_of_romBoundAdv. The ROM bound is Q(69Q+68+N+2QN)/2^128 + N(69Q+68+N)/2^128 + 2Q/2^256 (Q = q+879, N = signing requests): backward determinism of an accepting verification on a collision-free, time-ordered table; a per-step closure budget (a returned signature cannot be completed into an accepting run under another PK.seed); and a secret-hiding hop proving the adversary names SK.seed or SK.prf inputs with probability at most 2(q+879)/2^256 (split private table keyed by secret-free inputs, identical until a secret-derived input is queried, then a seed/PRF rename showing the run is independent of SK.seed and SK.prf).",
+  "novelty": "First adaptive exclusive-ownership (BUFF S-CEO style) theorem for native leanSPHINCS in the library's own end-statement format. The structural difference from credited #685 (key binding) is the game: here the chosen-message signing oracle is adaptive and interleaved with the adversary, the adversary wins on any of up to 1,182,000,000 returned signatures, and honest permutation calls are not charged. #685 is a two-phase game (a fixed honest phase outputs a signature, then the adversary searches keys) whose bound 21(N+q)^2 2^-128 charges every honest call, so under the signer's worst-case query bound it is vacuous at the signature limit; with realistic honest call counts it is not, and the 48-bit bound here is not claimed to beat #685 numerically. The gain is the adaptive oracle and the uncharged honest calls. Our #558 shows leanXMSS lacks the property. The secret-hiding hop (the adversary never names SK.seed or SK.prf inputs) is re-done here in the RP/ROM table setting, as the upstream 127-bit SUF-CMA proof (Sphincs.leanSphincsStronglyUnforgeable) and #1952 do in their settings.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/685",
+      "relationship": "Credited leanSPHINCS key binding: two-phase game (honest phase, then key search), bound 21(N+q)^2 2^-128 charging honest calls. This record is the adaptive SUF-CMA-format exclusive-ownership statement up to signatureLimit for PK.seed substitution, with honest calls uncharged and a different proof (ROM closure budget plus secret hiding). It neither uses nor extends #685's lemmas and does not improve its bound numerically."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/558",
+      "relationship": "Our credited leanXMSS non-binding result (the digest omits the root, so key substitution is cheap). This record gives the positive counterpart for leanSPHINCS's PK.seed in the adaptive game."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1952",
+      "relationship": "Credited adaptive QROM SUF-CMA of upstream leanSPHINCS with seed/PRF decoupling. Its forgery is under the honest key; a claim under a substituted PK.seed is not a SUF-CMA forgery, so exclusive ownership is not implied. This record re-does the secret-hiding step in the RP/ROM table setting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/569",
+      "relationship": "Our credited BUFF transform over Keccak-256: key and message binding generically for the wrapped scheme. This record is about native leanSPHINCS with no wrapper, relying on H_msg and every addressed hash absorbing PK.seed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1104",
+      "relationship": "Strong-forgery binding for a fixed (honest) key. Complementary: this record changes the key's PK.seed rather than the signature."
+    },
+    {
+      "reference": "leanEthereum/leanVM@b813e679 Statement/LeanSphincs.lean Sphincs.leanSphincsStronglyUnforgeable",
+      "relationship": "Pinned 127-bit SUF-CMA of leanSPHINCS, (q + 2^19) 2^-127, for forgeries under the honest key; it also hides SK.seed/SK.prf. This record complements it with substituted-PK.seed claims in the same StronglyUnforgeable format."
+    },
+    {
+      "reference": "leanEthereum/leanVM@b813e679 Common/SufCma (StronglyUnforgeable, RomBoundAdv, stronglyUnforgeable_of_romBoundAdv), Common/Prob, Sphincs/AdvRpm",
+      "relationship": "Pinned game, ROM-to-RP transfer and probability tools used directly; the S-CEO scheme is the library's SUF-CMA Scheme with a substitution verifier and a returned-signature win condition."
+    }
+  ],
+  "research_direction": "Root substitution (same PK.seed) and a linear 120-bit exclusive-ownership bound for leanSPHINCS",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "From BUFF exclusive ownership (Cremers et al., S-CEO) and #558's leanXMSS key-substitution attack: leanSPHINCS's H_msg absorbs PK.seed and every addressed hash is prefixed by PK.seed, so a signature returned under the honest PK.seed cannot be re-verified under another PK.seed unless the adversary completes a fresh accepting run, which the closure budget bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sphincs-pseed-substitution-binding.json",
+    "reproduce": "pnp check research/submissions/sphincs-pseed-substitution-binding.json --lean, or scripts/verify_open.py at protocol da044c0f with the track policy 1a1c83a6 (Policy v7, eight libraries) and an empty dependency manifest (Lean 4.36.0, six kernels). Theorem R16P1.SceoSub.parameterBinding, bundle_hash 96efb57c4bfcfd368ecaf410f957aa5e36cefb4f71786ef6280df45d3756567a, statement_hash adc900a4280fe92386ed446c14df8af3dfb37d259bd3c226acf5d75b054df1dd."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1C9066592C71A1BBFA9C1C1Dc697aDAd983555b2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Lane r16p1 (continuing r15p's checkpoint 1, the RP plumbing): paper proof, ROM closure argument (backward determinism, closure budget, Lemma 0 for foreign PK.seed), secret-hiding hop (split tables, until-bad, seed/PRF rename), 48-bit RomBoundAdv and RP lift. About 4,600 lines of Lean, 0 sorry.",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "openclaw"
+    }
+  },
+  "limitations": "Only PK.seed substitution: claims whose key keeps the honest PK.seed but changes PK.root are not covered (full S-CEO needs honest-structure arguments for shared-parameter runs). 48 bits only: the closure budget uses a crude pair count (2QN term); a distinct-randomizer refinement should give about 60 bits, and a linear bound needs a merge-class potential. Random-permutation model via leanVM's pinned indifferentiability transfer; no quantum adversary."
+}
