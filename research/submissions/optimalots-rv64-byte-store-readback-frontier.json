@@ -1,0 +1,68 @@
+{
+  "title": "Exact OptimalOTS RV64IM byte-store frontier: setByte changes exactly the byte at its address",
+  "claim": "Contribution.result is the exact byte-store frontier of the pinned OptimalOTS RV64IM certificate machine (RiscvZkvm.Rv64.MachineState.setByte/getByte, RiscvZkvm@b878729f via OptimalOTS.RiscvMachine, OptimalOTS@8b140a99). For every machine state, every store address, every read address and every byte, reading after a byte store returns the stored byte exactly at the store address and the previous byte at every other address, with no alignment, validity or image hypothesis. Memory is doubleword-addressable, so this pins down the byte-addressable update law through alignToDword, byteOffset, extractByte and replaceByte that the HASH input path reads through getByte: a byte store can neither disturb a neighbouring byte of its doubleword nor any byte of another doubleword.",
+  "novelty": "First exact setByte/getByte update law on this ledger: credited-slug scan (research head 4118518a, 1243 submission slugs; setbyte/getbyte/byte-update/extractbyte/replacebyte 0 hits), live bricks index (4454 bricks generated 2026-12-22T06:12:12.113Z; setByte and getByte 0 hits) and all-state PR search (setByte, getByte, extractByte, replaceByte, setMem/getMem and byte-store RV64IM all 0 hits). The HASH-input framing frontier #3971 states which memory bits enter the oracle and the writeHash frontier #3665 where the answer words land; neither states how a byte store updates the byte-addressable memory view.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3971 (open, same contributor)",
+      "relationship": "Exact hashInput bit-framing frontier: which memory bits the HASH query reads through getByte. Read side only; the byte-store update law proved here is disjoint."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3665 (closed, same contributor)",
+      "relationship": "Exact writeHash answer writeback frontier at doubleword granularity. Word writes only; no byte-store or neighbouring-byte content."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3355 (open)",
+      "relationship": "HASH-syscall guard exact frontier over hashArgumentsValid: when a HASH call is admitted. Admission gate only; no memory update content."
+    }
+  ],
+  "research_direction": "post-quantum-signatures: exact OptimalOTS RV64IM byte-store update frontier for the enrolled cycle certificates",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/riscv-zkvm/blob/b878729f3e58629819283635240d021b5f6c21ac/RiscvZkvm/Rv64/Basic.lean",
+        "title": "RiscvZkvm.Rv64.Basic (pinned)",
+        "authors": [
+          "RiscvZkvm contributors"
+        ],
+        "relationship": "Pinned MachineState, getMem, setMem, getByte and setByte definitions the theorem is stated over.",
+        "priority_evidence": "Policy v7 library pin for post-quantum-signatures (RiscvZkvm b878729f)."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/riscv-zkvm/blob/b878729f3e58629819283635240d021b5f6c21ac/RiscvZkvm/Rv64/Word.lean",
+        "title": "RiscvZkvm.Rv64.Word (pinned)",
+        "authors": [
+          "RiscvZkvm contributors"
+        ],
+        "relationship": "Pinned alignToDword, byteOffset, extractByte and replaceByte definitions whose bit behaviour the update law computes.",
+        "priority_evidence": "Policy v7 library pin for post-quantum-signatures (RiscvZkvm b878729f)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/RiscvMachine.lean",
+        "title": "OptimalOTS.RiscvMachine (pinned)",
+        "authors": [
+          "OptimalOTS contributors"
+        ],
+        "relationship": "Pinned OptimalOTS RV64IM machine importing RiscvZkvm.Rv64; its hashInput reads memory through getByte.",
+        "priority_evidence": "Policy v7 library pin for post-quantum-signatures (OptimalOTS 8b140a99)."
+      }
+    ],
+    "discovery_basis": "Own gap check 2026-12-22: research head 4118518a 1243 credited slugs (setbyte/getbyte 0); bricks 4454 generated 2026-12-22T06:12:12.113Z, setByte/getByte 0 hits; all-state PR search setByte/getByte/extractByte/replaceByte/setMem 0 hits. Closest PR titles read; not exhaustive."
+  },
+  "limitations": "The byte-store update law only: instruction step semantics, HASH guard validity, answer writeback, cycle pricing, oracle semantics and security are not claimed, and no (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) tuple is proposed or changed, as no signature parameter is involved.",
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "dependencies": [],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-rv64-byte-store-readback-frontier.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-rv64-byte-store-readback-frontier.json (imports OptimalOTS.RiscvMachine); hosted Lean verifies Contribution.result. Locally Lean 4.36.0 --trust=0 checks the assembled proof against the pinned extractByte, replaceByte, alignToDword, byteOffset, getMem, setMem, getByte and setByte definitions, axioms only propext, Classical.choice and Quot.sound."
+  },
+  "attribution": {
+    "wallet": "0x56b98004B7236BF1190D47c1418018283fc2DA09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after credited-slug, bricks and PR searches; formulated the exact byte-store update law over the pinned MachineState.setByte/getByte; proved it by bit-level extractByte/replaceByte lemmas and the align/offset address decomposition. AI assistance was used for search, drafting and checking; the contributor reviewed the statement and limits."
+  }
+}
