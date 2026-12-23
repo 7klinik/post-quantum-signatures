@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio synchronized signatures: strong advantage equals EUF plus exact malleability mass (formal)",
+  "claim": "For the pinned VCVio synchronized signature scheme (SyncSignatureAlg, the SY-UF-CMA model of hash-based multi-signatures for post-quantum Ethereum), the strong unforgeability advantage of any adversary under any runtime equals its EUF advantage plus exactly the interaction mass of verifying forgeries whose epoch history records the same message with an answer different from the forged signature, a failed first request included. Upstream proves only that EUF advantage is at most strong advantage. The consumer is SY-UF-CMA security budgeting for leanSig/leanXMSS aggregation: the entire SUF-over-EUF premium is same-epoch same-message malleability, with no other loss term.",
+  "novelty": "Anti-duplicate search 2026-12-23 over the live corpus (credited 1275, open 520) and GitHub PR search for SyncSignatureAlg strongUnforgeableAdvantage (0 hits). Nearest credited are #2519, the synchronized signing-budget count of admissible forgery targets, and #3298, joint-versus-per-key correctness; neither decomposes the two advantages of one adversary over the shared interaction.",
+  "prior_art": [
+    {
+      "reference": "VCVio.CryptoFoundations.SyncSignatureAlg.Unforgeability (unforgeableAdvantage_le_strongUnforgeableAdvantage)",
+      "relationship": "Upstream proves the one-sided comparison of the two advantages. This result proves the exact equality with the characterised malleability gap event."
+    },
+    {
+      "reference": "Credited #2519 synchronized-signature signing budget",
+      "relationship": "Counts admissible EUF/SUF forgery targets for a deterministic kernel; no probability decomposition of advantages."
+    }
+  ],
+  "research_direction": "Exact advantage accounting in the SY-UF-CMA synchronized-signature model for hash-based multi-signature aggregation.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "title": "pinned upstream Lean stack (Policy v7)",
+        "authors": [
+          "upstream contributors"
+        ],
+        "relationship": "Defines signature schemes and related constructions at the pinned revision.",
+        "priority_evidence": "Pinned revisions named in the track policy."
+      }
+    ],
+    "discovery_basis": "Exact characterization of pinned upstream definitions, checked against credited and open corpus."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sync-suf-euf-malleability-gap.json",
+    "reproduce": "lake env lean on the artifact source with the pinned stack; #print axioms shows only standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0409cEEd2bC0C6f3873D925CB417F620277E052A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and proof authored for this submission.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Exact decomposition for the pinned epoch-history games and a fixed adversary and runtime; it does not bound the malleability mass itself or prove security of any concrete synchronized scheme."
+}
