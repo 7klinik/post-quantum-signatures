@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact running-maximum envelope frontier for leanXMSS WOTS+C codewords: prefix-maximum area attains every value 133..192",
+  "claim": "Proves Contribution.result over pinned Statement.LeanXmss (imports [\"Statement.LeanXmss\"]): for every WOTS+C codeword a of length LeanXmss.chainCount with digits at most 3 and digit sum LeanXmss.targetSum, the running-maximum envelope area runMaxSum a, the sum over the 64 chain positions of the largest digit seen up to that position, satisfies 133 <= runMaxSum a <= 192; and every m with 133 <= m <= 192 is attained by some codeword. The envelope area spectrum is therefore exactly 133..192.",
+  "novelty": "Fresh GitHub search 2026-12-21 on MuncleUscles/post-quantum-signatures: slug leanxmss-running-maximum-envelope-frontier total 0, \"running maximum\" codeword total 0, envelope codeword digits total 0, runMaxSum codeword total 0, \"left-to-right maximum\" codeword total 0, \"prefix maximum\" LeanXmss total 1 (closed #890 cut-rank profile of flattenings, not an envelope area). Distinct from credited prefix half-crossing #2995 (first prefix sum reaching 67), first-saturated-chain #2776 (position of first digit 3; this integrates the whole prefix-maximum envelope, including the digit-2 plateau before saturation), mirror-mismatch #3345, complementary matrix #2366, chain-advantage #2774, and in-flight deviation-spectrum, digit-support, half-overlap, lexicographic-extremal and merit-rejected saturated-adjacency, zero-three histogram, two-count gap, square-energy, one-count spectrum, quarter-block-max: this is a positional envelope-area spectrum with full attainment, no digit-count profile, block, histogram or energy statistic.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2995",
+      "relationship": "Credited prefix half-crossing frontier: first prefix sum reaching 67. This sums the prefix maximum at every position, a different positional statistic with spectrum exactly 133..192."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2776",
+      "relationship": "Credited first-saturated-chain frontier: position of the first digit 3. This integrates the entire running-maximum envelope, so the pre-saturation plateau height contributes, not only the saturation position."
+    }
+  ],
+  "research_direction": "Running-maximum envelope area spectrum over pinned leanXMSS WOTS+C codewords",
+  "provenance": {
+    "discovery_basis": "Envelope area is at least the digit sum 133 pointwise (prefix max >= current digit) and at most 3*64=192. Attainment: k leading twos, then a saturated chain, then a left-packed tail of sum 130-2k over 63-k chains gives area 2k+3*(64-k)=192-k for k=0..59, covering 133..192.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "evidence": {
+    "artifact_path": "research/artifacts/leanxmss-running-maximum-envelope-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean 4.36.0, pinned import Statement.LeanXmss; verified standalone against a local mock LeanXmss namespace with pinned values chainCount=64, targetSum=133 with lean --trust=0 exit 0 via proof_gate.py --lean. Artifact draft has mock removed, no import lines. Not submitted: local reserve only, no PR opened."
+  },
+  "dependencies": [],
+  "attribution": {
+    "contributions": "Statement over pinned LeanXmss.chainCount/targetSum and Lean 4.36.0 proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xDC5beB24f4e41c89b58c3FB2598bb570C9796c2B"
+  },
+  "limitations": "Exact frontier for this statistic alone does not bound grinding probability or forgery cost. Mock parameter values must be rechecked against pinned Statement.LeanXmss at submission."
+}
