@@ -1,0 +1,75 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio GPV trapdoor guessing-probability floor exact: >= 1/|Domain|, equality iff trapdoor sampler uniform at every honest key/target",
+  "claim": "For the pinned VCVio GPV hash-and-sign framework (the lattice signature paradigm behind Falcon), the exact-match branch of the EUF-CMA bound is priced by the trapdoor sampler's guessing probability trapdoorGuessingProbability, the supremum over honestly generated keys and all targets of the largest pointwise mass of psf.trapdoorSample, i.e. 2^(-H-infinity) for the sampler min-entropy; upstream bounds every programmed-preimage adversary by it and the headline bound charges it times qSign+qHash. Over a finite nonempty preimage domain, with an honestly generable key and a target, this guessing probability is always at least 1/|Domain|, and it equals 1/|Domain| if and only if the trapdoor sampler is exactly uniform over the domain at every honest key and every target. No min-entropy certificate for the trapdoor sampler can therefore be priced below 1/|Domain|, and attaining that price forces a perfectly uniform sampler: any non-uniformity at any honest key or target pushes the exact-match term strictly above the floor.",
+  "novelty": "Upstream VCVio defines trapdoorGuessingProbability and proves programmed-preimage advantage is at most it; it never determines the feasible range of the guessing probability or its equality case. Screening 2026-12-22: credited research submissions (1234 slugs, research head df0667d2; no gpv/trapdoor work, guessing hits are WOTS+C pattern-guessing laws), the bricks index (generated 2026-12-21T00:43:23Z, 4010 bricks; trapdoorGuessingProbability/programmedPreimage/GPVHashAndSign zero hits), GitHub open (495 titles) plus closed (2500 titles) PRs (GPV hits are regularity fiber-mass laws #3718/#3735, the salt-collision slack frontier #3507 and a short-preimage budget #2539), and GitHub PR search for trapdoorGuessingProbability, programmedPreimageAdvantage, GPV guessing and GPV min-entropy (zero hits each) contain no such floor. The partition of unit sampler mass over the preimage domain, with its equality case at the supremum, forces both the floor and the uniformity classification.",
+  "limitations": "It prices only the trapdoor sampler's pointwise masses over a finite domain at honest keys; it does not bound the collision branch, the salt-collision term, or the programmed-preimage advantage from below (an adversary may do worse than the guessing probability), and it assumes an honestly generable key exists. Uniformity at the floor is a statement about the sampler law, not about an efficient sampler attaining it for a concrete lattice parameter set.",
+  "research_direction": "GPV hash-and-sign parameter frontier: exact floor and equality classification for the trapdoor sampler min-entropy term in the EUF-CMA bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/MinEntropy.lean",
+      "relationship": "Pinned upstream trapdoorGuessingProbability definition and programmedPreimageAdvantage_le_trapdoorGuessingProbability. Defines and consumes the parameter; no feasible-range floor or equality classification."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/Security.lean",
+      "relationship": "Pinned upstream euf_cma_collision_bound / euf_cma_split_bound charging the exact-match branch at (qSign+qHash) times the programmed-preimage term. Uses the min-entropy hypothesis; never lower-bounds it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3718",
+      "relationship": "Open: GPV regularity pointwise fiber-mass law relating forward fiber mass to trapdoor point mass. Regularity identity, not the guessing-probability floor or uniform-sampler equality case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3735",
+      "relationship": "GPV regularity iff evaluation correctness plus secret-key-independent joint law. Regularity classification, not the min-entropy parameter feasible range."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3507",
+      "relationship": "Open: GPV salt-collision frontier, slack (qHash^2+qSign)/(2|Salt|) of the birthday bound. Salt term, not the trapdoor guessing term."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2539",
+      "relationship": "GPV short-preimage budget exactness (correctness forces coverage, equality forces uniqueness). Support/coverage budget, not pointwise guessing mass over the domain."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1234, research head df0667d2), bricks index (2026-12-21T00:43:23Z, trapdoorGuessingProbability/programmedPreimage/GPVHashAndSign zero hits), open PR titles (495), closed PR titles (2500) and GitHub PR search for trapdoorGuessingProbability/programmedPreimageAdvantage/GPV guessing/GPV min-entropy (zero hits) on 2026-12-22; upstream bounds advantage by the guessing probability with no floor or equality case.",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/MinEntropy.lean",
+        "title": "VCVio GPV min-entropy bound for the programmed-preimage experiment (pinned Policy v7)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines trapdoorGuessingProbability, the parameter whose exact floor and equality case the root statement determines.",
+        "priority_evidence": "Pinned Policy v7 VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures .open-math/open-policy.json."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/GPVHashAndSign/Basic.lean",
+        "title": "VCVio GPV preimage-sampleable functions and hash-and-sign scheme (pinned Policy v7)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines PreimageSampleableFunction with trapdoorSample, the sampler whose pointwise masses the root statement prices.",
+        "priority_evidence": "Pinned Policy v7 VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures .open-math/open-policy.json."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-gpv-trapdoor-guessing-floor-exact.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-gpv-trapdoor-guessing-floor-exact.json --lean. Selected theorem Contribution.result, imports [VCVio.CryptoFoundations.GPVHashAndSign.MinEntropy]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact floor and uniformity equality classification for the GPV trapdoor guessing probability (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
