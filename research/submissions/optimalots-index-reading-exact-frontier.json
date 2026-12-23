@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "OptimalOTS DAG index reading frontier: the disclosure index reads exactly the low idxBits of one hash answer (formal)",
+  "claim": "IndexReadingExact.index_reading_exact classifies the pinned disclosure index OptimalOTS.Dag.index of the OptimalOTS DAG contract (OptimalOTS@8b140a99, Policy v7) under deterministic-oracle semantics (simulateQ into Id). For every oracle implementation impl, message m and nonce eta, writing q for the index query <msgBits + nonceBits, m ++ eta>: (1) implementation fiber iff: simulateQ impl (index m eta) = simulateQ impl' (index m eta) iff the answers of impl and impl' at q agree on every bit i < idxBits, so the index reads exactly the low idxBits bits of the single index-hash answer and the upper hashBits - idxBits bits are never read; (2) per-bit essentiality dichotomy: for i < hashBits, some implementation differing from impl only by flipping bit i of the answer at q changes the index iff i < idxBits, so every read bit is essential and every unread bit is inessential; (3) attainability iff: some implementation gives index n iff n < 2^idxBits; (4) input fiber iff: simulateQ impl (index m eta) = simulateQ impl (index m' eta') iff the answers at the two index queries agree below idxBits; (5) distinct-pair sharpness: for (m, eta) != (m', eta') some implementation separates the two indices, and some implementation collides them while its two answers still differ, so index collisions between distinct pairs are exactly low-bit agreements of the two answers.",
+  "novelty": "No credited record classifies what the pinned index program reads under deterministic-oracle semantics. The nearest records are at other levels: merged #3240 states the probabilistic support form (n is in the support of index m eta iff n < 2^idxBits, with the verify acceptance frontier); support membership over all oracle answers cannot express the per-implementation fiber, the per-bit essentiality dichotomy, or which implementations collide two pairs. Open #3261 proves the concatenation m ++ eta is injective with idxCost numerics; input injectivity says distinct pairs hash distinct inputs, not which bits of the answers the index reads. Open #3249 characterizes validity of an idxBits word by vanishing bits 115..127 as a pure BitVec statement; it never mentions the index program or any implementation. Merged #3447 classifies Deterministic and CostAtMost for index (CostAtMost iff idxCost <= B); the present root states no Deterministic or CostAtMost clause. Credited #3122 classifies signLoop success/failure support, consuming index only through validity of the drawn index. Three-gate dedup 2026-12-21 (state/pqsig-wave16-1221.md): novelty_index.db index-reading/IndexReadingExact 0 hits; GitHub title/theorem searches for OptimalOTS encode/offset/revealBits/evaluated/experiment/WholeWords/index show the encode, evaluated, experiment and root-resize families already stated or in judging, and the index records above all distinguished; the simulateQ reading behavior of index itself is unstated.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3240",
+      "relationship": "Merged verifier index frontier (credited): support of index m eta is exactly the numbers below 2^idxBits, with the Scheme.verify acceptance/rejection frontier. Support semantics quantifies over all oracle answers at once and cannot state the present clauses: clause (1) is a fiber iff over pairs of implementations (equal indices iff answers agree below idxBits), clause (2) is a per-bit essentiality dichotomy with explicit flipped implementations, and clause (5) separates collision from separation of distinct pairs per implementation. No support or acceptance clause is restated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3261",
+      "relationship": "Open index-input binding frontier (in judging): m ++ eta = m' ++ eta' iff m = m' and eta = eta', with idxCost = 1 numerics. Input injectivity identifies the hash inputs of distinct pairs; it states nothing about the index program under an implementation: which bits of the answer are read, when two implementations agree, or when distinct pairs collide. The present root uses input injectivity only inside the proof of clause (5) and states no concatenation or cost clause."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3249",
+      "relationship": "Open index-validity frontier (in judging): an idxBits word is below numCuts iff bits 115..127 vanish, as a pure BitVec statement about setWidth and toNat. It never mentions the index program, hash, or any oracle implementation. The present root states no validity clause; it classifies the simulated index value itself (fiber, essentiality, attainability, input fiber, sharpness), from which validity of a concrete index would follow only after composing with that BitVec characterization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3447",
+      "relationship": "Merged Dag operational frontier (credited): per-program Deterministic classification and exact CostAtMost tightness, including Deterministic (index m eta) and CostAtMost (index m eta) B iff idxCost <= B. The present root states no Deterministic or CostAtMost clause; it classifies the simulated index value and its exact dependence on the implementation answer, which the operational classification does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3122",
+      "relationship": "Merged signLoop frontier (credited): nonce freshness and exact success/failure support of signLoop and sign, consuming index only through the validity test i < numCuts on the drawn index. It states no reading behavior of index: neither the low-bit fiber over implementations nor per-bit essentiality. The present root states no signLoop, freshness or success clause."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/615",
+      "relationship": "Merged shadowed disclosures: verifier index/length/reconstruction structure, unchecked payload bits and exact free pruning for scheme disclosure sets. Scheme-level verifier structure; it states no deterministic-oracle reading frontier for the index program and no implementation fiber or essentiality classification."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/tree/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS",
+      "relationship": "Pinned upstream source of OptimalOTS.Dag and OptimalOTS.Model (index, hash, idxBits, hashBits, msgBits, nonceBits, Message, Nonce, Spec) at the Policy v7 pin 8b140a99; all root-statement declarations are taken from there unchanged."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG deterministic-oracle semantics: disclosure index reading fiber, per-bit essentiality and attainability frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Selected in the 2026-12-21 pqsig wave-16 scan after three-gate dedup (state/pqsig-wave16-1221.md gate record). The scan primary candidate (encode/offset exact frontier) was blocked by dedup: credited #2760 codec (encode length, decode roundtrip on A, encode/decode fibers, zero-pad defect, verified in the local artifact), closed #2080 and #2462 (encode/decode law and fibers), open #3736 (encode splits at every node offset), #3611 (interval extraction) and #2406 (offset separation). Fallback evaluated frontier blocked by merged #2693, closed #2824 and #1207, open #2597; fallback root pkBits resize blocked by closed #2318. Re-scan of every pinned Dag/Model declaration (encode/decode/offset/revealBits, Visited/evaluated, reconstruct #3565/#3793, evaluate #3774, sampleAssignment/keygen #3771, signLoop/sign #3122, verify #3240/#2696, experiment #3346, WholeWords #2998, costs #3447/#3807, parents #2861, evalNode read set #2713, index support #3240, index-input binding #3261, index-validity #3249) left exactly one unstated object: the deterministic-oracle reading behavior of the pinned index program. novelty_index.db index-reading/IndexReadingExact 0 hits; GitHub statements of #3261 and #3249 fetched and checked clause-by-clause against the candidate. The proof builds simulateQ plumbing for hash and index, the setWidth/getLsbD fiber characterization, implementation surgery (answer replacement at one query, bit-flipped answers via Nat xor with 2^i), fixed-width append injectivity via getLsbD_append, and assembly of the five-clause reading frontier. One statement-form note: answer inequality in clause (5) is stated via toNat because Eq/Ne between two QueryImpl applications at distinct queries triggers a deterministic whnf loop in the Lean elaborator (Range unification); the toNat form is equivalent by BitVec extensionality."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-index-reading-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/optimalots-index-reading-exact-frontier.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 importing OptimalOTS.Dag and VCVio.OracleComp.Support (OptimalOTS@8b140a99) and #print axioms IndexReadingExact.index_reading_exact gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x183D76A7882334550E80f3A09E54b27306e800F6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: simulateQ plumbing for hash and index (map and query simulation lemmas), setWidth/toNat residue form of the simulated index, getLsbD fiber characterization via BitVec.eq_of_getLsbD_eq and getLsbD_setWidth, implementation surgery (single-query answer replacement with off-query and at-query computation lemmas, bit-flipped answers via Nat xor with 2^i and testBit_xor_two_pow), per-bit essentiality dichotomy, attainability by constant-answer implementations, input fiber, fixed-width append injectivity via getLsbD_append, distinct-pair separation and collision witnesses, and assembly of the five-clause index reading frontier."
+  },
+  "limitations": "Deterministic-oracle semantics only: all statements are about simulateQ into Id for fixed QueryImpl implementations, not about support (possible-value) classification, probability mass, grinding advantage, or expected cost. The frontier classifies the index value and its dependence on the single index-hash answer; it does not state which indices are valid (below numCuts), how often signing succeeds, or any security claim for a concrete scheme. Essentiality is per answer bit at the one index query; changing several bits or the query input itself is covered only through the fiber clauses (1) and (4)."
+}
