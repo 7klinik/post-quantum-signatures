@@ -1,0 +1,70 @@
+{
+  "attribution": {
+    "contributions": "williamscarried0-netizen, with Muse Spark. The pinned definitions are leanEthereum's; the statement and proof are original to this bundle.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89"
+  },
+  "claim": "Selected theorem LeanSphincsHypertreeNodeAddressExact.leansphincs_hypertree_node_address_exact, over the pinned leanSPHINCS hypertree node hash domain Sphincs.HashDomain.node (leanEthereum/leanVM@b813e679, formal/Statement/LeanSphincs.lean). The hypertree has layerCount = 3 layers of heights 8, 8, 10 (layerHeight), covering indexBits = 26 index bits: layer l starts at bit bitsBelowLayer l = 8*l, so its deployed trees lie below 2^(26-8*l-layerHeight l) (2^18, 2^10 and 1 from the bottom layer up), node heights run to layerHeight l, and at height h node indices lie below 2^(layerHeight l - h). It proves in one conjunction: (1) exact deployed image: an Address is hashDomainFields (.node layer tree height node) for deployed coordinates iff for some layer its layer word is that layer, its type is tree, its key pair is 0, and its tree, height and node words meet exactly those layer-dependent bounds; (2) injectivity on the deployed range: equal node addresses force equal layer, tree, height and node, so no hypertree node hash transplants across layers, trees, heights or nodes. This is the deployed-coordinate frontier inside the unrestricted node box (arbitrary 32-bit height/node words) of the merged domain-address census #3127. Kernel-checked; axioms {propext, Quot.sound}.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leansphincs-hypertree-node-address-exact.json",
+    "kind": "formal",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/leansphincs-hypertree-node-address-exact.json --lean (Policy v7 image, LeanVM@b813e679, Lean 4.36.0). Locally verified with the same pinned modules: lean --trust=0 exit 0, #print axioms within propext, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "(1) Deployed-coordinate image and injectivity of the pinned hypertree node address only; outside the deployed bounds the node family saturates both 32-bit words (merged census #3127), and no Merkle root binding or signature security is proved. (2) Tree bound is the coordinate range induced by the 26-bit index split 8/8/10, not a claim about other hypertree parameterizations.",
+  "novelty": "Dedup 2026-12-23: local contrib index (651 submissions) has no hypertree-node deployed-address image/injectivity claim (HashDomain.node occurs only in two XMSS epoch-budget records; wotsHash/wotsPublicKey/wotsPrf/oneTimeChain 0). GitHub search 'hypertree node address image' returns 3 PRs: open FORS node address #4213 (forsTree type, disjoint), open forsTreeIndex #3900 (FORS tree-index word), and merged domain-address census #3127, whose tree box is the unrestricted layer<3, tree<2^26, keyPair=0 with arbitrary 32-bit height/node words (saturation); it does not classify the deployed 8/8/10 coordinates (tree below 2^18/2^10/1 by layer, height at most layerHeight, node below 2^(layerHeight-height)) or injectivity there. Search 'layerHeight node address deployed' returns 0. The ADRS domain/hypertree spec proves serialization injectivity, coordinate bijection and per-domain separation, not this deployed node-address image; tree-levels-exact classifies Merkle levels/roots, not the node address set; encoding/FORS-roots/FORS-node image results are other address types (wotsEncoding/forsRoots/forsTree).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned HashDomain.node/hashDomainFields/layerHeight/bitsBelowLayer/indexBits definitions this theorem is stated over; the deployed image/injectivity frontier is original to this bundle."
+    },
+    {
+      "reference": "Exact image and census of pinned leanSPHINCS hash/keygen domain addresses (merged PR #3127)",
+      "relationship": "Classifies the unrestricted per-type address boxes; its tree box has arbitrary 32-bit height/node words and tree<2^26 at every layer. It does not give the deployed layer-dependent bounds (tree 2^18/2^10/1, height at most layerHeight, node below 2^(layerHeight-height)) or injectivity on that range."
+    },
+    {
+      "reference": "leanSPHINCS ADRS domain/hypertree spec (merged)",
+      "relationship": "32-byte ADRS injectivity, 26-bit coordinate bijection and 9-domain separation with per-domain injectivity on valid bounds; it does not state the exact deployed hypertree node-address image iff."
+    },
+    {
+      "reference": "leanSPHINCS tree levels exact (merged)",
+      "relationship": "Merkle level sizes, leaf order and keygenInternal root; it does not classify which Address values are deployed node addresses."
+    },
+    {
+      "reference": "Pinned leanSPHINCS FORS node address exact (open PR #4213)",
+      "relationship": "Image/injectivity for the forsTree-type FORS node/leaf address at layer 0; disjoint address type and coordinate bounds from the hypertree tree-type node address here."
+    },
+    {
+      "reference": "leanSPHINCS WOTS+C encoding exact (merged PR #2055)",
+      "relationship": "Type-7 wotsEncoding address image and input injectivity; a different address type from the tree-type hypertree node address."
+    },
+    {
+      "reference": "leanSPHINCS FORS roots exact (merged PR #2050)",
+      "relationship": "FORS_ROOTS address image and roots payload injectivity; a different address type and layer-0 instance coordinates."
+    },
+    {
+      "reference": "Serialized leanSPHINCS address isolation and exact key capacity across the 8/8/10 hypertree (merged)",
+      "relationship": "Serialized address/keygen-domain injectivity and reachable coordinate counts; not the exact deployed node-address image classification or its word bounds."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Dedup 2026-12-23: local contrib index (651 submissions) has no hypertree-node deployed-address image/injectivity claim (HashDomain.node occurs only in two XMSS epoch-budget records; wotsHash/wotsPublicKey/wotsPrf/oneTimeChain 0). GitHub search 'hypertree node address image' returns 3 PRs: open FORS node address #4213 (forsTree type, disjoint), open forsTreeIndex #3900 (FORS tree-index word), and merged domain-address census #3127, whose tree box is the unrestricted layer<3, tree<2^26, keyPair=0 with arbitrary 32-bit height/node words (saturation); it does not classify the deployed 8/8/10 coordinates (tree below 2^18/2^10/1 by layer, height at most layerHeight, node below 2^(layerHeight-height)) or injectivity there. Search 'layerHeight node address deployed' returns 0. The ADRS domain/hypertree spec proves serialization injectivity, coordinate bijection and per-domain separation, not this deployed node-address image; tree-levels-exact classifies Merkle levels/roots, not the node address set; encoding/FORS-roots/FORS-node image results are other address types (wotsEncoding/forsRoots/forsTree).",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "relationship": "The pinned leanSPHINCS definitions the theorem characterizes.",
+        "title": "LeanSphincs: leanSPHINCS scheme statement"
+      }
+    ]
+  },
+  "research_direction": "Exact pinned leanSPHINCS hypertree node addressing on deployed 8/8/10 coordinates: image and injectivity.",
+  "schema_version": 3,
+  "title": "Pinned leanSPHINCS hypertree node address exact: deployed image, injectivity (formal)"
+}
