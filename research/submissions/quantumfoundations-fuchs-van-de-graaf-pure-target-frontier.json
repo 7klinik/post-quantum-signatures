@@ -1,0 +1,67 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted: foundational-reuse hunt over the pinned Policy v7 QuantumFoundations surface (the FuchsVanDeGraaf file proves only the easy direction and explicitly leaves the hard direction unproved), anti-duplication search across the pnp tracks, exact rational sharpness witness, Lean formalization over the pinned fidelityPure/traceDist declarations and this record.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x8D008a725A3201F19CE5Cd45cFD9B30DB6e3A71f"
+  },
+  "claim": "The hard Fuchs-van de Graaf direction for a pure target, left unproved upstream: QuantumFoundations.FuchsVanDeGraaf at 5ecbeec2 proves only the easy direction 1 - F(P,rho) <= traceDist P rho for a pure target projector P (positive semidefinite, idempotent, unit trace) and a density matrix rho, where F = fidelityPure P rho = Re tr(P rho), and its docstring states the harder direction traceDist <= sqrt(1 - F) needs Uhlmann's theorem and is not proved there. Contribution.result proves that hard direction for every finite dimension, every such P and every density matrix rho, with no Uhlmann/purification machinery: the spectral projection E of P - rho onto its nonnegative eigenspace attains traceDist = a - r for a = Re tr(E P) and r = Re tr(E rho); the pure sandwich P E P = tr(E P) P plus the pinned Hilbert-Schmidt Cauchy-Schwarz bound trace_product_cs_bound gives |tr(E P rho)|^2 <= a r F and |tr((1-E) P rho)|^2 <= (1-a)(1-r) F, hence F <= (sqrt(a r) + sqrt((1-a)(1-r)))^2, and AM-GM gives (a-r)^2 <= 1 - F. Together with the upstream easy direction this completes the pure-target sandwich 1 - F <= traceDist <= sqrt(1 - F) in the pinned stack. The bound is sharp: the record also exhibits P = diag(1,0) and the pure rho with entries 9/25, 12/25, 12/25, 16/25, where F = 9/25 and traceDist = 4/5 = sqrt(1 - F) exactly. For QROM/compressed-oracle unforgeability and query bounds for signature schemes (Policy v7 territory 3, QuantumFoundations + VCVio), any hybrid argument that computes overlap fidelity against a pure ideal target state (purified compressed-oracle database or ideal signer state) now gets the distinguishing bound traceDist <= sqrt(1-F): high fidelity implies indistinguishability, which the easy direction alone does not give.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/quantumfoundations-fuchs-van-de-graaf-pure-target-frontier.json",
+    "kind": "formal",
+    "reproduce": "Lean: pnp check research/submissions/quantumfoundations-fuchs-van-de-graaf-pure-target-frontier.json and hosted preflight; artifact imports QuantumFoundations.FuchsVanDeGraaf and QuantumFoundations.GentleMeasurement in the bundle imports array, no sorry, no native_decide, statement baseline-only with no self-definitions, namespace Contribution closed by exactly one end Contribution line. Sharpness witness is exact rational: P = diag(1,0), rho = [[9/25,12/25],[12/25,16/25]], F = 9/25, P - rho has eigenvalues +-4/5, traceDist = 4/5 = sqrt(1 - 9/25); the lower bound in the proof is attained by the explicit Helstrom effect (1/10)[[9,-3],[-3,1]] via the pinned effect_trace_le. Compile: GitHub Actions inescz-cyber/ethpq-compile-check run 51306124011 SUCCESS, lake build QuantumFoundations.GentleMeasurement QuantumFoundations.FuchsVanDeGraaf exit 0, candidate lean --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound], no sorryAx."
+  },
+  "kind": "lemma",
+  "limitations": "Pure target only, exactly the pinned fidelityPure (overlap Re tr(P rho) for a rank-one projector P): no general two-state square-root fidelity, no Uhlmann theorem, no equality classification beyond the exhibited sharp witness, and no new signature scheme or parameter set.",
+  "novelty": "Search-first 2026-12-23 via GitHub API: slug absent from the research branch (contents 404 for both files), fidelityPure total 0 and FuchsVanDeGraaf total 0 in post-quantum-signatures, fidelityPure total 0 org-wide in MuncleUscles, one_sub_fidelity_le_traceDist total 0. Upstream FuchsVanDeGraaf.lean proves only 1 - F <= traceDist and explicitly states the hard direction traceDist <= sqrt(1 - F) is not proved there; no record in the track states it or its sharpness. The nearest neighbour is the gentle-measurement frontier (disturbance P rho P), a different quantity with no pure-target fidelity statement.",
+  "prior_art": [
+    {
+      "reference": "lean-crypto-foundations/QuantumFoundations QuantumFoundations/FuchsVanDeGraaf.lean at 5ecbeec2 (fidelityPure, isEffect_of_projector, one_sub_fidelity_le_traceDist)",
+      "relationship": "Pinned upstream easy direction 1 - F <= traceDist; docstring explicitly leaves traceDist <= sqrt(1 - F) unproved. This record proves exactly that hard direction plus sharpness."
+    },
+    {
+      "reference": "lean-crypto-foundations/QuantumFoundations QuantumFoundations/TraceNorm.lean at 5ecbeec2 (traceNormH, traceDist, effect_trace_le)",
+      "relationship": "Pinned trace-distance definition and Helstrom effect bound reused for the witness lower bound."
+    },
+    {
+      "reference": "lean-crypto-foundations/QuantumFoundations QuantumFoundations/GentleMeasurement.lean at 5ecbeec2 (trace_product_cs_bound, gentle_measurement)",
+      "relationship": "Pinned Hilbert-Schmidt Cauchy-Schwarz bound |tr(A rho B^H)|^2 <= tr(A rho A^H) tr(B rho B^H) reused as the two block estimates; gentle measurement itself bounds disturbance of P rho P, not pure-target fidelity."
+    },
+    {
+      "reference": "Fuchs & van de Graaf, Cryptographic distinguishability measures for quantum-mechanical states (1999)",
+      "relationship": "Classical source of the fidelity/trace-distance sandwich; here the pure-target case is formalized over the pinned declarations with an exact sharpness witness."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Foundational-reuse hunt 2026-12-23 over the pinned QuantumFoundations surface: FuchsVanDeGraaf.lean proves only the easy direction and names the hard direction as missing. The proof avoids Uhlmann: spectral projection E of P - rho attains traceDist = a - r with a = Re tr(E P), r = Re tr(E rho); purity gives the sandwich collapse P E P = tr(E P) P (and for 1-E), so the pinned trace_product_cs_bound yields |tr(E P rho)|^2 <= a r F and |tr((1-E) P rho)|^2 <= (1-a)(1-r) F; summing the blocks gives F <= (sqrt(a r) + sqrt((1-a)(1-r)))^2 and AM-GM closes (a-r)^2 <= 1 - F. Exact rational witness P = diag(1,0), rho pure (3/5,4/5) attains F = 9/25, traceDist = 4/5.",
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "QuantumFoundations Contributors"
+        ],
+        "priority_evidence": "fidelityPure, isEffect_of_projector and one_sub_fidelity_le_traceDist read in QuantumFoundations/FuchsVanDeGraaf.lean at 5ecbeec2; the module docstring states the harder direction traceDist <= sqrt(1 - F) needs Uhlmann's theorem and is not proved there.",
+        "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/FuchsVanDeGraaf.lean",
+        "relationship": "Pinned upstream easy direction whose explicitly missing hard direction this record proves.",
+        "title": "QuantumFoundations pure-target overlap lower bound for trace distance"
+      },
+      {
+        "authors": [
+          "inescz-cyber"
+        ],
+        "priority_evidence": "Anti-duplication searches 2026-12-23 (slug 404 both files, fidelityPure total 0, FuchsVanDeGraaf total 0, org-wide fidelityPure total 0) show no hard-direction or sharpness record in the track.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "relationship": "Track searched for prior hard-direction records; none found.",
+        "title": "post-quantum-signatures research track"
+      }
+    ]
+  },
+  "research_direction": "QuantumFoundations pure-target fidelity: hard Fuchs-van de Graaf direction traceDist <= sqrt(1 - F) with exact sharpness",
+  "schema_version": 3,
+  "title": "QuantumFoundations Fuchs-van de Graaf hard direction: pure-target traceDist <= sqrt(1 - F), sharp at F = 9/25"
+}
