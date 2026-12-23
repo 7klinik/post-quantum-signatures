@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact VCVio programming-oracle undetectability frontier: programmed run invisible iff every programmed point already returns the programmed value",
+  "claim": "For every pinned VCVio oracle spec (VCVio de1c84d6, VCVio.OracleComp.QueryTracking.ProgrammingOracle), every underlying oracle implementation so into ProbComp and every programming policy, with 0 hypotheses: programming is completely undetectable - for every adversary program, initial query cache and initial bad flag, the programmed run withProgramming policy projected off the bad flag equals the plain cached run withCaching in output and final cache jointly, and also in output alone - if and only if at every programmed point t with policy t = some v, the underlying oracle already returns exactly that value deterministically, so t = pure v. One programmed point where so is random or returns another value is already detected by the single-query program from the empty cache. 5-tuple context: this is the classical ROM programming layer under the leanSPHINCS instance with sig_bytes 7740, verifier_hashes 489, eip7623_total_gas 309600, signing_hashes about 118000 expected, q_s 1182000000, plain k-tree FORS predicate.",
+  "novelty": "Upstream VCVio ProgrammingOracle proves invisibility only for the empty policy (withProgramming_empty_run_proj_eq) and a total-variation bound by the bad-event probability for general policies, but never the exact frontier of when programming is undetectable at all. The new step is the sharp classification: joint output-and-cache invisibility for all programs, caches and flags is equivalent to the underlying oracle already returning the programmed value as a pure computation at every programmed point, with the single-query empty-cache program as attainer. This is the identical-until-bad boundary for classical ROM programming in hash-based signature reductions (Fiat-Shamir / FORS challenge programming): any genuinely random programmed point is detectable in principle, so security must charge the bad event, and no policy cleverness avoids that charge. Different axis from QROM operator reprogramming, cacheQuery overwrite classification, hidden-seed reprogramming and hash-chain undetectability hybrids, none of which classify classical ProgrammingPolicy invisibility against withCaching.",
+  "prior_art": [
+    {
+      "reference": "VCVio VCVio/OracleComp/QueryTracking/ProgrammingOracle.lean at de1c84d6: ProgrammingPolicy, QueryImpl.withProgramming, withProgramming_empty_run_proj_eq",
+      "relationship": "Upstream anchored interface; proves empty-policy invisibility and bad-flag monotonicity. No exact undetectability frontier for general policies."
+    },
+    {
+      "reference": "VCVio VCVio/ProgramLogic/Relational/ProgrammingOracle.lean at de1c84d6: measureETVDist_simulateQ_withCaching_withProgramming_le_prEvent_bad",
+      "relationship": "Upstream TV bound by bad-event probability. An upper bound, not a classification of when the distance/equality is exact; does not give the pure-value iff."
+    },
+    {
+      "reference": "Open PR #3682 QROM oracle-reprogramming frontier and #3716 QueryCache.cacheQuery overwrite classification (post-quantum-signatures, checked 2026-12-22)",
+      "relationship": "Neighbouring axes: quantum supported-operator undetectability and single cache-write overwrite. Neither mentions ProgrammingPolicy/withProgramming (PR search 0 hits) nor classifies classical programmed-run invisibility."
+    },
+    {
+      "reference": "Merged research artifacts hash-chain-undetectability-hybrid-w-minus-two-exact, leansphincs-quantum-nonce-programming-floor, qrom-hidden-seed-reprogramming (research tree, checked 2026-12-22)",
+      "relationship": "Closest slug neighbours only: hash-chain hybrid undetectability, quantum nonce programming floor, hidden-seed reprogramming. Different declarations and statements; no withProgramming/withCaching equality classification."
+    }
+  ],
+  "research_direction": "Classical ROM oracle programming for hash-based signature reductions: exact undetectability frontier of VCVio withProgramming against withCaching",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Policy v7 library pin VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34 in lean_sphincs lake-manifest at LeanVM b813e679, re-verified 2026-12-22; declaration names text-verified in the pinned checkout.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/ProgrammingOracle.lean",
+        "relationship": "Pinned upstream anchored interface; defines ProgrammingPolicy/withProgramming and empty-policy invisibility. No exact undetectability classification.",
+        "title": "VCVio VCVio/OracleComp/QueryTracking/ProgrammingOracle.lean at de1c84d6: programmable oracles"
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-22: research tree 2480 paths not truncated, slug grep withprogramming/programmingpolicy/withcaching/identical-until/until-bad 0, undetectab only hash-chain hybrid credited, programming only quantum-nonce floor and hidden-seed reprogramming credited. Open PRs 495 fetched (latest #3966): programming titles only #3878 sponge simulator, #3716 cacheQuery overwrite, #3682 QROM reprogramming, all distinct axes. GitHub PR search open+closed: withProgramming 0, ProgrammingPolicy 0, withCachingTrackingPolicy 0. Credited ledger: no programming-oracle credited slug in tree."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-programming-oracle-undetectability-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-programming-oracle-undetectability-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the VCVio ProgrammingOracle family after the three-gate check showed withProgramming/ProgrammingPolicy unoccupied in this track; formulated the joint output-and-cache plus output-only undetectability exact frontier with 0 hypotheses, proved necessity by the single-query empty-cache attainer (a non-pure underlying answer is detected) and sufficiency by per-query projection transport, anchored to upstream withProgramming/withCaching/simulateQ with no self-defined statement symbols."
+  },
+  "limitations": "Exact monadic invisibility classification only: it says when programming changes nothing observable in output and final cache for any program, not a bound on detection probability when it does change something (that is the upstream bad-event TV bound), and not a forgery bound for any concrete scheme."
+}
