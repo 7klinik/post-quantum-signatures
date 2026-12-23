@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact leanXMSS signing capacity under a step budget and bounded durable advances",
+  "claim": "TickBudget.result proves that a live signer at cursor c with durable record r, c ≤ r ≤ cap, can emit exactly n leaves in at most T native transitions with each durable advance bounded by B and records capped iff n ≤ T, c+n ≤ cap and c+n ≤ r+(T−n)B. The characterization includes zero advance, unused reservations, final partial writes, crashes and restarts.",
+  "novelty": "A floor on the next available leaf survives memory loss. Counting non-output transitions bounds all possible durable progress even with restarts. A constructive converse spends existing reservations before advancing the record by up to B. With c=3, r=5, B=3 and cap=10, six outputs need eight ticks.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1290",
+      "relationship": "Block reservation motivates bounding advances. Here the bound is imposed on every native transition and the proof optimizes over all legal schedules, including partially consumed starting blocks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3674",
+      "relationship": "Endpoint descriptions do not supply the simultaneous time and write-size constraints addressed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3754",
+      "relationship": "Minimum reloads for a fixed output history differs from optimizing total steps over all output histories under a per-write advance limit."
+    }
+  ],
+  "research_direction": "Budgeting persistent counter operations for stateful leanXMSS signing",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.Leaves",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The public EthLib source at the policy pin predates this submission.",
+        "relationship": "Each event is an actual XmssSignerStep. Persist, sign, crash and restart are all used in deriving the upper bound. The witness uses the native checked increment and persist."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned source, Signatures evidence index and open PR titles including the related work listed here. The integration uses elementary reasoning. The search is limited to the project and makes no broader priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-write-budget.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-write-budget.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed the theorem and Lean proof for metaremover. Local checking used selected pinned EthLib declarations. Full imports require hosted verification."
+  },
+  "limitations": "Ticks count abstract EthLib transitions equally. The existence witness is crash-free. This gives no deadline guarantee against forced crashes and models neither torn writes nor device latency. The caller supplies a tree-appropriate cap."
+}
