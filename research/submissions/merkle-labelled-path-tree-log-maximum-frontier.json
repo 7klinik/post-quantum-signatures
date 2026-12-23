@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact maximum frontier of the pinned VCVio labelled-path Merkle tree log: attained iff all leaf inputs and paths present (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio labelled-path Merkle layer (import VCVio.CryptoFoundations.MerkleTree.LabelledPath; dependencies []) the exact maximum frontier of the prescribed-check query log. For every node encoding node : Y x Y -> X and defaults x : X, y : Y: (1) Classification: for every skeleton s, partial tree t : FullData (Option Y) s, leaf-input assignment inputs and root, (treeLog node t inputs root).length = 2 * s.leafCount - 1 if and only if for every leaf index i, inputs i is present and readPath t i is present. Upstream proves only length <= 2 * leafCount - 1; here equality is characterized exactly: a single missing leaf input or a single unreadable labelled path (a missing child or sibling label anywhere on that path) drops the log strictly below the vertex bound, because treeLog truncates to empty at any internal node whose child roots are not both present. (2) Sharpness: for every skeleton s, the fully populated tree populateDown s (fun _ => (some y, some y)) (some y) with constant present inputs fun _ => some x attains length exactly 2 * s.leafCount - 1, so the vertex bound is the true maximum on every skeleton shape, not only perfect trees. Together these pin exactly when Merkle extraction's prescribed checks cover every vertex: full coverage is equivalent to all leaf inputs and all labelled authentication paths being readable. The signature 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) and FORS predicate are those of the underlying hash-based instantiation and unchanged; 2 * leafCount - 1 is the vertex count of the skeleton whose checks this log enumerates.",
+  "novelty": "No credited, locally merged or open/closed submission was found on the pinned VCVio LabelledPath surface (searched 2026-12-22: local research submissions and artifacts, and GitHub PR search, all zero for LabelledPath, readPath, pathLog, treeLog and PartialTreeConsistent). Upstream proves the one-sided bound length_treeLog_le and that each readable path's checks occur in the tree log, but does not characterize equality or prove the bound sharp. The new step is the exact frontier: equality holds iff every leaf input is present and every labelled path reads successfully, proved by induction using the truncation behaviour at missing child roots, plus attainment on every skeleton by the fully populated tree.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 CryptoFoundations/MerkleTree/LabelledPath treeLog, readPath, length_treeLog_le, pathLog_subset_treeLog (pinned upstream)",
+      "relationship": "Upstream defines the prescribed-check log and labelled paths and proves length <= 2 * leafCount - 1 and path-check containment. It does not state when equality holds or that the bound is attained; the iff classification and sharpness on every skeleton are proved here."
+    },
+    {
+      "reference": "post-quantum-signatures d-ary-merkle-extremes-exact (merged local submission): exact extremal bounds for deduplicated d-ary multi-opening authentication-path size",
+      "relationship": "That result extremizes deduplicated multi-proof path sizes over leaf subsets of a perfect d-ary tree. This is the prescribed-check query log of a partial binary tree: equality in the vertex bound characterized by presence of every leaf input and readability of every labelled path. Different objects, quantity and conclusion."
+    },
+    {
+      "reference": "post-quantum-signatures adaptive-merkle-authentic-pair-recovery and mw11-pqs-xmss-fork (merged local submissions)",
+      "relationship": "Nearest Merkle neighbours concern collision-free path recovery after adaptive disclosure and the collision criterion for two leanXMSS treeFold traces. Neither touches the labelled-path prescribed-check log, its vertex bound, or its equality case."
+    }
+  ],
+  "research_direction": "Exact query-log accounting for Merkle extraction in hash-based signature verification.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-22: local pq-signatures research submissions/artifacts and GitHub PR search (open and closed) all zero for LabelledPath, readPath, pathLog, treeLog, PartialTreeConsistent, BatchProofEvaluatesInCache, cacheNodeHash, seededFork, SeededFork. Near neighbours cleared: d-ary-merkle-extremes-exact, adaptive-merkle-authentic-pair-recovery, mw11-pqs-xmss-fork, indexed-merkle-batch-xmss-suf. Dead families avoided: ReplayFork partition, FS-abort, Fischlin search/verifier, CoordinateFork, withPost, aggregate, counted, sync, HashChain, Wire, hazard, incomparable, DV WOTS+C, Transcript mapSk/Tagged, textbook/upgrade/census/readout."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-labelled-path-tree-log-maximum-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/merkle-labelled-path-tree-log-maximum-frontier.json --lean; locally the assembled source compiles under Lean 4.36.0 with --trust=0 against pinned VCVio@de1c84d6 and #print axioms Contribution.result gives only propext, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the pinned VCVio labelled-path layer as an unmined Merkle-extraction surface, observed that its tree-log vertex bound is stated upstream only as an inequality, formulated the exact equality classification in terms of leaf-input presence and labelled-path readability together with sharpness on every skeleton, and proved both in Lean by induction on the partial tree, using truncation at missing child roots for the strict direction."
+  },
+  "limitations": "Exact maximum classification for the pinned abstract labelled-path log: it does not bound collision probability, instantiate a concrete hash function or SPHINCS/XMSS parameter set, or give byte/gas floors or a FORS predicate. Sharpness uses constant present labels, so it shows the vertex bound is attainable as a log length, not that a real hash tree realizes distinct checks."
+}
