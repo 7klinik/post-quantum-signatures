@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "WOTS+ intermediate chain leakage at every radix: exact no-carry frontier for arbitrary leak vectors, anchored at leanSPHINCS chain count",
+  "claim": "Proves WotsLeakFrontier.result in Lean 4.36.0, imports [Statement.LeanSphincs]. The attacker holds intermediate WOTS+ chain values at positions t_i <= d_i on every message chain plus honest checksum positions (base-w digits of C(d)=sum(w-1-d_i)). Five conjuncts for every radix w>=2 and checksum length m: (1) signature alone forges exactly one digit vector; (2) exact frontier: e forgeable iff e>=t, digits<w, drop r=sum d - sum e satisfies r <= sum d - sum t and NoCarry w m (C d) r, where digit dominance of C+r over C is iff no base-w carry in low m digits, for every r including r>=w; (3) sharpness: every admissible drop is attained by pure lowering t<=e<=d; (4) one chain leaked s steps at every w: pure lowering forgeable iff <= (w-1)-C%w, exactly min s ((w-1)-C%w)+1 admissible drops; (5) same frontier anchored d.length=Sphincs.chainCount quantified over w,m,t,d,e.",
+  "novelty": "Closest prior art credited wots-intermediate-chain-leakage-frontier treated w=16, len2=3, one leaked chain and stated limitation: other Winternitz parameters need analogous digit analysis. This is that analysis for all w>=2, all m, arbitrary multi-chain leak vectors, with no-carry condition replacing one-chain bound when r>=w. Dedup 2026-12-22: trade-vector-headroom-census is radix-4 digit-sum only; wots-plus-single-comparison-glitch-law is different fault model; open PR keyword searches found no competing frontier claim.",
+  "prior_art": [
+    {
+      "reference": "wots-intermediate-chain-leakage-frontier (credited): w=16 len2=3 one chain leaked",
+      "relationship": "Closest prior art; its stated limitation is exactly closed here, its instance is special case not reclaimed."
+    },
+    {
+      "reference": "trade-vector-headroom-census (credited)",
+      "relationship": "Radix-4 trade vectors, checksum digit-sum condition only, not full digit dominance/no-carry."
+    }
+  ],
+  "research_direction": "Exact leakage/forgery frontiers for hash-based signatures at all parameters.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Track submissions/open PR dedup 2026-12-22; credited bundle limitation named gap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wots-leakage-all-radix-frontier.json",
+    "reproduce": "Run trusted check research/submissions/wots-leakage-all-radix-frontier.json. Local Lean 4.36.0 --trust=0 -DwarningAsError=true exit 0, axioms [propext, Quot.sound], no sorry/native_decide. IntakeProbe local: target roots {Init:60, Statement:1}, declarations [Sphincs.chainCount], triviality 0/5."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9b12ff2768609Add3AA754c2222c1fC610fAAD20",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "muse"
+    },
+    "contributions": "Original proof: no-carry digit dominance iff for all r, multi-chain leak frontier, sharpness by pure lowering, one-chain count at all radix, anchored at Sphincs.chainCount."
+  },
+  "limitations": "Abstract digit/chain-position model; hash chain functions, FIPS 205 byte encoding and security probabilities not modelled. No signature-size/gas claim. w=16 one-chain instance prior credited; novelty is all-radix multi-chain frontier."
+}
