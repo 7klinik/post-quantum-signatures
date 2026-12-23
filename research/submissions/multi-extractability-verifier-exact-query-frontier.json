@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact query frontier of the pinned VCVio multi-extractability verifier: claimsQueryCount is the least total-query bound (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio multi-extractability game layer (import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.Game; dependencies []) the exact total-query frontier of the honest verifier verifyOpeningClaims. For every configuration-tag type, query type, address type, nonempty answer type Y with DecidableEq, node query model, configuration, list of dynamically typed opening claims and budget n: IsTotalQueryBound (verifyOpeningClaims model claims) n if and only if claimsQueryCount claims <= n. Thus claimsQueryCount, the sum over claims of each pruned batch proof's internal-node queryCount, is not merely a safe overhead bound: it is the least possible total-query budget, attained on every oracle-answer branch because the verifier traversal is fixed by the proof shapes and never branches on an answer. The Nonempty Y hypothesis is sharp: with Y empty the continuation after a first query is vacuous, so a budget of 1 can bound a deeper proof and the iff fails. Upstream proves only the upper bound verifyOpeningClaims_isTotalQueryBound and uniform relaxations of claimsQueryCount; it does not prove that no smaller budget bounds the verifier. The signature 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) and FORS predicate are those of the underlying hash-based instantiation and unchanged; this pins the exact honest-verifier hash-query overhead charged on top of the adversary budget in the multi-extractability game.",
+  "novelty": "No credited, locally merged or open/closed submission was found on the pinned VCVio MultiExtractability surface (searched 2026-12-23: local research submissions and artifacts and the ledger snapshot, and GitHub PR search, all zero for MultiExtractability, OpeningClaim, claimsQueryCount, verifyOpeningClaims, DelayedObservation, LateOpeningFailure, ExtractorState and StableAt; the neighbouring HashForest surface was found occupied by closed PRs #3054 and #3267 and avoided). Upstream states claimsQueryCount as a safe full-batch overhead and proves the upper bound plus length-times-per-claim relaxations, but never the matching lower bound. This result closes that gap with an iff: the overhead is exactly claimsQueryCount, with the nonempty-answer hypothesis shown necessary by the vacuous-continuation obstruction.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 CryptoFoundations/MerkleTree/MultiExtractability/Game verifyOpeningClaims, claimsQueryCount, verifyOpeningClaims_isTotalQueryBound; ResourceBounds claimsQueryCount_le_length_mul (pinned upstream)",
+      "relationship": "Upstream defines the claim list verifier and its structural count, proves IsTotalQueryBound at claimsQueryCount, and derives uniform per-claim relaxations. It does not prove minimality: no statement that a budget below claimsQueryCount fails to bound the verifier, which is the new direction here."
+    },
+    {
+      "reference": "post-quantum-signatures merkle-batch-cache-certificate-exact-frontier (own queued PR #4197): cache-certificate root uniqueness, constant-cache totality, empty-cache iff queryCount = 0",
+      "relationship": "That result characterizes the cache-level execution relation of one batch opening. This is the multi-claim game verifier's exact total-query budget over a claim list: a different object (verifyOpeningClaims), quantity (claimsQueryCount) and conclusion (least IsTotalQueryBound budget iff)."
+    },
+    {
+      "reference": "post-quantum-signatures merkle-labelled-path-tree-log-maximum-frontier (own queued PR #3978) and replay-fork-exact-probability-partition (own credited PR #3871)",
+      "relationship": "Nearest own neighbours extremize a labelled-path query log and partition forking success probability. Neither touches the multi-extractability claim-list verifier or the sharpness of its query overhead."
+    }
+  ],
+  "research_direction": "Exact honest-verifier query overhead in the stateful Merkle multi-extractability game for hash-based signatures.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-23: local pq-signatures research submissions/artifacts and ledger snapshot, and GitHub PR search (open and closed) all zero for MultiExtractability, OpeningClaim, claimsQueryCount, verifyOpeningClaims, DelayedObservation, LateOpeningFailure, ExtractorState, StableAt; HashForest occupied by closed #3054/#3267, avoided; SeededFork occupied by open #4163, avoided. Near neighbours cleared: merkle-batch-cache-certificate-exact-frontier (#4197), merkle-labelled-path-tree-log-maximum-frontier (#3978), replay-fork-exact-probability-partition (#3871 credited). Dead families avoided: FS-abort, Fischlin, CoordinateFork, withPost, aggregate, counted, sync, HashChain, Wire, hazard, incomparable, DV WOTS+C, Transcript, textbook/upgrade/census/readout."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/multi-extractability-verifier-exact-query-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/multi-extractability-verifier-exact-query-frontier.json --lean; locally the assembled source compiles under Lean 4.36.0 with --trust=0 against pinned VCVio@de1c84d6 and #print axioms Contribution.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the pinned VCVio multi-extractability claim-list verifier as an unmined surface, observed upstream proves only the claimsQueryCount upper bound, formulated the exact frontier (least total-query budget iff, with sharp nonempty-answer hypothesis), and proved it via a uniform-depth predicate: every answer branch of the pruned-proof traversal makes exactly claimsQueryCount queries."
+  },
+  "limitations": "Exact query accounting for the pinned abstract verifier: it does not bound extraction-failure probability, instantiate a concrete hash function or SPHINCS/XMSS parameter set, or give byte/gas floors or a FORS predicate. The iff needs Nonempty Y; for empty Y a budget of 1 can bound a deeper proof through the vacuous continuation, so the frontier statement is false without that hypothesis."
+}
