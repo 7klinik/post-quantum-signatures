@@ -1,0 +1,81 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "EthLib@7e6e4b91 hypertree key-load minimax exact: limit loads 18/4509/1154297 (formal)",
+  "claim": "HypertreeKeyLoad.result. For the pinned leanSPHINCS hypertree (Sphincs.Layer, heights 8/8/10, 26-bit Sphincs.Index), layer l has exactly keyCount l = 2^(26 - bitsBelowLayer l) one-time keys: 67108864 at the bottom layer, 262144 in the middle and 1024 at the top. An index names its layer-l key by discarding the bits below the layer, and that key value is exactly treeOfIndex l idx * 2^(layerHeight l) + leafOfIndex l idx, with leaf below 2^(layerHeight l) and tree in its sharp range; two indices name the same key value iff they name the same tree and the same leaf, and every key value is named by an explicit index. For any N signatures at hypertree indices f, the loads of the layer-l keys sum to N, so some key is used at least ceil(N / keyCount l) times; round-robin over the keys of the layer attains that bound for every key, so the minimax heaviest-key load is exactly the ceiling, at every layer and every N. Below the key count some key is unused, and keyCount l signatures can use every key exactly once. At the pinned Sphincs.signatureLimit = 1182000000 the consequence is exact: in every sequence of that many signatures some bottom-layer one-time key signs at least 18 messages, some middle-layer key at least 4509, and some top-layer key at least 1154297, and each bound is attained by round-robin. One-time key reuse at the signature limit is therefore structural and heaviest at the top of the hypertree, where only 1024 keys serve the whole limit.",
+  "novelty": "Prior records count maximum load distributionally over random stateless transcripts, schedule key-disjoint rounds of distinct indices, and price balanced FORS instance load by a convexity criterion, but none states the deterministic per-layer minimax load of the pinned hypertree's actual one-time keys. The new content is the joint exact frontier: the key count of each layer is 2^(26 - bitsBelowLayer l) (67108864 / 262144 / 1024), the key an index names is identified with the pinned (treeOfIndex, leafOfIndex) pair by an exact reconstruction identity with sharp tree and leaf ranges and a same-key iff, loads over any index sequence sum to its length, the heaviest key is at least the ceiling of length over key count, and an explicit round-robin index sequence attains the ceiling at every layer, so the minimax load is exact rather than a tail bound. Evaluated at the pinned signatureLimit this gives the sharp reuse floors 18, 4509 and 1154297 by layer. The top number is the point for multi-query security accounting: the security statement covers up to 1182000000 signatures while the top layer has only 1024 one-time keys, so some top key necessarily signs over a million messages and the encoding counter search, not key freshness, carries that layer.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/904",
+      "relationship": "Counts random transcripts by maximum per-instance load with a tail sandwich. It is distributional over uniform instance choices and does not identify the pinned hypertree layer keys, their exact counts 67108864/262144/1024, or the deterministic minimax load and sharp limit floors 18/4509/1154297 for arbitrary index sequences."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3662",
+      "relationship": "Schedules distinct indices into rounds sharing no one-time key at any layer. It partitions the index set once; it does not consider repeated signatures up to signatureLimit, per-layer load of a single key over a sequence, or that some top key must sign at least 1154297 messages at the limit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/954",
+      "relationship": "Factorial moments and tail bounds for maximum load under random instance choice. Average-case exceedance does not give the worst-case floor for every sequence, the round-robin attainment over actual hypertree indices, or the per-layer key identification with treeOfIndex and leafOfIndex."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3111",
+      "relationship": "Balanced FORS instance load is optimal iff a convexity condition on the per-instance risk factor holds. That is a risk-weighted FORS instance schedule, not the unweighted minimax count of signatures per hypertree one-time key at each layer, and it states no 18/4509/1154297 floors at signatureLimit."
+    }
+  ],
+  "research_direction": "leanSPHINCS hypertree one-time key reuse: exact per-layer key counts and minimax load at the pinned signature limit.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/904",
+        "title": "Exact maximum-load law for stateless FORS/XMSS instance reuse: capacity threshold, boundary multinomial, tail sandwich",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Counts random transcripts by maximum per-instance load with a tail sandwich. It is distributional over uniform instance choices and does not identify the pinned hypertree layer keys, their exact counts 67108864/262144/1024, or the deterministic minimax load and sharp limit floors 18/4509/1154297 for arbitrary index sequences.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3662",
+        "title": "Exact key-disjoint rounds frontier for the pinned leanSPHINCS hypertree: at most 1024 indices per round, at least 65536 rounds (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Schedules distinct indices into rounds sharing no one-time key at any layer. It partitions the index set once; it does not consider repeated signatures up to signatureLimit, per-layer load of a single key over a sequence, or that some top key must sign at least 1154297 messages at the limit.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/954",
+        "title": "Exceedance factorial moments exact: sharp two-sided maximum-load tail sandwich with equality cases",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Factorial moments and tail bounds for maximum load under random instance choice. Average-case exceedance does not give the worst-case floor for every sequence, the round-robin attainment over actual hypertree indices, or the per-layer key identification with treeOfIndex and leafOfIndex.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3111",
+        "title": "Bounded-reuse FORS at every k: balanced load is the minimum iff convexity at m-1 and f(cap) above the chord; random selection never better; pinned leanSPHINCS",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Balanced FORS instance load is optimal iff a convexity condition on the per-instance risk factor holds. That is a risk-weighted FORS instance schedule, not the unweighted minimax count of signatures per hypertree one-time key at each layer, and it states no 18/4509/1154297 floors at signatureLimit.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Read the pinned Sphincs definitions (layerHeight, bitsBelowLayer, treeOfIndex, leafOfIndex, signatureLimit) and counted keys per layer as 2^(26 - bitsBelowLayer l); collision search over the credited corpus and open PR titles for the exact limit loads 18/4509/1154297, minimax load, heaviest key and round-robin found no such statement, and the nearest records (maximum-load tails, key-disjoint rounds, bounded-reuse convexity, layer-key fibres) were checked individually. Proof: key value is the index above the below-layer bits, reconstruction from tree and leaf is division/modulus, loads partition the sequence, averaging gives the ceiling floor, and round-robin over key values with an injection from each load class into quotient classes attains it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-sphincs-hypertree-key-load-minimax-exact.json",
+    "reproduce": "Compile the artifact with Lean 4.36.0 against the pinned EthLib stack (imports EthLib.Cryptography.Proofs.HashSignatures) and audit HypertreeKeyLoad.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt over the pinned upstream definitions; no theorem of another record is used."
+  },
+  "limitations": "The theorem is about index sequences and the keys they name, not about the digest distribution that chooses indices in deployment: it gives the worst-case floor and the best-case (round-robin) ceiling for every sequence, with no probability that a random sequence approaches either. It counts signatures per one-time key per layer separately; joint loads across layers, FORS instance reuse, and correlations between the three layer keys of one index are not classified. The signature limit is the pinned Sphincs.signatureLimit of the security statement; whether a deployment enforces it is the key holder's duty, as upstream states, and loads past the limit are covered only by the general N formula. No forgery probability is asserted: the reuse floors are inputs to a multi-query bound, not a bound themselves."
+}
