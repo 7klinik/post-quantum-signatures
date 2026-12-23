@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio vector-commitment completeness exact: complete against every oracle distribution iff complete against every fixed oracle (formal)",
+  "research_direction": "VCVio vector commitments over pinned code: perfect completeness against oracle distributions versus fixed oracles.",
+  "claim": "Over pinned Verified-zkEVM/VCVio@de1c84d6 (module VCVio.CryptoFoundations.VectorCommitment.Completeness), for every oracle input/output, message, commitment, trapdoor and proof types and every length, and every vector commitment vc (the Merkle-commitment primitive whose openings are the authentication paths of hash-based signatures), vc.PerfectlyCompleteForAll holds if and only if vc.PerfectlyComplete D holds for every measurable-space structure on the oracle function space X -> Y and every probability distribution D on oracles. The pinned library proves the fixed-oracle condition is sufficient for every distribution and characterizes completeness for one distribution almost everywhere, but never closes the loop. The reverse direction is priced exactly by Dirac distributions: a single bad fixed oracle is itself a probability distribution, so no averaging over oracles can hide a fixed-oracle completeness failure, and the discrete structure on X -> Y makes the almost-everywhere characterization pointwise. No side hypotheses are assumed.",
+  "novelty": "Dedup 2026-12-21: research-branch submission slug tree (1189 slugs, not truncated) has no vector-commitment, perfectlycomplete, completeness-all or all-distributions slug; live bricks index has PerfectlyCompleteForAll 0, completenessProb 0, fixedOracleImpl 0 (completenessExp/VectorCommitment 2 each, from other statements); GitHub repo-limited PR search including closed: PerfectlyCompleteForAll 0, completenessProb 0, completenessExp 0, VectorCommitment.PerfectlyComplete 0, fixedOracleImpl 0, PositionBinding 0. Near neighbours are open #3537 (non-adaptive check consistency) and closed #3469 (conflict/common-extension dichotomy), neither about completeness against oracle distributions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/VectorCommitment/Completeness.lean",
+      "relationship": "Pinned PerfectlyComplete, PerfectlyCompleteForAll, perfectlyComplete_iff and PerfectlyCompleteForAll.perfectlyComplete used unchanged as the root anchor; pinned results give sufficiency for one distribution and an a.e. characterization, never the equivalence over all distributions."
+    },
+    {
+      "reference": "Open PR #3537 Non-adaptive check consistency frontier: a vector-commitment check accepts under some oracle iff its log is consistent",
+      "relationship": "Same vector-commitment interface, different property (non-adaptive check log consistency, no completeness notion), disclosed to distinguish."
+    },
+    {
+      "reference": "Closed PR #3469 Exact conflict/common-extension dichotomy for pinned VCVio vector-commitment partial vectors",
+      "relationship": "Same PartialVec interface, different property (conflict versus common extension of openings, no completeness or oracle distribution), disclosed to distinguish."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Anchored on pinned non-Mathlib policy-library declarations (VectorCommitment.PerfectlyCompleteForAll/PerfectlyComplete) verified against pinned source; the all-distributions equivalence stated here is not proved in the pinned file and no credited, open or closed result states it (dedup in novelty)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-vector-commitment-completeness-all-distributions-exact-iff.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-vector-commitment-completeness-all-distributions-exact-iff.json with the pinned verifier; the artifact theorem is Contribution.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x359534145e32734E968058aA7ba55171F6f1C1AA",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean artifact: Pinned VCVio vector-commitment completeness exact: complete against every oracle distribution iff complete against every fixed oracle (formal). Work done by an AI coding agent operated by the account holder.",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    }
+  },
+  "limitations": "Completeness equivalence only: no position-binding, hiding, query-bound or concrete Merkle-tree instantiation claim is made here; distributions are probability measures, as in the pinned definition's intended model."
+}
