@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact VCVio mapLens query-accounting frontier: total, predicate and all-queries bounds preserved iff answer translation surjective",
+  "claim": "For every pair of pinned VCVio oracle specs (VCVio de1c84d6, VCVio.OracleComp.MapLens) and every polynomial lens l transporting oracle computations between them, with 0 hypotheses: the transported computation OracleComp.mapLens l preserves all three query accountings exactly - the total query bound IsTotalQueryBound at every budget, the predicate query bound IsQueryBoundP at every predicate and budget (read through the lens on queries), and AllQueriesSatisfy at every predicate (read through the lens) - if and only if the answer translation l.toFunB is surjective at every query. A single missed answer already collapses the accounting: a two-query program that queries again exactly on the missed answer has total bound 1 after transport but not before. 5-tuple context: this is the query-accounting layer under the leanSPHINCS instance with sig_bytes 7740, verifier_hashes 489, eip7623_total_gas 309600, signing_hashes about 118000 expected, q_s 1182000000, plain k-tree FORS predicate.",
+  "novelty": "Upstream VCVio.OracleComp.MapLens proves each of the three bound-preservation iffs under the hypothesis that every answer translation is surjective, and the one-way preservation without it, but never that the hypothesis is exact. The new step is the sharp frontier: preservation of all three accountings jointly is equivalent to surjectivity at every query, with an explicit strict-collapse witness when one answer is missed (bound drops from 2 to 1). This is a different axis from weighted/expected query counts, query-log consistency, caching-oracle and simulator bookkeeping: it classifies exactly when translating a signature adversary between oracle interfaces (hash oracle, permutation oracle, programmed oracle) can silently understate its query budget.",
+  "prior_art": [
+    {
+      "reference": "VCVio VCVio/OracleComp/MapLens.lean at de1c84d6: OracleComp.mapLens, isTotalQueryBound_mapLens_iff, isQueryBoundP_mapLens_iff, allQueriesSatisfy_mapLens_iff",
+      "relationship": "Upstream anchored interface; proves the three iffs assuming surjectivity of l.toFunB and one-way preservation in general. No sharpness/exactness of the surjectivity hypothesis and no collapse witness."
+    },
+    {
+      "reference": "Merged research artifact wotsc-chain-lens (post-quantum-signatures research tree, checked 2026-12-22)",
+      "relationship": "Closest slug neighbour only: fixed-sum WOTS+C codewords under chain-distance bounds. No oracle lens, no query accounting, different statement and declarations."
+    },
+    {
+      "reference": "Open PRs #3862 weighted query cap and #3857 expected charged-query count (post-quantum-signatures, checked 2026-12-22)",
+      "relationship": "Neighbouring VCVio query-cost axes: weighted caps and expected counts for a fixed computation. Neither transports computations along a lens nor classifies when accounting is preserved."
+    }
+  ],
+  "research_direction": "VCVio oracle-interface transport for hash-based signature QROM adversaries: exact frontier of query-accounting preservation under OracleComp.mapLens",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Policy v7 library pin VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34 in lean_sphincs lake-manifest at LeanVM b813e679, re-verified 2026-12-22; declaration names text-verified in the pinned checkout and anchored compile exit 0.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/MapLens.lean",
+        "relationship": "Pinned upstream anchored interface; defines mapLens and proves bound iffs under surjectivity. No sharpness classification.",
+        "title": "VCVio VCVio/OracleComp/MapLens.lean at de1c84d6: OracleComp.mapLens and query-bound transport"
+      }
+    ],
+    "discovery_basis": "Three-gate search 2026-12-22: research tree 2476 paths not truncated, slug grep maplens 0, map-lens 0, query-accounting 0, surjectiv 0, reachablewhen 0; lens 2 hits are wotsc-chain-lens only (WOTS+C codeword chain-distance, statement checked, distinct). GitHub PR search in MuncleUscles/post-quantum-signatures: mapLens 0 total (open+closed), ReachableWhen 0, QueryLogCheck 1 open #3932 (different axis); search then hit 403 and was stopped per backoff rule, remaining checks used the research tree and open-PR listing (latest #3956, no mapLens/lens-transport title). Credited ledger: no mapLens/query-accounting credited slug in tree. Anchored compile exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-maplens-query-accounting-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-maplens-query-accounting-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xD56F4FF59aDc02f38B6C28fA769EDBbc23607D37",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the VCVio mapLens family after the three-gate check showed the module unoccupied in this track; formulated the joint three-accounting exact frontier with 0 hypotheses, constructed the missed-answer strict-collapse witness (two-query program, bound 1 after transport, not before), and proved both directions anchored to upstream mapLens/IsTotalQueryBound/IsQueryBoundP/AllQueriesSatisfy with no self-defined statement symbols."
+  },
+  "limitations": "Classification of query accounting under lens transport only: it says exactly when total/predicate/all-queries bounds are preserved, not that any concrete scheme is secure, and the collapse witness is a worst-case bound drop, not a forgery. Universes are the pinned MapLens query-bound section (Type-level specs)."
+}
