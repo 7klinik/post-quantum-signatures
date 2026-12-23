@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio BGLS honest-cover freshness exact: qS signing queries cover at most qS distinct honest messages, qS+1 force a fresh pair, sharp (formal)",
+  "claim": "Exact honest-cover freshness frontier for the pinned VCVio BGLS chosen-key aggregate game in Lean 4.36.0 (imports [VCVio.CryptoFoundations.AggregateSignatureAlg], dependencies []), anchored to AggregateSignatureAlg.UnforgeableAdversary.RomQueryBound, AggregateSignatureAlg.unforgeableExperiment and SignatureAlg.runWithSigningOracle of VCVio@de1c84d6. For a key-message list, H pk pairs counts its distinct messages under the honest key pk, and F pk pairs log is the experiment's freshness bit: some honest pair whose message was never sent to the signing oracle. The root theorem proves, with no hypotheses beyond decidable equality: (1) every adversary with RomQueryBound qH qS N leaves a signing log of length at most qS on every support outcome, so an output naming more than qS distinct honest messages has freshness bit true on every outcome; (2) the exact cover dichotomy for any list and log: freshness false implies H pk pairs <= log.length, and log.length < H pk pairs implies freshness true; (3) sharpness at every q: one scheme whose aggregateVerify always accepts, where an adversary with signing budget q covering exactly q distinct honest messages (H = q) has experiment pure false, while budget q with q+1 distinct honest messages (H = q+1) has experiment pure true. Normative basis: the BGLS chosen-key game (Boneh-Gentry-Lynn-Shacham, EUROCRYPT 2003, as documented in the pinned module) accepts only an aggregate containing an unsigned message under the honest key; clauses (1)-(3) are the exact signing-query count at which covering every named honest message becomes impossible, so beyond qS distinct honest messages security rests entirely on aggregateVerify, never on the freshness check.",
+  "novelty": "Uncovered exact cover threshold, by fresh three-gate search 2026-12-23: 1335 credited submission slugs on research (honest-cover, cover-freshness, freshness-cover, bgls, chosen-key, romquerybound all zero; slug absent), bricks index 1270 bricks (AggregateSignatureAlg matched only merged PR #3521 singleton frontier; RomQueryBound matched #3812/#3521/#3162; honestCover and bgls_honest_cover zero), and 4286 PR titles open+merged+closed (485 open, 1432 merged; honest cover, distinct honest, freshness threshold, query cover all zero). Nearest prior: #3521 singleton coherence bridge to EUF-CMA, open #4287 aggregate-verification hash-query count, closed #3936 reachable-forgery characterization, closed #3657 whole-experiment ROM work, closed #2963 length frontier. None bounds distinct honest messages coverable by qS signing queries or forces the freshness bit above qS; that pigeonhole threshold, with both sharp witnesses, is new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/AggregateSignatureAlg.lean",
+      "relationship": "Pinned Policy v7 upstream (VCVio@de1c84d6): defines the aggregate interface, chosen-key adversary, RomQueryBound and unforgeableExperiment anchored here. Upstream states no theorem in this module and no honest-cover threshold; that is the new content."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3521 (merged)",
+      "relationship": "BGLS singleton coherence is the exact bridge to EUF-CMA. Length-one lists only; it does not count distinct honest messages against the signing budget or force freshness above qS."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4287 (open)",
+      "relationship": "Aggregate-verification hash-query count: budget q works iff q >= pairs for distinct messages. That prices verification hash queries, not signing-query coverage of honest messages or the freshness bit."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3936 (closed)",
+      "relationship": "Reachable forgery iff a verifying aggregate contains an honest pair. A reachability characterization without the qS cover bound, the log-length invariant, or sharp budget witnesses."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3657 (closed)",
+      "relationship": "Chosen-key aggregate ROM work kg + qh + qs*sg + av*N. Whole-experiment hash-work accounting; it does not show qs signing queries cover at most qs distinct honest messages."
+    },
+    {
+      "reference": "post-quantum-signatures PR #2963 (closed)",
+      "relationship": "Chosen-key length frontier: singleton collapses to EUF-CMA, two pairs separate. List length, not distinct honest-message count versus signing budget; no freshness forcing threshold."
+    }
+  ],
+  "research_direction": "VCVio BGLS chosen-key aggregate game: exact signing-query honest-cover freshness threshold qS versus qS+1 distinct honest messages in the ROM",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/AggregateSignatureAlg.lean",
+        "title": "VCVio AggregateSignatureAlg (pinned Policy v7 upstream)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned declarations anchoring the root theorem: AggregateSignatureAlg, UnforgeableAdversary.RomQueryBound, unforgeableExperiment; module doc cites Boneh-Gentry-Lynn-Shacham EUROCRYPT 2003 for the chosen-key game.",
+        "priority_evidence": "Pinned in signatures track Policy v7 (VCVio@de1c84d6); byte-identical to pinned source, verified 2026-12-23."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg.lean",
+        "title": "VCVio SignatureAlg (pinned Policy v7 upstream)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned signing-oracle run and log semantics (runWithSigningOracle, signingOracle, wasQueried) underlying the log-length invariant.",
+        "priority_evidence": "Pinned in signatures track Policy v7 (VCVio@de1c84d6); byte-identical to pinned source, verified 2026-12-23."
+      }
+    ],
+    "discovery_basis": "Fresh three-gate search 2026-12-23: (1) credited ledger 1335 submission slugs on research via recursive tree at tip 7e6e9154 (honest-cover/cover-freshness/bgls/chosen-key/romquerybound zero, slug absent); (2) bricks index 1270 bricks via pnp bricks --symbol (AggregateSignatureAlg only #3521, RomQueryBound #3812/#3521/#3162, honestCover zero); (3) 4286 PR titles open+merged+closed refreshed same day (honest cover/distinct honest/freshness threshold zero; nearest #3521/#4287/#3936/#3657/#2963 distinguished in prior_art)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-bgls-honest-cover-freshness-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-bgls-honest-cover-freshness-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB9ad71895bd22E280C43d15171D4E4A336a45e2b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target by fresh three-gate search (credited slugs, bricks index, open/merged/closed PR titles with synonyms), designed the exact honest-cover freshness threshold with log-length invariant, cover dichotomy and both sharp witnesses; proved the root theorem in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound only."
+  },
+  "limitations": "Support-level freshness frontier: it forces the freshness bit above qS distinct honest messages for every RomQueryBound adversary, but does not bound advantage, which still depends on aggregateVerify and the runtime; the sharp witnesses use an always-accepting aggregateVerify to isolate freshness as the sole gate. Distinct honest messages are counted, not list length or rogue-key pairs. No milestone statement is claimed."
+}
