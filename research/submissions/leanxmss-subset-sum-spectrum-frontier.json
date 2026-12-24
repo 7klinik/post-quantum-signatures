@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact universal sub-multiset sum spectrum for leanXMSS codewords: every codeword has sub-sums exactly 133 and m<=130, m%3!=2, m!=1",
+  "claim": "Proves Contribution.result over pinned Statement.LeanXmss (imports [\"Statement.LeanXmss\"], root anchored on LeanXmss.chainCount and LeanXmss.targetSum, digit cap 3): every WOTS+C codeword a of length LeanXmss.chainCount with digits at most 3 and digit sum LeanXmss.targetSum has, for every m that is 0 or between 3 and 130 with m % 3 != 2, a sublist b of a with b.sum = m; and conversely if m is a sublist sum of every such codeword then m = 133 or (m <= 130, m % 3 != 2 and m != 1). The universal sub-multiset sum spectrum is therefore exactly {133} union {m <= 130 : m % 3 != 2, m != 1}; in particular every codeword splits into two chain groups of digit sums 66 and 67, the optimal balanced partition of the pinned target sum.",
+  "novelty": "Fresh GitHub search 2026-12-23 on MuncleUscles/post-quantum-signatures: slug leanxmss-subset-sum-spectrum-frontier total 4 (nearest closed #3157 WOTS+C subset digit-mass spectrum, some accepted word carrying mass t on a fixed chain subset T, the opposite quantifier; open #4119 top-k concentration and #4225 leanSPHINCS half-window), subset-sum spectrum codeword WOTS total 0, sublist sum codeword leanXMSS total 0, subset sum partition codeword leanXMSS total 3 (top-k/half-window titles only), balanced partition codeword leanXMSS total 4 (same neighbours). Research submissions/artifacts slug files 404 on research branch. Distinct from credited prefix-half-crossing #2995 (contiguous prefix), greedy-half-capacity (greedy prefix), digit-profile/histogram families and top-k concentration (largest k chains): this classifies which values are sub-multiset sums of every pinned codeword, with both directions proved.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3157",
+      "relationship": "Closed WOTS+C subset digit-mass spectrum: some accepted word carries mass t on a fixed subset T iff capacity conditions hold. This is the opposite quantifier: values that are sub-multiset sums of every pinned leanXMSS codeword, classified exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4119",
+      "relationship": "Open top-k concentration frontier (mass of the k largest chains); this classifies universal sub-multiset sums over all chain subsets of every codeword."
+    }
+  ],
+  "research_direction": "Universal sub-multiset sum spectrum and balanced partition of pinned leanXMSS WOTS+C codewords",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Digit counts n0..n3 satisfy n0+n1+n2+n3=64 and n1+2n2+3n3=133, forcing n3>=n1+5. Multiples of 3 up to 130 are representable as i+2j+3k within counts (greedy saturated chains, one adjustment when the remainder is odd and no 1-chain is spare); m%3=1 reduces by one 1-chain or, when n1=0, by two reserved 2-chains. Selected counts extract as a sublist. Sharpness: the codeword 44x3+1+19x0 excludes m%3=2 and 131, and 5x3+59x2 excludes 1 and 132."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-subset-sum-spectrum-frontier.json",
+    "reproduce": "Lean 4.36.0, pinned import Statement.LeanXmss; verified via proof_gate.py --lean (assembled form, mock LeanXmss chainCount=64 targetSum=133, lean --trust=0 exit 0). Not submitted: local reserve only, no PR, no sign, no submit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDC5beB24f4e41c89b58c3FB2598bb570C9796c2B",
+    "contributions": "Statement over pinned LeanXmss.chainCount/targetSum and Lean 4.36.0 proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Exact spectrum for this statistic alone does not bound grinding probability or forgery cost. Mock parameter values must be rechecked against pinned Statement.LeanXmss at submission."
+}
