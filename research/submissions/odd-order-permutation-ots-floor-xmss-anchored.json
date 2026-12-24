@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Odd-order permutation OTS floor: 35 chains, work 595, capacity above 2^128, every codeword a square, distance three XMSS-anchored (formal)",
+  "claim": "Theorem OddOrderOTS.result (Lean 4.36.0, pinned EthLib@7e6e4b91 XMSS types, no dependency). Codewords are permutations sigma of Fin 35 of odd order, read as hash-chain opening depths; equivalently every cycle of sigma has odd length, so the family carries no 2-torsion. Every codeword has digit sum 595, verifier work 595, and the family is an antichain. Capacity: oddCount >= 34! + 35!/66 = 451795647015151791297113326878720000000, about 1.328 * 2^128, from two disjoint conjugacy classes inside the family (full 35-cycles and 33-cycles with two fixed chains, counted by the conjugacy-class formula); and every n < 35 has odd-order count at most n! <= 34! < 2^128, so 35 chains is the exact floor for odd-order permutation families. Further exact properties: every codeword has sign 1, every cycle length is odd, every codeword is the square of another codeword (squaring is a bijection on the cyclic subgroup of an odd-order element), and the family has minimum Hamming distance at least three. The statement also records the pinned EthLib XMSS identification XMSS_SIGNATURE_SIZE = 1556.",
+  "novelty": "Prior permutation floors are factoradic (unrestricted), derangement and menage (forbidden diagonals), block-derangement (block restrictions), indecomposable (no invariant initial segment), even-permutation (sign kernel) and single-cycle (one orbit). This family is cut out by order parity: no even cycle, no element of even order. The distinguishing features are the two-class conjugacy lower bound clearing 2^128 at the same 35 chains and work 595 as the factoradic floor, the exact chain floor, and closure under square roots inside the family, which none of the forbidden-position, sign-kernel or single-orbit families has. GitHub search 2026-12-21 on this track: odd order, odd-order, odd cycle and cycles of odd length permutation searches all return 0; slug search 0 and both slug files 404 on research. Live searches 2026-12-22 on this track: anchored slug 0, odd order permutation ots 0, odd-order permutation 0, odd cycle permutation ots 0, square root permutation ots 1 (closed #1791 balanced-ternary WOTS+C floor, different family), both slug files 404 on research.",
+  "limitations": "Capacity is a proved lower bound from two conjugacy classes, not the exact count (the exact count is larger); the family is a subset of the even permutations, so sign 1 and distance three are inherited in spirit, though proved here from order parity. Work 595 matches the 35-chain permutation floors and is dominated by ternary and queue-ballot floors. The XMSS conjunct is intake identification over pinned EthLib types, not claimed as novelty; the odd-order family is a hash-chain encoding model, not the leanXMSS codeword family.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1678",
+      "relationship": "Factoradic permutation OTS exact floor: 35 chains, 35! codewords, 595 verifier hashes (closed). Unrestricted permutations; this family keeps 35 chains and work 595 while restricting to odd order, with capacity still above 2^128 and square-root closure."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1815",
+      "relationship": "Derangement OTS exact frontier, 35 chains (closed). One forbidden diagonal; no order-parity restriction, no square-root closure."
+    }
+  ],
+  "research_direction": "Incomparable hash-chain one-time signature encodings: exact capacity floors at 2^128 with signer/verifier work identity",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/odd-order-permutation-ots-floor-xmss-anchored.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/odd-order-permutation-ots-floor-xmss-anchored.json --lean."
+  },
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1678",
+        "title": "Factoradic permutation OTS exact floor: 35 chains, 35! codewords, 595 verifier hashes (closed).",
+        "authors": [
+          "mimkhan154665-eng"
+        ],
+        "relationship": "Factoradic permutation OTS exact floor: 35 chains, 35! codewords, 595 verifier hashes (closed).",
+        "priority_evidence": "evidence index / GitHub search 2026-12-21"
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1815",
+        "title": "Derangement OTS exact frontier, 35 chains (closed).",
+        "authors": [
+          "matian33"
+        ],
+        "relationship": "Derangement OTS exact frontier, 35 chains (closed). Single forbidden diagonal, not an order-parity restriction.",
+        "priority_evidence": "evidence index / GitHub search 2026-12-21"
+      }
+    ],
+    "discovery_basis": "Direct construction and proof here: permutations of Fin 35 of odd order as hash-chain opening depths, capacity lower bound 34! + 35!/66 from the 35-cycle and 33-cycle conjugacy classes, exact floor from 34! < 2^128, sign 1 and odd cycle lengths from order parity, square-root closure from squaring on the cyclic subgroup, distance at least three from the sign. Live searches 2026-12-21 for odd order, odd-order, odd cycle and cycles of odd length returned 0 on this track, slug search 0 and slug files 404; factoradic #1678 and derangement #1815 read and distinguished in prior_art."
+  },
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent formulated the encoding frontier, proved the capacity bound, exact floor, sign, odd-cycle, square-root and distance-three properties in Lean, and measured canonical size locally."
+  }
+}
