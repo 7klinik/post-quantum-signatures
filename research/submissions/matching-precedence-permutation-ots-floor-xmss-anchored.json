@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Matching-precedence permutation OTS floor: 38 chains in 19 pairs, work 703, exact count 38!/2^19 above 2^128 XMSS-anchored (formal)",
+  "claim": "Theorem MatchingPrecedenceOTS.result (Lean 4.36.0, pinned EthLib@7e6e4b91 XMSS types, no dependency). Codewords are permutations sigma of the 38 chains Fin 19 x Bool, chain (i,b) coded 2i+b, read as hash-chain opening depths, restricted by 19 matching precedence constraints: for every pair i, code (sigma (i,false)) < code (sigma (i,true)), the linear extensions of a matching poset. Every codeword has digit sum 703 and verifier work 703, and the family is an antichain under componentwise order. Capacity is exact for every number m of pairs: 2^m * matchingCount m = (2m)!, proved by the pair-sorting bijection (flip pattern, sorted codeword). Hence matchingCount 19 = 38!/2^19 = 997586474354936812896742294502400000000, which is at least 2^128 (ratio about 2.93), and every m < 19 has matchingCount m < 2^128, so 38 chains is the exact floor in this family. The statement also records the pinned EthLib XMSS identification XMSS_SIGNATURE_SIZE = 1556.",
+  "novelty": "Differentiators first. The kernel is precedence: 19 independent binary order constraints on disjoint chain pairs, where the credited and open permutation families on this track are forbidden positions (derangement, menage, block), sign kernel, single cycle, odd order and indecomposable. The obstacle is the exact count for all m at once: sorting each pair into precedence order gives a bijection between all (2m)! permutations and flip patterns times codewords, so the count is (2m)!/2^m exactly, with the floor at m = 19 proved from the same formula by monotonicity, not a sandwich. Live searches 2026-12-22 on this track: anchored slug 0, matching precedence permutation ots 0, linear extensions permutation ots 0, precedence constraints permutation ots 0, pairwise precedence ots 0, matching poset permutation 0, both slug files 404 on research.",
+  "limitations": "Work 703 at 38 chains is dominated by the 35-chain permutation floors at work 595; the gain is a new exact family with a general-m count formula, not a Pareto improvement. Distance is two, not three: swapping values across pairs can stay in the family. The XMSS conjunct is intake identification over pinned EthLib types, not claimed as novelty; the matching-precedence family is a hash-chain encoding model, not the leanXMSS codeword family.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1678",
+      "relationship": "Factoradic permutation OTS exact floor: 35 chains, 35! codewords, 595 verifier hashes (closed). Unrestricted permutations; this family imposes 19 matching precedence constraints, exact count 38!/2^19 at 38 chains."
+    }
+  ],
+  "research_direction": "Incomparable hash-chain one-time signature encodings: exact capacity floors at 2^128 with signer/verifier work identity",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/matching-precedence-permutation-ots-floor-xmss-anchored.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/matching-precedence-permutation-ots-floor-xmss-anchored.json --lean."
+  },
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1678",
+        "title": "Factoradic permutation OTS exact floor: 35 chains, 35! codewords, 595 verifier hashes (closed).",
+        "authors": [
+          "mimkhan154665-eng"
+        ],
+        "relationship": "Unrestricted permutation floor; matching precedence constraints and the general-m exact count here are new.",
+        "priority_evidence": "evidence index / GitHub search 2026-12-21"
+      }
+    ],
+    "discovery_basis": "Permutation families on this track restrict by forbidden positions, sign, cycle type or indecomposability; precedence constraints were unclaimed in live searches 2026-12-22. Pair-sorting bijection gives 2^m * matchingCount m = (2m)! for all m, floor m = 19 by monotonicity and the exact values at m = 18 and m = 19."
+  },
+  "attribution": {
+    "wallet": "0xD8fe1BcaD49d6417810be5ADaf0d100b1880cb09",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Produced by an AI coding agent run by the PR author, the contributor of record. The agent formulated the encoding frontier, proved the capacity bound, exact floor, sign, odd-cycle, square-root and distance-three properties in Lean, and measured canonical size locally."
+  }
+}
