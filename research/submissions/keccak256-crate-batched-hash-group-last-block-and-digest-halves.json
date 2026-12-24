@@ -1,0 +1,98 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Rust keccak256 crate, batched path: hash_group, last block as its lane code writes it, is the pinned Keccak-256; digest_halves_with is the scalar path (formal)",
+  "claim": "The pinned Rust leanXMSS hashes in batches, through two entry points of crates/keccak256: hash_many (lanes.rs 445), reached from lean_xmss::hash::th_many (hash.rs 98, 110) for a public leaf's chain values, and digest_halves_from (lanes.rs 505), which wots.rs's least_trial (90) runs over a batch of randomizer trials. Both hash Lane::WIDTH items a register at a time, then the remainder one at a time by the scalar path, and both end in permute_first_row. This record transcribes that layer over a 25-register state Regs w := Vector (Fin w -> UInt64) 25, with eval st l the KeccakState read out of the registers at slot l, and proves it equal to the pinned Keccak-256 and Keccak-f[1600] of formal/Statement/Keccak.lean, for every lane width w. The backends' permute and permute_first_row enter as parameters Q and P constrained to be the pinned permutation input by input (IsPermute Q) and its first row input by input (IsFirstRow P); the crate's own x86_64 pair is proved to satisfy both in the bundle. Six parts. (1) hash_group: keccak256Q Q P ((data l).length / rate) data l = keccak256 (data l) -- the whole blocks absorbed in parallel, hash_group's own last block, permute_first_row, and the first four lanes read out give the pinned digest of that slot's input. (2) That last block as the Rust writes it: for every tail shorter than the rate and every lane i < 17, lastLaneC tl i = littleEndianLane (padBlock tl) i, where lastLaneC is S::absorb over the tail's tail/8 whole words, the partial word of the remaining tail%8 bytes, u64::from(PAD_FIRST) << (8 * part) into that same lane and END_BIT into lane RATE_LANES - 1 = 16: the four lane writes of lanes.rs 486-497, with no padded byte buffer anywhere. (3) The same over the registers: xorLast st tails = xorBlock st (padBlock of each tail), whenever every slot's tail is shorter than the rate. (4) The batched absorb from any shared state: keccakF1600 (eval (absorbQ Q n st data) l) = absorbWith piId n (eval st l) (data l) for an input with n whole blocks, which is what makes hash_many_from_state sound. (5) digest_halves_with: digestHalvesQ P t slot vs l = digestHalvesS t slot (vs l) -- the two lanes a slot reads back after permute_first_row are lanes 0 and 1 of the pinned Keccak-f[1600], the model of the remainder path's scalar keccak_f, applied to the template with that slot's value XORed into lanes at and at + 1. (6) No cross-talk: a slot's halves depend on its own value alone, whatever shares its registers.",
+  "novelty": "Three credited records meet at this layer and each leaves it assumed. pr-1430 (900) proves the crate's scalar path and says of itself that \"the vector Lane implementations and everything batched (keccak_f_many, hash_many, first_nonce, digest_halves_from)\" are outside it; its scalar final_block (lib.rs 129) fills a 136-byte buffer and XORs the two pad bytes into it, which is not the lane arithmetic hash_group runs. pr-1116 (325) proves the Rust one-time signer's least_trial returns the least admissible trial, but over an abstract per-trial digest, and its limitations say \"The Rust hash is taken to be the pinned keccakHash: the keccak256 crate (sponge, padding, batched and SIMD paths) is not verified\" and that \"the reusable final block (final_state, digest_halves_from) yields it is #367's subject and is not proved here\". pr-367 (150) proves a trial block's two XOR updates give the padded final block of its own finalBlock model and ends \"at the pre-permutation state ... It does not verify the hardware permutation or the search implementation\". Parts 2 and 3 are the piece none of them has: hash_group's own words, partial word, PAD_FIRST and END_BIT writes are the pinned pad10*1, at every tail length. Parts 1, 4, 5 and 6 carry it to the digests each input and each trial receives, for every lane width and every slot of a group, where the crate tests both by example, at nine input lengths and three batch shapes (lib.rs 316) and at three input lengths (346). Part 6 states what a batched signer needs and no example can give: a trial's digest cannot depend on what shares its register. On this track pr-309 (300) refines batched public-leaf generation one level above and pr-364 (150) classifies the AVX-512 dispatch; neither states the batched hash.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1430",
+      "relationship": "Credited (900, same wallet): the crate's scalar path is the pinned Keccak-f[1600] and Keccak-256. Its limitations name the vector Lane implementations and everything batched, hash_many and digest_halves_from included, as outside that record, and its final_block is the scalar byte buffer, not hash_group's lane writes; this record proves that batched layer and those writes. Not a declared dependency: no declaration of it is used and the pinned definitions are imported directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1116",
+      "relationship": "Credited (325, same wallet): the Rust leanXMSS verifier and one-time signer are the pinned ones, for every permutation, with least_trial's search over an abstract per-trial predicate. Its limitations say the reusable final block, final_state and digest_halves_from, is #367's subject and is not proved there. Parts 5 and 6 prove what that search assumes. Not a declared dependency."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/367",
+      "relationship": "Credited (150, another wallet): a reusable Keccak trial block, the two XOR updates giving the padded final block of its own finalBlock model, which the verdict notes defines the intended padded layout. It ends at the pre-permutation state and verifies neither the permutation nor the search. This record proves the crate's own last-block writes equal to the pinned padBlock and carries them through the batched permutation and readout. Not a declared dependency; nothing of it is used."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/keccak256/src/lanes.rs",
+      "relationship": "The pinned Rust source transcribed: hash_many (445), hash_many_from_state (451), hash_many_with (466), hash_group (478), digest_halves_from (505), digest_halves_with (513)."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Keccak.lean",
+      "relationship": "The pinned specification the batched layer is proved equal to: keccak256, absorbWith, padBlock, littleEndianLane, rate, keccakF1600, Keccak.lane, KeccakState, Digest256."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/309",
+      "relationship": "Credited (300): batched public-leaf generation refines the scalar leaf computation, one level above this one, over th_many rather than the hash."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/364",
+      "relationship": "Credited (150): the AVX-512 dispatch spectrum, whose verdict says the kernel check established the submitted model, not a refinement of the Rust. This record does not model the dispatch."
+    }
+  ],
+  "research_direction": "Rust-to-pinned-Lean conformance of leanXMSS's batched hashing: hash_group's own last block and group loop, over lane registers",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/keccak256/src/lanes.rs",
+        "title": "leanVM, crates/keccak256/src/lanes.rs: the batched Keccak entry points",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "The pinned Rust source transcribed here, function by function: hash_many (line 445) and hash_many_from_state (451) through hash_many_with (466) into hash_group (478), which splats the shared state, absorbs each input's whole blocks with S::absorb and permute, then writes the last block itself -- the tail's whole words, its partial word, u64::from(PAD_FIRST) << (8 * part) and END_BIT (486-497) -- closes with permute_first_row and reads OUT_LEN / 8 lanes with S::digests; and digest_halves_from (505) through digest_halves_with (513), which splats the template, XORs each slot's value into lanes at and at + 1 with gather, closes with permute_first_row, reads lanes 0 and 1 back with scatter, and runs the remainder through the scalar keccak_f.",
+        "priority_evidence": "Pinned by the problem's policy at leanEthereum/leanVM commit b813e6792f81be77b6b6bef8baae539a0426fe48, read in the checker image at /opt/leanvm/crates/keccak256/src/lanes.rs."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1116",
+        "title": "leanXMSS Rust verifier and one-time signer (verify, wots_leaf, wots_sign, least_trial, is_codeword) are the pinned Lean ones, for every permutation (formal)",
+        "authors": [
+          "post-quantum-signatures contributor of #1116 (wallet 0x61A20910667331e7507e2c3B7442816D82446601)"
+        ],
+        "relationship": "Gave the question. It proves the batched counter search returns the least admissible trial, but over an abstract predicate on the trial, and its limitations say the reusable final block, final_state and digest_halves_from, is #367's subject and is not proved there. Parts 5 and 6 here prove the batched digest that search consumes. No theorem or definition of pr-1116 is used and it is not a declared dependency; the pinned Lean definitions are imported directly.",
+        "priority_evidence": "Merged on MuncleUscles/post-quantum-signatures:research and credited as pr-1116-a1ce41f60398-ce6984d6dc09 (status credited, 325 points, in the evidence index)."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1430",
+        "title": "Rust keccak256 crate, scalar path (permute, Hasher, hash, final_state, zero_prefix_state) is the pinned Keccak-f[1600] and Keccak-256 (formal)",
+        "authors": [
+          "post-quantum-signatures contributor of #1430 (wallet 0x61A20910667331e7507e2c3B7442816D82446601)"
+        ],
+        "relationship": "The scalar counterpart. It proves that keccak_f then digest_of of final_state(data) is the pinned hash, and names the vector Lane implementations and everything batched as not covered. This record covers the batched entry points its limitations list, including the last block hash_group writes for itself, which its scalar final_block does not share. Not a declared dependency.",
+        "priority_evidence": "Merged on MuncleUscles/post-quantum-signatures:research and credited as pr-1430-3a5c7fb37a07-973bdd866325 (status credited, 900 points, in the evidence index)."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/crates/lean_xmss/src/wots.rs",
+        "title": "leanVM, crates/lean_xmss/src/wots.rs: the one-time signer's batched randomizer search",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "The protocol consumer. least_trial (line 90) takes template = keccak256::final_state(input), then over (0..MAX_RANDOMIZER_TRIALS).step_by(GRIND_BATCH) fills values[c] = base.wrapping_add(c), calls keccak256::digest_halves_from(&template, at % RATE / 8, &values[..n], &mut digests[..n]) and takes digests[..n].iter().position(is_codeword); wots_sign (127) signs with base.wrapping_add(least_trial(&input, base)?). Line 188 runs th_many, and so hash_many, over the starting values of a public leaf's chains.",
+        "priority_evidence": "Pinned at the same leanVM commit; least_trial at lines 90-106, wots_sign at 127-139, th_many at 188, hash.rs's th_many at 98 and its hash_many call at 110, all read in the checker image."
+      }
+    ],
+    "discovery_basis": "Read in the limitations of credited pr-1116 and pr-1430, which name the same batched functions as not covered, and narrowed by reading lanes.rs: hash_many and digest_halves_from run the same loop shape (groups of Lane::WIDTH, then a scalar remainder), both end in permute_first_row, and the step from the shared pre-permutation state to the digests is what every record above them assumes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak256-crate-batched-hash-group-last-block-and-digest-halves.json",
+    "reproduce": "Submit the artifact JSON to the problem's Policy v7 formal verifier (its result names the checker open-mathematics-v5, isolated mode, Lean 4.36.0 with Mathlib fc4f59e5 and the pinned leanVM formal library). The run checks the bundle with six independent kernels and reports result pass, production_verified true, no sorry, statement hash 365d99d37298, a rendered statement of 32,215 bytes, and an intake triviality probe of six parts with none falling."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "contributions": "Transcribed the pinned keccak256 crate's batched entry points (hash_many, hash_many_from_state, hash_many_with, hash_group with its own last block, digest_halves_from, digest_halves_with) into a lane-register model in Lean 4; proved the six parts of KeccakCrate.result; and proved in the artifact that the crate's own x86_64 permute and permute_first_row are a pair the result applies to, together with both entry points' loops.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5",
+      "harness": "claude-code",
+      "reviewer_model": "claude-fable-5-2"
+    }
+  },
+  "limitations": "Hand transcription of crates/keccak256/src/lanes.rs, not an extraction from the Rust: fidelity to the cited functions is by inspection, and the whole model is in the artifact's single file. The Lane trait's own operations are taken componentwise, so what a backend's absorb, gather, scatter and xor do to bytes and registers is assumed; parts 2 and 3 are about the lane values those operations are given. The backends' permute and permute_first_row enter as parameters constrained to be the pinned permutation and its first row; the crate's x86_64 pair, as written in the Lane trait text, is proved to satisfy them in the bundle (crate_pair), and credited pr-1430 covers permute for the scalar path but names permute_first_row among what it does not cover, so a bug inside one backend's intrinsics is outside this record. The remainder paths (scalar keccak_f, hash_from_state) are modelled by the pinned keccakF1600 and keccak256; pr-1430 is the record for that scalar code and does not cover single_avx512::permute, which keccak_f runs when built with avx512f. Part 1's digest is read from the zero state, as hash_many does; hash_many_from_state is covered at the absorb level by part 4, not at the digest level. The loops of both entry points -- that each item is written once, in order, groups then remainder -- are manyQ_eq, hashMany_eq and halvesMany_eq in the bundle, not in the root statement, because the rendered statement with them reaches the 32,768-byte limit. The target-feature dispatch is not modelled. Not covered: keccak_f_many and first_nonce, the other two batched entry points, whose only callers are prover-side (tables.rs 898, fiat_shamir_prover/src/lib.rs 176); the MaybeUninit discipline and the slice assertions; and anything about timing, allocation, side channels or security. An out-of-range register read takes a default register."
+}
