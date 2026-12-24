@@ -1,0 +1,71 @@
+{
+  "attribution": {
+    "contributions": "williamscarried0-netizen, with Muse Spark. The pinned definitions are leanEthereum's; the statement and proof are original to this bundle.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89"
+  },
+  "claim": "Selected theorem HashSigSequenceFinStateExact.hashsig_sequencefin_state_exact, over the pinned assembly combinator HashSig.OverPermutation.sequenceFin (leanEthereum/leanVM@b813e679, formal/Statement/HashSignatures.lean, imported via Statement.LeanSphincs), which leanSPHINCS uses to assemble the 64 WOTS+C chain endpoints, the 24 FORS tree roots and the two H_msg digest calls in index order. In a state monad StateT sigma Id each component may read and update a shared state (oracle transcript, query counter, cache). It proves in one conjunction, for every component count n, family comp, initial state s, values f and final state s': (1) exact state-path classification: (sequenceFin comp).run s = (f, s') iff there is a state path states with states 0 = s, states n = s', and for every i < n, (comp <i>).run (states i) = (f <i>, states (i+1)) -- each component sees exactly its predecessor's output state, none skipped, repeated or reordered; (2) sharp counter order: m components that each return the current Nat counter and increment it, run from t, return exactly (fun i => t + i.val) and finish at t + m, so the values are t, t+1, ..., t+m-1 in index order.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/hashsig-sequencefin-state-threading-exact.json",
+    "kind": "formal",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/hashsig-sequencefin-state-threading-exact.json --lean (Policy v7 image, LeanVM@b813e679, Lean 4.36.0). Locally verified with the same pinned modules: lean --trust=0 exit 0, #print axioms within propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "(1) State-monad threading semantics of the pinned sequenceFin only: the deployed components are permutation-oracle computations, so this classifies how a shared state (transcript/counter/cache) is threaded through the FORS/WOTS/H_msg assemblies, not a signature-security claim. (2) The counter instance is the sharp order witness; general components are covered by the state-path iff, not by a closed form.",
+  "novelty": "Dedup 2026-12-24: local contrib index (651 submissions) mentions sequenceFin in correctness, permutation-count and replay work and in the Option failure frontier; none states a state-monad threading classification or counter-order law (StateT appears only in two SUF-CMA derandomization/reduction submissions, unrelated). GitHub search unavailable in this run (gh unauthenticated); local index is the dedup basis. Neighbours are disjoint: walkChain list-monad branching (#4470, in flight) classifies reachable chain endpoints under branching steps, not state threading through the assembly combinator; sequenceFin Option failure (#3001) is failure existence, not the exact state path; foldPath list branching (#4361, in flight) is Merkle folding. This bundle is the state-effect semantics of sequenceFin itself: the iff state path plus the sharp counter order.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+      "relationship": "Pinned HashSig.OverPermutation.sequenceFin definition this theorem is stated over; the state-path classification and counter order are original to this bundle."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned leanSPHINCS uses of sequenceFin: 64 WOTS+C chain endpoints (otsLeaf), 24 FORS roots (forsRecover), two H_msg calls (messageDigest)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4470",
+      "relationship": "In-flight walkChain list-monad branching classification: reachable chain endpoints under branching steps. Different combinator and effect; no state threading."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3001",
+      "relationship": "sequenceFin Option failure frontier: failure existence for the assembly. No state path or counter order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4361",
+      "relationship": "In-flight foldPath list-monad branching: Merkle fold endpoints. Different combinator and effect."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3333",
+      "relationship": "Merged walkChain Option failure spec: first failing executed step. Chain walk, Option effect; disjoint."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Dedup 2026-12-24: local contrib index (651 submissions) mentions sequenceFin in correctness, permutation-count and replay work and in the Option failure frontier; none states a state-monad threading classification or counter-order law (StateT appears only in two SUF-CMA derandomization/reduction submissions, unrelated). GitHub search unavailable in this run (gh unauthenticated); local index is the dedup basis. Neighbours are disjoint: walkChain list-monad branching (#4470, in flight) classifies reachable chain endpoints under branching steps, not state threading through the assembly combinator; sequenceFin Option failure (#3001) is failure existence, not the exact state path; foldPath list branching (#4361, in flight) is Merkle folding. This bundle is the state-effect semantics of sequenceFin itself: the iff state path plus the sharp counter order.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+        "relationship": "The pinned HashSig sequenceFin assembly combinator the theorem characterizes.",
+        "title": "HashSignatures: hash-based signature scheme definitions"
+      },
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "relationship": "The pinned leanSPHINCS assembly consumers of sequenceFin.",
+        "title": "LeanSphincs: leanSPHINCS signature scheme definitions"
+      }
+    ]
+  },
+  "research_direction": "Exact state-threading frontier of pinned HashSig sequenceFin: state-path iff and sharp counter order t..t+m-1.",
+  "schema_version": 3,
+  "title": "Pinned HashSig sequenceFin state threading exact: state-path classification and counter order (formal)"
+}
