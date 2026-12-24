@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio natToBytesBE split frontier: fixed-width big-endian encoding splits exactly at every byte boundary (formal)",
+  "claim": "Contribution.result proves the exact split frontier of the pinned VCVio@de1c84d6 VCVio.Algorithms.Encoding.natToBytesBE fixed-width big-endian encoding (imports [VCVio.Algorithms.Encoding]), the shared byte encoding for counters, addresses and lengths in post-quantum signature serializations. For every value z and widths w and k, the width-(w + k) encoding of z is exactly the width-w encoding of the high part z / 256 ^ k followed by the width-k encoding of the low part z % 256 ^ k, including when z overflows the width and only its low w + k bytes survive; and the decomposition is unique: any split of the width-(w + k) encoding into a w-byte head and a k-byte tail is that pair. A parser may therefore cut a fixed-width big-endian field at any byte boundary and decode the pieces independently, and a serializer may encode a composite counter or address as the concatenation of its high and low words. The root statement quantifies the pinned natToBytesBE declaration itself, with no self-defined declaration. Core Lean apart from the pinned VCVio import, no sorry/native_decide/bv_decide.",
+  "novelty": "Three-gate search 2026-12-24: 1,348 credited submission slugs on the research branch, none for natToBytesBE (the encoding slugs are scheme-level WOTS/FORS/SPHINCS encodings); post-quantum-signatures PR search for natToBytesBE returned 3 hits (the credited radix-encoding codec #2373, whose natToBytesBE conjuncts are the fiber law and surjectivity onto byte lists, a credited SLH-DSA base2b extractor #3451 using natToBytesBE as input, and an open SHA-512 padding piece #4194), and searches for natToBytesBE split / append / concat each returned 0; the bricks index (4,949 bricks, generated 2026-12-24) has natToBytesBE only inside those radix-codec and base2b bricks, with no split or concatenation law. Upstream VCVio.Algorithms.Encoding proves only the length of the encoding, and VCVio.Algorithms.RadixEncoding relates it to base-256 digits, but neither states how an encoding splits at a byte boundary. The split law and its uniqueness proved here are the field-boundary interface a fixed-width big-endian parser or serializer needs, and the family is distinct from the in-judgment sequenceFin/foldPath collector pieces, the first-success grinding search and digit-constraint encodings.",
+  "prior_art": [
+    {
+      "reference": "VCVio radix encoding exact codec frontier (credited, vcvio-radix-encoding-codec-frontier, PR #2373), this track",
+      "relationship": "Base-w digit codec laws; its natToBytesBE conjuncts are the fiber law (equal encodings iff equal residues mod 256 ^ width) and surjectivity onto byte lists of the given length. Here the orthogonal split law: a width-(w + k) encoding is the concatenation of the width-w encoding of the high part and the width-k encoding of the low part, uniquely; no fiber or digit statement is restated."
+    },
+    {
+      "reference": "VCVio@de1c84d6 VCVio.Algorithms.Encoding (natToBytesBE, natToBytesBE_length)",
+      "relationship": "Pinned upstream declaration used as the root anchor. Upstream proves only that the encoding has the requested length; the split identity across two widths and the uniqueness of the decomposition are proved here byte by byte."
+    },
+    {
+      "reference": "SLH-DSA base2b extractor bit-window frontier (credited, PR #3451), this track",
+      "relationship": "Reads base-2^b digits out of a natToBytesBE encoding. Here no digit extraction: the encoding itself is split at an arbitrary byte boundary into high and low fixed-width encodings."
+    },
+    {
+      "reference": "HashSig sequenceFin reindex (credited, PR #4057), foldPath sibling locality (in judgment, PR #4062) and FirstSuccess budget split (PR #4362), this account/track",
+      "relationship": "Collector reindexing, Merkle-path locality and grinding-search checkpointing. This reserve deliberately leaves those families: the object is the pinned VCVio fixed-width big-endian encoding and its byte-boundary split law."
+    }
+  ],
+  "research_direction": "Exact split and recombination laws for pinned fixed-width big-endian encodings of signature counters, addresses and lengths",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate dedup 2026-12-24: credited research-branch tree has 1,348 submission slugs, none for natToBytesBE; GitHub PR search in MuncleUscles/post-quantum-signatures for natToBytesBE returned 3 hits (credited radix codec #2373 with fiber/surjectivity conjuncts, credited base2b extractor #3451, open SHA-512 padding #4194) and for natToBytesBE split / append / concat returned 0 each; bricks index ethpq.org/bricks.json (4,949 bricks generated 2026-12-24T01:40:16Z) has natToBytesBE only inside the radix-codec and base2b bricks, no split law. Chosen as a layer-14 reserve in a family distinct from the sequenceFin/foldPath collector pieces, the first-success grinding search and digit-constraint encodings, following the 2026-12-23 audit direction toward concrete construction entry points with a downstream consumer: the root quantifies the pinned VCVio.Algorithms.Encoding.natToBytesBE declaration at VCVio@de1c84d6 (policy pin, verified against the local package at that commit). Proof written from scratch, verified locally with Lean 4.36.0 lean --trust=0 against a verbatim same-name stub, axioms propext and Quot.sound only, pp.all statement rendering about 2,360 bytes."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-nattobytesbe-split-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-nattobytesbe-split-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xc8653EA9Bd274EF2DBd4210E641d7fB1206AFB85",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact split frontier for VCVio.Algorithms.Encoding.natToBytesBE: the width-(w + k) fixed-width big-endian encoding of z is the width-w encoding of z / 256 ^ k followed by the width-k encoding of z % 256 ^ k, and that decomposition into a w-byte head and k-byte tail is unique, so fixed-width big-endian fields split and recombine at any byte boundary; no self-defined declarations in the root statement; verified locally with Lean 4.36.0 lean --trust=0 against a verbatim same-name stub, axioms propext and Quot.sound only, pp.all statement rendering about 2,360 bytes, no sorry/native_decide/bv_decide and no simpa. AI-assisted formalization."
+  },
+  "limitations": "Identity over Nat values and byte lists for the pinned natToBytesBE encoding at every pair of widths, including overflow truncation to the low w + k bytes. Decoding back to a number, digit extraction from the bytes and any concrete counter or address layout are separate interfaces built on this split law."
+}
