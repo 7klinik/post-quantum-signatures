@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio level-separated Merkle exact tweak dependence: levelNodeHash queries exactly tweakAt 1..depth, each sharp (formal)",
+  "claim": "For a Merkle skeleton s of depth D = s.depth, AddressedMerkleTree.levelNodeHash th pk tweakAt -- the node hash inside buildMerkleTreeLevel and getPutativeRootLevel, whose oriented-binding collision is stated at tweakAt a.subtreeDepth -- depends on tweakAt at exactly D values: (1) every internal index a has 1 <= a.subtreeDepth <= D, so tweakAt 0 and tweakAt d for d > D are never queried; (2) every d with 1 <= d <= D is attained by some internal index; (3) if t and u agree on 1..D then levelNodeHash th pk t = levelNodeHash th pk u for every tweakable hash th and seed pk, hence the level-separated build and putative-root recomputation are unchanged; (4) sharpness: if t d != u d for some 1 <= d <= D, already the tweak-revealing hash eval pk x _ = x separates levelNodeHash at an index of subtree depth d. So level separation queries exactly the D tweaks tweakAt 1 .. tweakAt D: no fewer, each is load-bearing, and no more, all others are dead parameters.",
+  "novelty": "Fresh GitHub search 2026-12-25 on post-quantum-signatures: 'levelNodeHash' 0 PRs, 'tweakAt' 0, 'buildMerkleTreeLevel' 0, 'subtreeDepth' 0, 'getPutativeRootLevel' 0. Nearest neighbours are the level-separated binding/forgery frontiers (open #4372, closed #3461), which characterize the collision outcome of a bad opening, and the addressed-Merkle opening-query frontier (#2880) for full-address hashing; none characterizes which tweakAt values the level-separated node hash actually queries. Upstream proves completeness and oriented binding for every tweakAt but no dependence frontier. The new content is the exact dependence set {1..depth} with both directions: irrelevance outside it for every tweakable hash, and sharpness of every value inside it.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures open PR #4372 level-separated Merkle exact forgery frontier; closed PR #3461 level-separated Merkle binding exact frontier",
+      "relationship": "Both characterize what a verifying bad opening yields (honest leaf or oriented ancestor level-tweak collision). Here the subject is the parameter dependence of levelNodeHash itself: exactly which tweakAt values are queried, with sharpness per value. No binding or forgery conclusion is reproved."
+    },
+    {
+      "reference": "post-quantum-signatures closed PR #2880 addressed-Merkle opening-query exact frontier",
+      "relationship": "Full-address hashing: depth count, coverage and address distinctness for openings. Level separation collapses the address to subtreeDepth; this submission gives the exact image of that collapse, {1..depth}, and the resulting tweak dependence, which the addressed result does not state."
+    },
+    {
+      "reference": "post-quantum-signatures closed PR #3073 Merkle query-encoding exact separation frontier",
+      "relationship": "Leaf/node query encodings into one oracle domain and when encodeQuery is injective. Different layer: that is input encoding separation, this is which level tweaks the addressed engine queries at all."
+    },
+    {
+      "reference": "VCVio upstream AddressedMerkleTree.level_functional_completeness and level_oriented_binding (MerkleTree/Addressed/Level.lean)",
+      "relationship": "Upstream sufficiency: honest paths verify and bad openings collide at tweakAt a.subtreeDepth, for every tweakAt. It does not bound a.subtreeDepth, show every level 1..depth occurs, or identify dead tweakAt parameters; those necessity and sharpness directions are proved here."
+    },
+    {
+      "reference": "post-quantum-signatures credited HashSig errors-and-erasures threshold #3379 and sync-signer epoch capacity #4270 (this account)",
+      "relationship": "Same exact-frontier form (necessity plus sharp witness at a pinned declaration) in different families: channel threshold and signer epoch capacity. This submission is Merkle level-tweak dependence; no statement or proof is reused."
+    }
+  ],
+  "research_direction": "Exact parameter dependence of level-separated Merkle node hashing in the pinned VCVio addressed-Merkle engine.",
+  "provenance": {
+    "discovery_basis": "Prior-art search 2026-12-25: fresh GitHub search on post-quantum-signatures for levelNodeHash (0), tweakAt (0), buildMerkleTreeLevel (0), getPutativeRootLevel (0), subtreeDepth (0), AddressedMerkleTree (1, #2880), level-separated (12, nearest #4372 open / #3461 closed). Proof by induction on SkeletonInternalIndex for the bounds 1 <= subtreeDepth <= depth and on Skeleton for attainment of every level 1..depth; dependence by funext at the attained index; sharpness by the tweak-revealing hash. Compiled against the real pinned VCVio MerkleTree.Addressed.Level module in verifier assembled form (imports separate, source without imports, namespace Contribution, also namespace-wrapped), lean --trust=0, axioms propext/Classical.choice/Quot.sound only, no match splitter dependency.",
+    "mode": "discovery",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-level-merkle-tweak-dependence-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-level-merkle-tweak-dependence-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5a429cb8f2A7565bdf61c99c5599BfA0F9C3c640",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection by fresh dedup search, derivation of the exact tweak-dependence frontier {1..depth} with attainment and per-value sharpness, Lean formalization anchored to the pinned AddressedMerkleTree.levelNodeHash with no self-defined notions in the root statement, local kernel verification against the real pinned library, and submission packaging. AI-assisted throughout."
+  },
+  "limitations": "Dependence is characterized at the levelNodeHash level; transfer to buildMerkleTreeLevel and getPutativeRootLevel is by their definitions as the addressed engine at levelNodeHash. Sharpness is over the choice of tweakable hash: for a fixed th whose eval ignores its tweak, actual dependence can be smaller, and the theorem says exactly that no smaller dependence set works uniformly. The skeleton is arbitrary (not necessarily perfect); nothing is claimed about full-address XMSS/SLH-DSA tweaks, collision resistance, or query counts."
+}
