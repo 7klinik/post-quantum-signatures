@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "WOTS+C chain-walk off-by-one exact frontier: one step short forges a distinct valid codeword, one step long forges none (formal)",
+  "claim": "Proves WotsCChainWalkOffByOne.result in Lean 4.36.0, imports [Statement.LeanSphincs], anchored at Sphincs.chainCount, Sphincs.targetSum and HashSig.chainLength (pinned leanSPHINCS WOTS+C: 64 chains of 4 positions, digits 0..3, codeword digit sum 128; the honest verifier walks 3-z steps from a presented chain value to the endpoint at position 3). Five conjuncts over digit vectors as lists: (1) the two sum bounds at any length: dropping at most one per chain (x <= z+1 pointwise) drops digit sum by at most the chain count, and gaining at least one per chain (x+1 <= z pointwise) gains at least the chain count; (2) at the pinned shape, for every valid signed vector, a distinct valid codeword with x <= z+1 on every chain always exists, no valid codeword with x+1 <= z on every chain exists, and donor chains (digit >= 1) number at least 43 while recipient chains (digit <= 2) number at least 22; (3) the long-walk sum bound is sharp at a valid signed vector (all-2 to all-3); (4) the short-walk sum bound is sharp at a valid forged vector (all-3 to all-2); (5) the 43/22 donor/recipient floors are attained simultaneously (42x3, one 2, 21x0). Security consequence: a verifier walking one step too few (2-z steps) accepts presented position min(z+1,3), so from one honest signature every codeword dropping at most one per chain forges, including a distinct valid codeword for every signed vector -- fail-open; a verifier walking one step too many (4-z steps) needs position z-1, so forging from an honest signature needs x+1 <= z everywhere and digit sum at least 192, and no valid codeword forges -- fail-closed. The one-step fault direction therefore decides whether the fault is a forgery or only a completeness failure. Axioms propext/Classical.choice/Quot.sound only.",
+  "novelty": "Duplicate search 2026-12-24 over post-quantum-signatures: 'chain off-by-one', 'one step too many/few chain', 'recoverChain steps', 'walk too far endpoint' and 'donor recipient chains' return no matching open or merged PR. Nearest neighbours differ in kind: closed unmerged #1205 states the one-step-short acceptance position for WOTS+ at w=16 with one explicit all-15 to all-14 forgery, not the constant-sum WOTS+C frontier, not the long direction, and not a forgery for every valid vector; merged #4067 is checksum base mismatch, not chain step count; closed #1584 is digit-sum check direction; closed #3518 is the unit-transfer reconfiguration graph diameter, not a verifier fault; closed #3292 is the chain endpoint fibre. None proves the short/long dichotomy at the pinned leanSPHINCS shape with sharp sum bounds and sharp 43/22 donor/recipient floors. AI-assisted formalization disclosed.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures PR #1205 (closed unmerged, WOTS+ one-step-short forgery law at w=16)",
+      "relationship": "States short-walk acceptance position d+1 and one explicit forgery for checksum WOTS+; does not treat constant-sum WOTS+C, the long direction, every-valid-vector forgery, or donor/recipient floors."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4067 (merged, checksum base-mismatch frontier)",
+      "relationship": "Verifier fault in checksum base, not in chain walk step count."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3518 (closed, WOTS+C reconfiguration graph)",
+      "relationship": "Unit-transfer adjacency and diameter of the codeword graph; no verifier fault or acceptance condition."
+    },
+    {
+      "reference": "NIST FIPS 205, Stateless Hash-Based Digital Signature Standard (2024), WOTS+ chain function",
+      "relationship": "Defines the chain walk whose step count is perturbed here; the pinned leanSPHINCS WOTS+C instance (64 chains, 4 positions, target sum 128) is analysed."
+    }
+  ],
+  "research_direction": "Hash-based signature implementation faults: exact acceptance frontiers for verifier chain-walk step-count errors in pinned leanSPHINCS WOTS+C",
+  "provenance": {
+    "mode": "formalization",
+    "discovery_basis": "Prior-art search before writing (2026-12-24): title searches for chain off-by-one, one step too few/many, recoverChain steps and donor/recipient chains returned no matching open or merged PR; nearest closed #1205 (WOTS+ w=16 short walk), merged #4067 (checksum base mismatch), closed #1584 (sum-check direction), closed #3518 (reconfiguration graph) and closed #3292 (endpoint fibre) checked and distinguished. Candidate inside the track objective (stateless hash-based scheme mechanics at pinned parameters). Proof by list induction (sum bounds, increment/decrement/swap constructions, donor/recipient counting); local Lean 4.36.0 compile against a faithful stub of Sphincs.chainCount/targetSum and HashSig.chainLength, axioms propext/Classical.choice/Quot.sound, no sorry, root statement uses only baseline symbols and list operations, no decidable numeric conjuncts.",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Statement.LeanSphincs (pinned leanVM)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned chainCount, targetSum and recoverChain step count (chainLength - 1 - digit) characterised here.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 in post-quantum-signatures Policy v7 libraries."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-chain-walk-off-by-one-frontier.json",
+    "reproduce": "pnp check research/submissions/wotsc-chain-walk-off-by-one-frontier.json for format; then pnp preflight PR --wait (imports [Statement.LeanSphincs], theorem WotsCChainWalkOffByOne.result, root anchored at Sphincs.chainCount)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC6C48210bBB8F9f207E147a0c17a238de1829F0D",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalised the WOTS+C chain-walk off-by-one exact frontier at the pinned leanSPHINCS shape: short walk forges a distinct valid codeword from every valid signature, long walk forges no valid codeword, both sum bounds sharp, donor/recipient floors 43/22 sharp. Written with AI assistance (Muse) under the contributor's direction; checked locally with Lean 4.36.0.",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    }
+  },
+  "limitations": "The frontier is stated at the digit-vector level: presented chain positions are modelled by the digit inequalities x <= z+1 (short walk, presented position min(z+1,3) reachable by walking forward from the honest opening) and x+1 <= z (long walk, presented position z-1), assuming distinct chain positions have distinct values (no chain orbit collision), as in the pinned recoverChain step count chainLength - 1 - digit. The exact count of short-walk forgeable codewords is not computed; existence of a distinct valid forgery for every valid vector and the sharp sum/donor/recipient bounds are proved instead. Local compile used a faithful stub of the three pinned constants because the Statement library is not installed locally; hosted 6-checker preflight is authoritative."
+}
