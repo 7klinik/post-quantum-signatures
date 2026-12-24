@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio KEM IND-CCA exact frontier: bias law, constant and subsingleton zero, degenerate-key and twin-ciphertext endpoints 1-1/|K|",
+  "research_direction": "KEM IND-CCA advantage exactness: VCVio KEMScheme.IND_CCA_Advantage (VCVio de1c84d6), the ML-KEM security game",
+  "claim": "Contribution.result, zero custom definitions over pinned VCVio KEMScheme (Verified-zkEVM/VCVio@de1c84d6) at the ProbComp runtime, for any KEM kem over ProbComp with decidable ciphertext/key equality and sampleable keys: (1) for every IND-CCA adversary, IND_CCA_Advantage = 2*|Pr[game win] - 1/2| (ENNReal absDiff), is at most 1, equals 1 iff the win probability is 1 or 0, and equals 0 iff the win probability is exactly 1/2; (2) a constant-guess adversary has advantage exactly 0; (3) if every supported encapsulation carries the same shared key k0 (finite K), some adversary attains advantage exactly 1 - 1/|K| by guessing real iff the challenge key is k0; (4) if a twin map sends every ciphertext to a different ciphertext that decapsulates, on every supported keygen/encaps pair, to the encapsulated key, some adversary attains advantage exactly 1 - 1/|K| by querying the post-challenge decapsulation oracle at the twin of the challenge ciphertext, which the oracle's exact-challenge refusal does not block; (5) if the key space is a subsingleton, every adversary has advantage exactly 0. The defect endpoints (3)-(4) price exactly how degenerate shared keys and malleable twin ciphertexts collapse the ML-KEM IND-CCA game, and (1),(2),(5) fix the zero/one calibration of the advantage.",
+  "novelty": "Gap scan 2026-12-24: this track's GitHub PR search returns IND_CCA_Advantage, 'KEMScheme IND_CCA', 'KEM IND-CCA', 'KEM IND-CCA advantage exact', 'encapsulation advantage exact frontier', 'decapsulation oracle twin ciphertext' and 'malleable KEM advantage' zero hits each, and the local novelty index returns zero for KEMScheme and IND_CCA_Advantage. Nearest neighbours are disjoint cores/forms: open #4436 is the AsymmEncAlg/KEMScheme correctness-experiment support dichotomy (false/true reachability of correctness, not the IND-CCA advantage game); open #4282 is the Fujisaki-Okamoto gamma-spread floor; our credited #4025 (OneWay owfAdvantage) and #2592 (loggedOracles) and the in-judgment generateSeed reserve are different pinned objects and forms. The previous pqs reserve (NoisyLearning search) was sniped by competing #4503 on the same core, so a different core object was required; this is it. Upstream KeyEncapMech.lean defines IND_CCA_Game/IND_CCA_Advantage and proves only the CPA-to-CCA embedding identity; the bias calibration, constant/subsingleton zero laws and both exact 1-1/|K| defect endpoints are the content here.",
+  "limitations": "Exact advantage calibration and defect endpoints for the abstract pinned KEM IND-CCA game at the ProbComp runtime only: it does not bound the advantage for any concrete KEM (that needs a hardness assumption or concrete analysis, e.g. ML-KEM), does not treat quantum adversaries or multi-challenge games, and the twin endpoint assumes the stated supported-pair decapsulation identity rather than deriving malleability for a concrete scheme. Zero custom definitions; stated over pinned KEMScheme, IND_CCA_Adversary, IND_CCA_Game and IND_CCA_Advantage only.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 VCVio/CryptoFoundations/KeyEncapMech.lean (KEMScheme, IND_CCA_Adversary, IND_CCA_preChallengeImpl, IND_CCA_postChallengeImpl, IND_CCA_Game, IND_CCA_Advantage, IND_CPA_Adversary.toIND_CCA)",
+      "relationship": "Supplies the KEM scheme type, the two-phase IND-CCA adversary with decapsulation oracle, the exact-challenge refusal in the post-challenge oracle, and the advantage as Boolean bias of the game. Upstream proves only that the IND-CPA game equals the IND-CCA game under the oracle-ignoring embedding; it does not prove the bias/win-probability calibration, the constant-guess or subsingleton zero laws, or either 1-1/|K| defect endpoint, which are the content here."
+    },
+    {
+      "reference": "post-quantum-signatures open PR #4436 (exact support dichotomy of pinned VCVio AsymmEncAlg and KEMScheme correctness experiments)",
+      "relationship": "Nearest KEMScheme neighbour and disclosed adjacency: same pinned scheme type, but the correctness experiment's false/true reachability, not the IND-CCA security game. No shared hypothesis or conclusion: this reserve prices the IND_CCA_Advantage of adversaries with decapsulation-oracle access at degenerate-key, twin-ciphertext and subsingleton endpoints."
+    },
+    {
+      "reference": "post-quantum-signatures open PR #4282 (VCVio Fujisaki-Okamoto gamma-spread floor exact)",
+      "relationship": "Adjacent KEM-construction core: a ciphertext-spread floor for the FO transform. Different pinned object (FujisakiOkamoto spread) and form (spread bound) from the abstract KEMScheme IND-CCA advantage calibration and defect endpoints here."
+    },
+    {
+      "reference": "post-quantum-signatures merged PR #4025 (our OneWay owfExperiment/owfAdvantage exact frontier, credited) and merged #2592 (loggedOracles exact log law, credited)",
+      "relationship": "Different core objects and forms: function-inversion fiber-hit accounting and logged-oracle log law. Here the adversary interacts with a decapsulation oracle that refuses exactly the challenge ciphertext; the content is the bias calibration plus the degenerate-key and twin-ciphertext collapse endpoints of the KEM game."
+    },
+    {
+      "reference": "post-quantum-signatures reserve vcvio-generate-seed-coverage-exact-frontier (our generateSeed exact frontier, in judgment as #4351) and voided reserve vcvio-noisy-learning-search-exact-frontier (sniped by competing #4503)",
+      "relationship": "Different cores from both the in-judgment claim (seed-list coverage) and the sniped reserve (NoisyLearning search advantage, taken by #4503 on 2026-12-24), satisfying the different-core reserve rule."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/vcvio-kem-indcca-advantage-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Local: lean --trust=0 (Lean 4.36.0, pinned VCVio de1c84d6), imports [VCVio.CryptoFoundations.KeyEncapMech, VCVio.CryptoFoundations.SecExp.Measure], exit 0, axioms propext/Classical.choice/Quot.sound; proof_gate PASS (see GATE.md for canonical/triviality measurements). Hosted: pnp preflight then 6-checker Lean verification after the signed claim."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Muse (Muse Spark 1.3) identified the gap by scanning pinned VCVio modules against this track's PR record on 2026-12-24 after the NoisyLearning reserve was sniped by competing #4503 (rejecting the occupied Fujisaki-Okamoto gamma-spread, KEM/AsymmEncAlg correctness, SymmEncAlg, LeftOrRight, PRF hidden-bit, seeded-fork, tweakable-hash and ITSR cores), wrote the zero-custom-definition bias-calibration, constant/subsingleton-zero and degenerate-key/twin-ciphertext endpoint proof, and verified it locally; the user directed the work and owns the GitHub account and the Studio wallet.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xF889F289cC2C045eD67494D0A994641c820af381"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Definition-level gap scan 2026-12-24 after the NoisyLearning reserve was sniped by competing #4503 and generateSeed entered judgment as #4351: pinned VCVio modules matched against this track's merged/open PRs by core function name and generic concept; IND_CCA_Advantage, 'KEM IND-CCA' and generic encapsulation/twin-ciphertext phrases return zero, while Fujisaki-Okamoto gamma-spread (#4282), KEM correctness dichotomy (#4436), SymmEncAlg dichotomy (#4412), LeftOrRight cappedOracle (#4416), PRF hidden-bit (#4301) and seeded-fork (#4343) cores are occupied. Ordinary in-scope exact-spec proof under the current objective (KEM IND-CCA game behind ML-KEM, pinned VCVio library for this track; generic VCVio hardness games credited here before, #2592/#4025).",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "priority_evidence": "Policy v7 pin VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34 for this track.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/KeyEncapMech.lean",
+        "relationship": "Defines KEMScheme, the IND-CCA adversary/game/advantage with exact-challenge decapsulation refusal, and the CPA-to-CCA embedding identity; the theorem is stated over these pinned definitions and adds the bias calibration, constant/subsingleton zero laws and degenerate-key/twin-ciphertext 1-1/|K| endpoints.",
+        "title": "VCVio KeyEncapMech / KEM IND-CCA game (pinned de1c84d6)"
+      }
+    ]
+  }
+}
