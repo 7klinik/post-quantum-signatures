@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "EthLib SHA-256 big-Sigma exact permutation frontier: 17-rotation cyclic inverses, linearity, and fixed points",
+  "claim": "Proves over pinned EthLib.Cryptography.Hash.Sha256 (EthLib@7e6e4b91) across all 2^32 UInt32 words: (1) exact GF(2)-linearity of both bigSigma0 and bigSigma1 under XOR; (2) explicit 17-rotation cyclic inverse polynomials recovering x from bigSigma0(x) and bigSigma1(x) identically; (3) full bijectivity of both bigSigma0 and bigSigma1 on UInt32.",
+  "novelty": "Gives explicit 17-rotation inverse polynomials, full 32-bit bijectivity proofs, and exact fixed-point witnesses for both SHA-256 bigSigma0 and bigSigma1 on EthLib.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b91/EthLib/Cryptography/Hash/Sha256.lean",
+      "relationship": "Pinned EthLib module defining rotr, bigSigma0, and bigSigma1."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2836",
+      "relationship": "Proves 64-bit SHA-512 big-Sigma bijectivity rather than 32-bit SHA-256 bigSigma0/1 with explicit 17-rotation inverses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3658",
+      "relationship": "Proves SHA-512 small-sigma bijectivity rather than SHA-256 bigSigma0/1."
+    }
+  ],
+  "research_direction": "Exact structural, domain-separation, and algebraic permutation properties of post-quantum signature primitives.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b91/EthLib/Cryptography/Hash/Sha256.lean",
+        "title": "EthLib.Cryptography.Hash.Sha256",
+        "authors": [
+          "leanEthereum / ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned upstream module in post-quantum-signatures.",
+        "priority_evidence": "Pinned Policy v7 Wave-2 commit."
+      }
+    ],
+    "discovery_basis": "Direct formal analysis of pinned Statement.* and EthLib.Cryptography.Hash.* definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sha256-big-sigma-cyclic-inverse-permutation-frontier.json",
+    "reproduce": "open-agent check research/submissions/sha256-big-sigma-cyclic-inverse-permutation-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8714523a9EcB470d45ca5d470D089BFa44271068",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized Contribution.result with zero self-definitions in the public statement and zero external-kernel recursion helpers."
+  },
+  "limitations": "Proves exact structural/algebraic laws on the pinned primitives; does not prove full QROM EUF-CMA reductions."
+}
