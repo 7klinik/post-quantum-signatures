@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "OptimalOTS: strong unforgeability without budget loss and signing failure with empty and shared caches",
+  "claim": "For every OptimalOTS.Dag.Scheme S, S.Secure implies (toOracleAlgorithm S).Secure. The strict bound B / 2^securityBits holds for every bit-string adversary at the same pathwise budget B for the whole experiment. When key generation and signing share a lazy random oracle, signing fails with probability at most 1 / 2^signingFailureBits for every message function of the public key. From an empty cache, S.sign fails with probability exactly (1 - 1/8192)^trials for every secret assignment and message.",
+  "novelty": "Every supported signing outcome, including failure, can occur at full cost in the pathwise query tree. This leaves a known budget for each continuation. The reduction reserves one query across both adversary stages and stops only on branches where no win remains possible. For the probability bound, the proof counts the unused nonces whose index inputs key generation could have cached. At least three quarters remain fresh at every trial, even when the public key determines the message. Counting the low bits of a fresh hash gives both the bound and the empty-cache equality.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Dag.lean",
+      "relationship": "Defines the DAG experiment and signLoop. Its comments give the geometric failure formula. The proof establishes that formula for an empty cache and treats the shared cache separately."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean",
+      "relationship": "Defines the target bit-string experiment, Secure and SigningFailureAtMost. The last predicate includes key generation before signing."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Model.lean",
+      "relationship": "Supplies the pathwise cost predicate and shared oracle implementation. The reduction uses the distinction between possible answer paths and their lazy-oracle probabilities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/1c020717fd4b033bbe91c9cc37dc361b021b9f6e/research/submissions/optimalots-signloop-freshness-frontier.json",
+      "relationship": "Classifies possible signer outputs and nonce freshness. Here every supported output must remain possible on a path that spends the full budget, and the failure event is measured under the shared oracle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/1c020717fd4b033bbe91c9cc37dc361b021b9f6e/research/submissions/optimalots-dag-operational-frontier.json",
+      "relationship": "Classifies the costs and determinism of individual DAG programs. The transfer needs a bound on the remaining budget after each supported outcome, not just the maximum cost of each program."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/1c020717fd4b033bbe91c9cc37dc361b021b9f6e/research/submissions/optimalots-dag-codec-exact.json",
+      "relationship": "Studies the disclosure format. The security proof must also preserve the experiment's comparison of the signed pair with the adversary's final pair."
+    }
+  ],
+  "research_direction": "Security reductions and shared random-oracle signing bounds for OptimalOTS one-time signatures",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Comparing the two experiments led to the question of which branches can still win at a given budget. Delaying each possible signing success until the last trial bounds the cost of the remaining computation. Tracking queries from key generation separately from tried nonces bounds the failure probability. The Lean proof imports no prior submissions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-dag-to-oraclealgorithm-bridge.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-dag-to-oraclealgorithm-bridge.json --lean under the pinned post-quantum-signatures policy. The selected Lean theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the embedding, full-cost continuation argument, budgeted reduction and cache-aware failure proof with AI assistance. Formalized the result in Lean and checked it against the pinned definitions."
+  },
+  "limitations": "Security requires S.Secure. The theorem does not prove security for a particular DAG or establish Correct or Admissible. The exact failure law assumes an empty cache. After key generation the result is an upper bound."
+}
