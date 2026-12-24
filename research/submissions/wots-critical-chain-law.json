@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "contributions": "Wrote the Lean formalization of the exact WOTS+ critical-chain multiplicity law: joint cap distribution by cap-set fibering, marginal multiplicity distribution by disjoint union over the maximum digit, and first two critical-multiplicity moments by indicator pair counting over critical chains.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e"
+  },
+  "claim": "WotsCritical.wots_critical_chain_law. Plain WOTS+ with len>=1 hash chains and radix w=u+1: for a digit vector d : Fin len -> Fin (u+1), critCount d = #{i : forall j, d j <= d i} is the number of critical (makespan-attaining) chains under parallel evaluation; precomputing/dropping one longest chain can lower the makespan iff critCount d=1. Over all (u+1)^len digit vectors, exactly: (1) joint cap law #{d : (forall j, d j<=m) and capCount m d=k} = C(len,k)*m^(len-k) for m<=u (for k>=1: maximum digit m with critical multiplicity k); (2) marginal multiplicity law #{d : critCount d=k} = C(len,k)*sum_{m=0}^u m^(len-k) for k>=1, in particular unique-critical count len*sum_{m=0}^u m^(len-1); (3) moments sum_d critCount d = len*sum_{m=0}^u (m+1)^(len-1) and sum_d (critCount d)^2 = len*sum_{m=0}^u (m+1)^(len-1) + len*(len-1)*sum_{m=0}^u (m+1)^(len-2). Dividing by (u+1)^len gives the exact critical-multiplicity distribution, the probability that one precomputed chain lowers the parallel makespan, and expected critical multiplicity/variance numerator at every len and radix, no constant-sum conditioning.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/wots-critical-chain-law.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/wots-critical-chain-law.json --lean under Policy v7. Select WotsCritical.wots_critical_chain_law; its conjuncts are the joint cap law, marginal critical-multiplicity distribution, and two critical-multiplicity moments (unique-critical count is the k=1 corollary), plus the pinned EthLib XMSSLeafCounter residue anchor."
+  },
+  "kind": "lemma",
+  "limitations": "Uniform independent message digits over all (u+1)^len vectors (random-oracle digest model); grinding/counter selection of digits, checksum-chain lengths, and correlations between chains are not modelled. Makespan is in hash steps under fully parallel chain evaluation; sequential total work is the digit sum and deadline exceedances are a threshold statistic, both different quantities. Plain WOTS+ digits, not conditioned on a constant digit sum as in WOTS+C.",
+  "novelty": "Chain-length extremes (joint min/max, range CDF, latency moments, PR 2419) price the longest chain but not how many chains attain it: the critical multiplicity, which decides whether precomputing or dropping one longest chain can lower the parallel makespan at all (iff multiplicity 1) and how much redundancy the critical path has, is not determined by min/max/range. Straggler counts (PR 3043) count chains above a fixed deadline, not ties at the random maximum. No credited or open result gives the unconditional exact joint law C(len,k)m^(len-k) for maximum digit m with multiplicity k, the marginal pmf C(len,k)sum_m m^(len-k), and both moments for plain WOTS+ at every len and radix. Constant-sum WOTS+C maximum-multiplicity results condition on a fixed digit sum plain WOTS+ does not have.",
+  "prior_art": [
+    {
+      "reference": "Exact WOTS+ chain-length extremes law: joint (min,max), range CDF, latency moments (merged on this track, PR 2419)",
+      "relationship": "Longest/shortest chain values and spread over the full digit cube. The present result is the number of chains attaining the maximum: joint (max, multiplicity) law, marginal pmf, and moments, a different random variable not determined by min/max/range."
+    },
+    {
+      "reference": "Exact WOTS+ straggler-count law: deadline-exceedance distribution and moments (merged, PR 3043)",
+      "relationship": "Count of chains exceeding a fixed deadline m. Here ties at the attained maximum, which govern single-chain precomputation redundancy; exceedance counts at fixed thresholds do not determine the multiplicity at the random maximum without the joint law proved here."
+    },
+    {
+      "reference": "Exact count of codewords with a unique maximum digit in every constant-sum WOTS+C layer (merged, PR 1121); exact total maximum-digit multiplicity over constant-sum layers (PR 972)",
+      "relationship": "Maximum multiplicity conditioned on a fixed digit sum (WOTS+C layer). Here unconditional plain WOTS+ over the full cube: full multiplicity pmf for every k, joint with the maximum value, and both moments."
+    },
+    {
+      "reference": "Exact WOTS+ digit-histogram covariance law (merged, PR 2285)",
+      "relationship": "Occupied length classes and histogram covariance across digit values. Here the multiplicity of the maximum value specifically, with its joint distribution with that maximum."
+    },
+    {
+      "reference": "WOTS+ verifier/signer work law: exact distribution, mean, second moment (merged, PR 1050)",
+      "relationship": "Total sequential work (digit sum). Here parallel-makespan critical-path redundancy, governed by ties at the maximum digit."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Searched open and closed PRs on post-quantum-signatures via GitHub issue search for critical chain WOTS maximum multiplicity (0), chains attain maximum WOTS ties (0), makespan multiplicity WOTS (0), wots_critical (0), longest chain multiplicity (0), maximum multiplicity digit WOTS (constant-sum PR 972, histogram PR 2285), unique maximum WOTS plain (straggler PR 3043), first maximum position WOTS chain (record census PR 2709), antichain/forgeable/comparable WOTS (crowded, PR 866/185), Lamport two-signature forgeable (PR 1387/1247), FORS occupancy distinct leaves (PR 3627 open, PR 817), hypertree leaf sharing (PR 2405/2697 open). No unconditional plain-WOTS+ critical-chain multiplicity law found. Search is not exhaustive.",
+    "mode": "integration",
+    "sources": [
+      {
+        "authors": [
+          "Wikipedia contributors"
+        ],
+        "priority_evidence": "Classical background; no priority claimed for WOTS+.",
+        "reference": "https://en.wikipedia.org/wiki/Hash-based_cryptography",
+        "relationship": "Background on hash-based signatures and Winternitz one-time signatures; the critical-chain law is proved here from first principles by cap-set fibering and indicator pair counting.",
+        "title": "Hash-based cryptography"
+      }
+    ]
+  },
+  "research_direction": "WOTS+ parallel makespan redundancy: exact critical-chain multiplicity distribution and moments",
+  "schema_version": 3,
+  "title": "Exact WOTS+ critical-chain law: joint maximum/multiplicity distribution, unique-critical count, and moments for all len, radix (formal)"
+}
