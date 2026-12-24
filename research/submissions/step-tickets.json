@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact ordered-subsequence completion for leanXMSS verifier chains under duplicated and reordered step tickets",
+  "claim": "Tickets.result gives a checker for arbitrary finite traces of (chain index, step number) tickets. On a decoded digest the checker completes iff the required suffix of every chain occurs in order as a subsequence. Every completion returns the native otsLeaf result including the exact leaf digest. A missing subsequence yields pending. A non-codeword completes immediately with native none. The result holds for every pure permutation, message, randomizer, key, parameter and array of chain values.",
+  "novelty": "This checker runs on a supplied trace without assuming correct scheduling. Matching the chain index alone is insufficient. An early step is discarded and can become usable only if seen again at the right position. A simultaneous induction follows the native chainWalk value at each cursor and the remaining ordered obligations after consuming a ticket. The leaf theorem then distinguishes pending work from a completed negative decoder result. This differs from optimizing feasible timetables, proving the ordinary endpoint law, and selecting a minimum over independent signing trials.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L258-L292",
+      "relationship": "The chain step, payload, recovery and leaf specification refined here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3323",
+      "relationship": "Schedules batches with prescribed port capacities. Here an arbitrary trace can have stale and premature steps."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3039",
+      "relationship": "Ordinary endpoint recovery. Here partial execution is linked to the native cursor and then the leaf."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2219",
+      "relationship": "Chain walk locality. This result tracks readiness under an arbitrary input stream."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3570",
+      "relationship": "Decoder gate. We separate a completed rejection from a pending trace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4580",
+      "relationship": "Independent signing trials use prefix coverage. Here verifier steps depend on earlier digest values and require ordered subsequences."
+    }
+  ],
+  "research_direction": "Implementation correctness of the remaining chain steps and leaf in leanXMSS Verification.otsLeaf",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L258-L292",
+        "relationship": "The chain step, payload, recovery and leaf specification refined here.",
+        "title": "LeanXMSS verification",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3323",
+        "relationship": "Schedules batches with prescribed port capacities. Here an arbitrary trace can have stale and premature steps.",
+        "title": "feat(xmss): prove exact batch schedules and Keccak verification agreement",
+        "authors": [
+          "kimpers"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3039",
+        "relationship": "Ordinary endpoint recovery. Here partial execution is linked to the native cursor and then the leaf.",
+        "title": "Exact leanXMSS one-time public-key frontier: paired-half secrets, every digit opening recovers the leaf, codeword-gated (formal)",
+        "authors": [
+          "mariyakho35-bot"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared native chain recovery and leaf semantics with the offline batch scheduling and endpoint correctness results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/step-tickets.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/step-tickets.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented guarded execution and proved the joint subsequence and digest invariant and native leaf equivalence."
+  },
+  "limitations": "This is a pure Lean reference dispatcher. It scans the trace per chain and computes its own addressed hashes. There is no claim about worker trust, speed, minimum scheduling cost, security or hardware. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) for leanXMSS. No FORS predicates or signing budgets at 2^16 or 2^20 are assumed."
+}
