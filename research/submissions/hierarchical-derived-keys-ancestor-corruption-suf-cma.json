@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Hierarchical derived keys keep SUF-CMA iff no ancestor is corrupted, losing d+tau bits at depth d (formal)",
+  "claim": "HierKeys.result (Lean 4.36.0, Policy v7; leanVM@b813e679's Statement.SufCma game used unchanged; dependencies #3019 and #1036). hier B w d derives a depth-d tree of keys from one uniform 256-bit master seed: every node seed expands into w child seeds by keyed single-block Keccak-256 (the credited one-level derivation MasterKey.multi of #3019, iterated), and each leaf seed keys the base scheme B. A request walks down a path; ending it with none at any node corrupts that node and returns its seed, exposing its whole subtree, and the adversary may sign at any leaf and corrupt any nodes adaptively. The theorem is a dichotomy in the statement: a forgery at a leaf counts if and only if no transcript entry corrupts an ancestor of that leaf (the leaf's own node included; this is the first component of leafData, which extracts from the transcript exactly the ancestor-clean flag, the leaf's own transcript and the base forgery) and B's winning condition holds on the leaf's extracted transcript; and for such forgeries, if w <= 2^s, s <= 32, d*s <= 32, bits + s <= 254, B's seed sampler is uniform on Fin (2^256), B is StronglyUnforgeable for Q requests with slack and bits, and B's key generation, signing and verification make at most K, S and V permutation calls, then hier B w d is StronglyUnforgeable for Q requests with explicit slack slack + sum over levels j<d of (w*(keyCost w K j + 1) + Q*S + V), where keyCost is the per-level key-generation cost bound, and bits - (d + d*s) bits. With tau = d*s that is a loss of d + tau bits for at most 2^tau <= 2^32 leaves: one bit per derivation level for the PRF hop plus tau bits for guessing the target leaf. This is the pattern of one backed-up seed deriving a hierarchy of validator keys, where the depth and branching set the exposure radius of a node compromise.",
+  "novelty": "New: multi-level (hierarchical) derivation with adaptive corruption of internal nodes, closing limitation (5) of credited #3019, 'One level of derivation; hierarchical (multi-level) derivation is not covered.' Corrupting a node returns its seed and exposes its whole subtree, so the target leaf must be priced against an adversary that chooses which subtrees to expose after seeing signatures; the winning condition is characterised exactly (iff no ancestor of the target leaf is corrupted and the base condition holds on the leaf transcript) and the bound loses d + tau bits for depth d and at most 2^tau leaves. Credited #3019 proves one level with sibling-key corruption (loss tau + 1) and has no internal nodes, no ancestor closure and no subtree exposure. Credited #4084 derives N key seeds from one master seed with no corruption oracle at all. Credited #497 bounds a hidden seed's slice in the QROM search model, with no signing game and no corruption. Open #4484 fixes the target leaf before sampling, hands over all non-target seeds and one non-adaptive signature in the QROM; it has no adaptive target choice, no ancestor-corruption choice and no SUF-CMA game. Credited #2961 ratchets one seed linearly through periods; break-in exposes one period seed, not a subtree. Anonymous collision double search 2026-12-25 (operation names + title concepts, open/closed/merged) returned no covering record. Reused: #3019's MasterKey.multi and MasterKey.result at each level, its ent/ok/win transcript extraction, and #1036's Derand cost lemmas; the tree types, ancestor-corruption predicate, dichotomy, per-level cost bounds and depth induction are new.",
+  "limitations": "(1) B's seeds must be uniform on Fin (2^256) (hypothesis B.sampleSeed = MasterKey.unif). (2) Classical adversaries in the random-permutation model; no quantum statement. (3) Uniform branching w <= 2^s at every level and d*s <= 32, so at most 2^32 leaves; bits + s <= 254 as in the one-level theorem. (4) Key generation computes the whole tree at once (its cost is in the explicit slack sum); corruptions count against the request budget Q. (5) The dichotomy characterises when a forgery counts; it does not exhibit a probability-1 attack from a corrupted ancestor, which would need a correctness hypothesis the pinned game does not carry. (6) No instantiation with leanXMSS or leanSPHINCS. (7) The factor 2^tau from guessing the leaf is not shown necessary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3019",
+      "relationship": "pyggie, credited: one level of keyed Keccak-256 derivation from a master seed keeps multi-key SUF-CMA under adaptive sibling corruption, loss tau + 1. Its limitation (5) leaves hierarchical derivation uncovered; declared dependency, MasterKey.multi and MasterKey.result are used at each level."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1036",
+      "relationship": "PowerVANO, credited: derandomized signing, with the theorem that keyed single-block Keccak-256 is a PRF in the random-permutation model. Declared dependency: its Derand cost lemmas bound one derivation step and its selected theorem is referenced in the proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4084",
+      "relationship": "PowerVANO, credited: seed-derived key generation replaces N independent seeds at two bits, with no corruption oracle. This record adds adaptive corruption of internal nodes in a depth-d tree; nothing of it is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/497",
+      "relationship": "acastellana, credited: QROM hidden-seed slice bound for secret-seed derivation, no signing game and no corruption. Different model and question; nothing of it is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4484",
+      "relationship": "playfaculty, open: height-independent QROM bound for half-tree seed expansion at a target leaf fixed before sampling, given all non-target seeds and one non-adaptive signature. No adaptive ancestor corruption and no SUF-CMA game; nothing of it is used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2961",
+      "relationship": "pyggie, credited: forward security from a linear Keccak-256 seed ratchet, break-in exposes one period seed. A tree exposes a whole subtree per corrupted node; nothing of it is used."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792/formal/Statement/SufCma.lean",
+      "relationship": "The pinned SUF-CMA game (Scheme, forgeryGame, StronglyUnforgeable) and Statement/RandomPermutation.lean, used unchanged."
+    },
+    {
+      "reference": "EIP-2333, BLS12-381 key generation (2020); M. Bellare, A. Boldyreva, S. Micali, Public-key encryption in a multi-user setting, EUROCRYPT 2000",
+      "relationship": "The deployed derivation of many validator keys from one backed-up seed, here in hierarchical form, and the multi-user setting with corruption whose ancestor-closure dichotomy this record proves."
+    }
+  ],
+  "research_direction": "Hierarchical key derivation from one seed: ancestor corruption dichotomy and d+tau-bit SUF-CMA loss",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3019",
+        "title": "Keys derived from one master seed by keyed Keccak-256 keep multi-key SUF-CMA in leanVM's game, with adaptive corruption of sibling keys (formal)",
+        "authors": [
+          "pyggie"
+        ],
+        "relationship": "Its stated limitation (5), one level of derivation only, is the gap closed here for depth-d trees with adaptive ancestor corruption.",
+        "priority_evidence": "Credited record pr-3019-82e34861737b-1c5eef78c935 on research."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1036",
+        "title": "Derandomized signing keeps SUF-CMA in leanVM's random-permutation game",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Its keyed Keccak-256 PRF theorem prices each derivation level through the one-level result; its cost lemmas bound a derivation step.",
+        "priority_evidence": "Credited record pr-1036-7db71c1d83f2-d2854ba9cb27 on research."
+      }
+    ],
+    "discovery_basis": "Credited #3019 states hierarchical derivation is not covered. Iterating its one-level scheme gives a depth-d tree whose corruption requests return node seeds; the new content is the ancestor-closure dichotomy for the winning condition, the per-level cost bounds that let the one-level theorem compose, and the resulting d + tau-bit loss at up to 2^32 leaves."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hierarchical-derived-keys-ancestor-corruption-suf-cma.json",
+    "reproduce": "Run pnp check research/submissions/hierarchical-derived-keys-ancestor-corruption-suf-cma.json --lean on the pinned Policy v7 verifier. The selected theorem is HierKeys.result; its steps are win_eq, derive_cost, multi_gen_cost and hier_bound."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3019-82e34861737b-1c5eef78c935",
+      "use": "MasterKey.multi defines each derivation level of hier, MasterKey.result prices each level at s + 1 bits, and MasterKey.ent/ok/win give the transcript extraction in the dichotomy.",
+      "importance": "Essential: the one-level correlated-key reduction under adaptive corruption is the step this record composes over depth; without it each level would need a new random-permutation argument."
+    },
+    {
+      "id": "pr-1036-7db71c1d83f2-d2854ba9cb27",
+      "use": "Derand.qc_pure/qc_bind/qc_mono/qc_map/qc_query and keyBytes_length bound the permutation-call cost of one derivation step; Derand.result is referenced in the main proof.",
+      "importance": "Essential: the keyed Keccak-256 PRF and its cost accounting underlie every derivation level."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Construction, statement and Lean proof prepared by an AI coding agent for the signing wallet, closing the hierarchical-derivation limitation stated in credited #3019. The one-level derivation and its reduction are pyggie's #3019; the keyed Keccak-256 PRF is PowerVANO's #1036; both are declared dependencies, not copied."
+  }
+}
