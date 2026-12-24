@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact EthLib Merkle build-once vs recompute-paths hash-cost crossover: build wins iff h>=3,k>=2 or h=2,k>=4 (formal)",
+  "claim": "For the pinned EthLib Merkle tree (EthLib.Cryptography.Merkle.Tree at EthLib@7e6e4b91), the tree leanXMSS and leanSPHINCS authentication paths live in, count hash calls with a counting hash in StateM Nat (one per call, zero leaves). Building the tree above a level-h node once, with build, makes exactly 2^h-1 hash calls and then holds every sibling of every leaf below it. Recomputing one leaf's authentication path from the leaves, with path, makes exactly 2^h-1-h hash calls, only h fewer, because the sibling subtrees are almost the whole tree. Hence the exact crossover over all heights h and path counts k, with B the build cost and P the one-path cost: building once is strictly cheaper than recomputing k paths iff (h=2 and k>=4) or (h>=3 and k>=2); the costs are equal iff h=0 or (h=2 and k=3); recomputing is strictly cheaper iff h=1, or (h=2 and k<=2), or (h>=3 and k<=1). In particular at leanXMSS height 32, building once already beats recomputing two authentication paths from the leaves, and one recomputed path saves only 32 of the 2^32-1 hash calls. No hypotheses.",
+  "novelty": "First exact build-once versus recompute-paths crossover for the pinned EthLib Merkle build/siblings/path entry points: exact hash-call counts for build and for one path, and the complete (height, path-count) classification including the sharp equality cases h=0 and h=2,k=3 and the degenerate h=1 case where a path is free. Distinct from the charge-budget frontier (least uniform per-hash/per-leaf charge bounds), the node hash-trace law (call schedule of one node), and the built-path siblings frontier (values, no call counts): none compares building once against recomputing k paths or gives the crossover.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Tree.lean",
+      "relationship": "Defines Position, node, build, Built.path, siblings, path and climb; the root statement uses the pinned build and path declarations directly (imports [EthLib.Cryptography.Merkle.Tree], a zero-import module)."
+    },
+    {
+      "reference": "post-quantum-signatures credited ethlib-merkle-charge-budget-frontier, ethlib-merkle-node-hash-trace-exact, ethlib-merkle-built-path-siblings-frontier, leanxmss-signer-cache-exact-rebuilds",
+      "relationship": "Charge budgets bound node/siblings/climb charges uniformly, the hash trace fixes one node's call schedule and length, built-path siblings identifies values, and signer cache counts cache rebuilds. None counts build against k recomputed paths or classifies where building once wins, ties, or loses."
+    }
+  ],
+  "research_direction": "Exact prover hash-cost frontier for leanXMSS/leanSPHINCS authentication-path generation: build once versus recompute per leaf.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Merkle/Tree.lean",
+        "title": "EthLib Merkle.Tree: Position, node, build, siblings, path, climb",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Pinned Merkle definitions anchoring the root statement.",
+        "priority_evidence": "Pinned EthLib commit in the reference URL fixes build/path; no upstream build-versus-paths cost comparison."
+      }
+    ],
+    "discovery_basis": "Local reserve during pqsig intake lockout after PR 4037 jury rejection of the abstract order-rigidity family: three-gate collision search on 2026-12-23 (1287 research-branch slugs, crossover only FORS/WOTS+C parameter laws, build-siblings/siblings-cost/build-cost 0; bricks live 1224 indexed, symbol and two family queries 0 matches; GitHub open/merged/closed theorem-name, slug and family searches 0 except unrelated closed PR 380 on forest sibling-count expectation) found the build-once crossover unclaimed. Root statement has three parts, none closable by a basic tactic: build and path counts need induction over the pinned recursion, the classification needs both counts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-merkle-build-siblings-cost-crossover-exact.json",
+    "reproduce": "pnp check research/submissions/ethlib-merkle-build-siblings-cost-crossover-exact.json; source compiles under Lean 4.36.0 importing EthLib.Cryptography.Merkle.Tree from the pinned EthLib checkout (zero-import module), lean --trust=0 exit 0, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xDD7EA725C85a24f3fBcBA9DCf2E7e339d65CDeA2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Selected the build-once versus recompute-paths family after three-gate collision search (research-branch slugs, bricks, GitHub open/merged/closed titles and theorem name), proved exact hash-call counts for build and path by induction over the pinned node/siblings recursion, and classified the crossover over all heights and path counts with sharp equality cases."
+  },
+  "limitations": "Counts hash calls only, with zero-cost leaves; leaf derivation, memory for the built tree, and per-call input lengths are not priced. The comparison is recomputing paths from leaves with path, not reading paths from a cached subtree or a multiproof."
+}
