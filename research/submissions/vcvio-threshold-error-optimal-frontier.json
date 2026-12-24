@@ -1,0 +1,50 @@
+{
+  "attribution": {
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75"
+  },
+  "claim": "VcvioThresholdOptimal.result proves that the threshold knowledge error of multi-round rewinding extraction in the pinned VCVio framework is best possible. For rounds indexed by Fin n, finite challenge sets C i and branching factors k i with k i <= |C i|, every black-box tree finder with injective siblings (Rewinding.IsTreeFinder k (fun _ ch => Function.Injective ch) find kappa T), of any algorithm and any expected cost T, whose success guarantee is stated with error kappa, satisfies Rewinding.thresholdError C k <= kappa, where thresholdError C k = 1 - prod_i (1 - (k i - 1) / |C i|) in ENNReal. The mechanism is an extremal acceptance function: fix in each round a slab B i of exactly k i - 1 challenges and accept a challenge vector exactly when some coordinate lands in its slab. Its acceptance rate is exactly thresholdError C k, since the rejecting vectors are the product of the complements. Yet no injective-sibling tree has all leaves accepting: at each round the k i distinct sibling challenges cannot all lie in the slab of size k i - 1, so a branch avoiding every slab exists and its leaf rejects. Every sound finder therefore succeeds on this acceptance function with probability zero, and its guarantee acceptRate <= kappa + (1 - kappa) * Pr[success] forces thresholdError C k <= kappa. Together with the upstream Attema-Cramer-Kohl threshold finder attaining thresholdError C k, this prices the knowledge error of threshold special soundness exactly: no rewinding strategy in this contract can charge a smaller error term.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/vcvio-threshold-error-optimal-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-threshold-error-optimal-frontier.json (imports listed in the artifact, no dependencies). Local Lean 4.36.0 --trust=0 clean, axioms propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Rounds are indexed by Fin n with finite challenge sets and branching factors k i <= |C i|; the finder contract requires injective siblings at every node and k i >= 1 is part of that contract. The result is a floor on the error parameter of the black-box tree-finder contract only: it does not bound finders that return non-tree configurations, use non-injective siblings, exploit prover structure beyond the acceptance oracle, or state guarantees in a different form than acceptRate <= kappa + (1 - kappa) * Pr[success]. It does not construct the attaining finder (that is upstream) and does not price the expected cost of attaining the floor.",
+  "novelty": "Upstream VCVio defines Rewinding.thresholdError and Rewinding.IsTreeFinder and proves the explicit Attema-Cramer-Kohl threshold finder attains thresholdError C k with product expected cost; it proves no lower bound on the error parameter over all finders. The nearest track results are distinct: a closed unmerged classification of the thresholdError formula itself (zero iff every k i <= 1, one iff some k i > |C i|, monotonicity, union-sum bound; verification stopped before merit review) prices the formula, not the finder contract, and gives no extremal acceptance function or impossibility over algorithms; open coordinate-fork and seeded-fork results concern centre uniqueness and deterministic fork outputs, not threshold knowledge error. Searches of open, merged and closed pull requests for thresholdError, IsTreeFinder, threshold finder, knowledge error optimal, slab union, acceptRate, VecTree and rewinding optimal, and corpus scans for threshold error, rewinding, VecTree and slab, found no optimality or lower-bound result for this contract.",
+  "prior_art": [
+    {
+      "reference": "VCVio.CryptoFoundations.Rewinding.Finder IsTreeFinder, thresholdError, acceptRate; VCVio.CryptoFoundations.Rewinding.ThresholdFinder isTreeFinder_thresholdFinder (pinned VCVio)",
+      "relationship": "Strongest precedent: the finder contract priced here and the upstream finder attaining thresholdError C k, whose error this result shows cannot be lowered."
+    },
+    {
+      "reference": "Attema, Cramer and Kohl, A compressed Sigma-protocol theory for lattices (CRYPTO 2021), Lemma 5 and Remark 1",
+      "relationship": "Source of the threshold knowledge error 1 - prod_i (1 - (k i - 1) / |C i|) for multi-round special soundness, used in lattice signature extraction."
+    },
+    {
+      "reference": "Bellare and Goldreich, On defining proofs of knowledge (CRYPTO 1992); Damgard, On Sigma-protocols (2002)",
+      "relationship": "Background: knowledge error as the acceptance threshold below which extraction cannot be guaranteed."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "The slab-union acceptance function is the extremal example for threshold extraction: each round contributes a slab of k i - 1 accepting challenges, so the acceptance rate reaches exactly the threshold error, while the pigeonhole principle at every node (k i distinct siblings against a slab of size k i - 1) lets a branch avoid all slabs, so no structured accepting tree exists and every sound finder has success probability zero on it.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "track contributors"
+        ],
+        "priority_evidence": "Upstream VCVio development precedes this formalisation; the optimality of thresholdError over all tree finders is absent upstream.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "relationship": "Track territory and upstream VCVio development.",
+        "title": "VCVio threshold knowledge error optimal for black-box tree finders: slab-union forces the ACK floor (formal)"
+      }
+    ]
+  },
+  "research_direction": "Rewinding extraction for multi-round special soundness in post-quantum signature security: exact knowledge-error pricing in the pinned VCVio framework.",
+  "schema_version": 3,
+  "title": "VCVio threshold knowledge error optimal for black-box tree finders: slab-union forces the ACK floor (formal)"
+}
