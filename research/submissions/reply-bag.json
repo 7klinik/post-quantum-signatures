@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Assembling unordered XMSS replies into native prover rows with exact multiplicity and full signature conservation",
+  "claim": "For arbitrary EthLib checks, statements and unordered replies tagged by public key and message, the executable dispatcher succeeds iff the input tags are a permutation of all requested occurrences and every reply verifies. Every successful output has the required per-statement positional alignment. Pairing its signatures back with their requested tags recovers a permutation of the entire input, including signature bytes. Consequently any prover satisfying XMSSProver.ProveCompleteOn produces an accepted aggregate from those rows.",
+  "novelty": "The prover requires nested arrays even when parallel workers return in arbitrary order. A set of covered claims loses occurrence counts. The dispatcher removes one matching reply at a time without requiring unique keys, unique messages, distinct signatures or sorted arrivals. A residual permutation invariant proves that greedy matching never strands a feasible suffix. The converse reconstructs validity from aligned rows and conservation of tagged signatures. The proof covers missing, surplus and invalid replies, empty rows and repeated tags.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+      "relationship": "Defines the nested positional signature relation in ProveCompleteOn."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3973",
+      "relationship": "Our earlier decoder receives positionally ordered untagged bytes. Here the input is an unordered multiset of tagged replies and success requires exact occurrence counts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2441",
+      "relationship": "Studies invariance of aggregate checks under changes in ordering. The dispatcher preserves the target order and assumes no invariance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3852",
+      "relationship": "Our earlier proof partitions an accepted proof among statement groups. This result constructs prover inputs before aggregation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3863",
+      "relationship": "Our earlier work characterizes shortest equivalent claim-set proofs. Here all supplied signatures must be accounted for, including identical copies."
+    }
+  ],
+  "research_direction": "Functional correctness of the input dispatcher for EthLib XMSS aggregate proving",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+        "relationship": "Defines the nested positional signature relation in ProveCompleteOn.",
+        "title": "EthLib prover obligations",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3973",
+        "relationship": "Our earlier decoder receives positionally ordered untagged bytes. Here the input is an unordered multiset of tagged replies and success requires exact occurrence counts.",
+        "title": "Exact flat-byte decoder for EthLib XMSS signature matrices and equivalence to native prover completeness",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2441",
+        "relationship": "Studies invariance of aggregate checks under changes in ordering. The dispatcher preserves the target order and assumes no invariance.",
+        "title": "Exact invariance frontier of leanXMSS aggregate checks: permutation vs set factorization, duplication dichotomy (formal)",
+        "authors": [
+          "yangzixi885"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3852",
+        "relationship": "Our earlier proof partitions an accepted proof among statement groups. This result constructs prover inputs before aggregation.",
+        "title": "Lossless partition of an accepted EthLib XMSS aggregate into overlapping statement groups",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Published before this submission."
+      }
+    ],
+    "discovery_basis": "Reviewed native checks, research ledger and public PRs on permutations, matching, matrices, ordered payloads and aggregation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/reply-bag.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/reply-bag.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the dispatcher and proved its exact input domain, conservation of complete replies, alignment and native acceptance, with an independent test model."
+  },
+  "limitations": "This service requires one supplied reply per requested occurrence. It does not deduplicate, require distinct signature values or assign an identity to two physically identical copies. Which valid signature occupies a repeated position may depend on arrival order. The reference implementation uses linear search per occurrence. There is no performance, signing, soundness or proof-size claim. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per XMSS signature. No FORS predicate or signing budget at 2^16 or 2^20 is assumed."
+}
