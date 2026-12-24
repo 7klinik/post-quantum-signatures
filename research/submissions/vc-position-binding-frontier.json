@@ -1,0 +1,59 @@
+{
+  "attribution": {
+    "contributions": "Statement and Lean proof: exact collision frontier for position binding of the pinned VCVio salted Merkle vector commitment, log-local collision extraction from conflicting accepted openings plus sharpness realization of every distinct-message leaf collision.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc"
+  },
+  "claim": "For the pinned VCVio salted Merkle vector commitment SaltedMerkle.checkOn at any depth d, position binding failure is exactly collision-priced: (1) two conflicting (PartialVec.Conflict) accepted openings of one root, the winning condition of VectorCommitment.positionBindingExperiment, force a collision pair x != x' with the same output, both entries inside the union of the two prescribed check logs SaltedMerkle.pairs; (2) conversely every leaf-encoding collision H(enc.leaf () (a1,s1)) = H(enc.leaf () (a2,s2)) with a1 != a2 is realized by two conflicting accepted openings of one root against the total table of H, at every depth. Upstream SaltedMerkle.extract_binding only recovers one accepted opening on a collision-free table and never prices a binding win; credited #4003 completeness explicitly excludes position binding and the concrete Merkle instantiation, and credited #3113 deterministic check frontier excludes forgery/extraction bounds.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/vc-position-binding-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/vc-position-binding-frontier.json --lean against Lean 4.36.0 with the pinned Policy v7 libraries."
+  },
+  "kind": "lemma",
+  "limitations": "Deterministic exact frontier for the pinned SaltedMerkle scheme at every depth and encoding: it prices a binding win as a log-local collision and shows the leaf-collision price is attainable. It does not prove a q-query ROM/QROM advantage bound for positionBindingAdvantage (that needs romImpl/cache plumbing and a birthday charge on the collision extracted here), nor hiding, nor binding for other vector commitment schemes.",
+  "novelty": "Corpus 2026-12-24 (fetched 2026-12-23T17:40:34Z, #359 isolated): positionBindingAdvantage, extract_binding and collisionFree have 0 credited and 0 open hits. Credited #4003 proves VC completeness exact and its limitations exclude position-binding and concrete Merkle instantiation; credited #3113 proves the deterministic salted-Merkle opening-check frontier with limitations excluding probability and forgery/extraction bounds; credited #3469 PartialVec conflict dichotomy excludes commitment binding. The log-local collision price of a conflicting-openings win and its sharpness realization are not in any of them or upstream.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4003",
+      "relationship": "Credited exact completeness frontier for VCVio vector commitments; its limitations explicitly exclude position binding, hiding, query bounds and the concrete Merkle instantiation. This submission proves the excluded binding cell for the concrete SaltedMerkle scheme."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3113",
+      "relationship": "Credited deterministic salted-Merkle opening-check frontier (pairs/checkOn/opening recovery), limitations excluding probability and forgery/extraction bounds. This submission prices two conflicting accepted openings as a log-local collision and proves sharpness, a different conclusion on the same check surface."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Salted/Extract.lean",
+      "relationship": "Pinned upstream extract_binding recovers one accepted opening on a collision-free table. It never connects conflicting openings to a collision inside the prescribed logs and never proves the realization converse proved here."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Upstream SaltedMerkle.extract_binding recovers a single accepted opening when the table is collision-free, while VectorCommitment.positionBindingExperiment wins exactly on PartialVec.Conflict of two accepted openings. Restricting the table to the union of the two prescribed check logs turns the contrapositive into a log-local collision, and a leaf-encoding collision with distinct messages builds two conflicting accepted openings directly, giving the exact two-sided frontier.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision for the post-quantum-signatures track.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/VectorCommitment/PositionBinding.lean",
+        "relationship": "Defines PositionBindingAdversary, positionBindingExperiment and positionBindingAdvantage for the pinned scheme, proving only the unfolding lemma; no binding bound or collision extraction at advantage level.",
+        "title": "VCVio VectorCommitment.PositionBinding at the track pin"
+      },
+      {
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "priority_evidence": "Merged and credited on post-quantum-signatures research; duplicate search for positionBindingAdvantage and extract_binding returned no same-body record on 2026-12-24.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4003",
+        "relationship": "Credited VC completeness exact frontier excluding position binding; this submission fills the excluded binding and concrete Merkle cell.",
+        "title": "VCVio vector-commitment completeness exact frontier"
+      }
+    ]
+  },
+  "research_direction": "Exact position-binding collision frontier for pinned VCVio salted Merkle vector commitments in hash-based signatures",
+  "schema_version": 3,
+  "title": "Exact collision frontier for position binding of the pinned VCVio salted Merkle vector commitment: conflicting openings force a log-local collision, sharp"
+}
