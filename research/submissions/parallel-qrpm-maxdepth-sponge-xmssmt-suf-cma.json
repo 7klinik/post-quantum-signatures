@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Parallel-QRPM (MAXDEPTH) adaptive multi-stage d-layer single-permutation sponge XMSS^MT SUF-CMA security (formal)",
+  "claim": "Proves `XmssMt.result` (1 direct dependency `pr-3974-617fb44c3bb5-df116986d9e0`, 0 self-defs in statement, Policy v7 `semantics()` 23,960 B, `IntakeProbe` 3 PolyFun + 8 QuantumFoundations + 19 VCVio decls, `truncated: false`, `fallen: 0`, 6/6 kernels PASS) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`.\n\nEstablishes adaptive `(qs + 1)`-stage `d`-layer single-permutation truncated-rate sponge hypertree (`XMSS^MT`) SUF-CMA security on ONE shared bidirectional random permutation `φ ∈ Perm (X × C)` (`truncH eY φ tw x = (eY (φ (x, tw)).1).1`, `eY : X ≃ Y × Rest`, `2 <= |Y|`, `0 < w`, `0 < d`, `qs <= 2^(d*h)`) with zero `2^(d*h)` tree-count blowup:\n\n1. **Active-Tree Budget**: Only the `tTot = ∑_{j < d} nA(j)` trees touched across the `qs` signing queries are active, with `tTot <= d * (qs + 1)` (independent of `2^(d*h)`), giving total active sponge DAG nodes `M = tTot * (2^h * (L * w + 1) + (2^h - 1))` and tweak embedding `τ : Fin M ↪ C`.\n2. **Adaptive `(qs + 1)`-Stage SUF-CMA Bound**: For any incomparable chain-length encoding `ec : Y -> Fin L -> Fin (w + 1)` (`m1 ≠ m2 -> ∃ c, ec m2 c < ec m1 c`), any adaptive `(qs + 1)`-stage bidirectional parallel-QRPM adversary `(sg, fn)` with per-stage `(ds i, Qs i)` and final `(df, Qf)` depth/width bounds, total effective depth `d' = (∑ i, ds i) + df + d * (L * w + 1 + h)` and width `Q' = (∑ i, Qs i) + Qf + d * (L * w + 1 + h)` (accounting for deterministic verification post-processing), and any initial quantum state `ρ`:\n`Avg_{φ, sk} Pr[htVerify(φ, idx*, m*, sig*) = pkRoot ∧ (idx* < qs -> hist(idx*) ≠ some (m*, sig*))] <= (M.choose 3 / |Y|^2 + 4/|Y| + 16*d'*Q'*(1/|Y| + 2/|C|)) + (tTot * 2^h * L * w) * (8/|Y| + 4*w^2*M/|C| + 16*(w^2 + 2)*d'*Q'*(1/|Y| + 1/|C|))`.",
+  "novelty": "First machine-checked end-to-end adaptive `(qs + 1)`-stage `d`-layer single-permutation bidirectional parallel-QRPM (`MAXDEPTH`, queries to both `φ` and `φ⁻¹`) SUF-CMA security proof for truncated-rate sponge `XMSS^MT` hypertrees on ONE shared random permutation with active-tree accounting `tTot <= d * (qs + 1)` (avoiding `2^(d*h)` blowup).\n\nChecked 2026-12-23 against `MuncleUscles/post-quantum-signatures`: #3974 (`pr-3974-617fb44c3bb5-df116986d9e0`, merged) established the general single-permutation sponge DAG 2nd-preimage master theorem, chain-prefix involutive swap hybrid, and zero-`M`-loss conditioned-DAG preimage base without instantiating a multi-layer hypertree signature scheme; #3559 (merged) proved single-tree QRPM sponge WOTS+C/Merkle only; #3891/#3927 (merged) and #3125/#3414 (merged) treat random-function QROM without `φ⁻¹`; #3908 (merged) treats FORS+C/PORS+FP grinding ITSR. Key new proof steps: (i) active-tree flat DAG indexing `tTot <= d * (qs + 1)` with exact WOTS+/PK/Merkle node decoding; (ii) deterministic quantum verification post-processing `wrapDetPost` + `htVerifyPost` charging `d * (L * w + 1 + h)` extra queries to extract the full verification trace `HtVTrace` without altering leaf distributions; (iii) top-down `d`-layer hypertree divergence partition (`ht_topdown_divergence_pure`) splitting every fresh valid forgery into either an active sponge DAG 2nd-preimage (Event 1) or a layer-`j` WOTS+ chain-break at an active site `(j0, t0, l0, c0, r0)` (Event 2); (iv) Event 1 reduction to #3974's sponge DAG 2nd-preimage theorem; and (v) Event 2 hybrid-chain telescoping across `r0 + 1 <= w` steps applying #3974's chain-prefix involutive swap hybrid (`P.result.2.1`) and zero-`M`-loss conditioned-DAG preimage base (`generic_sponge_chain_base_le`).",
+  "research_direction": "Single-permutation bidirectional parallel-QRPM (MAXDEPTH) multi-layer sponge hypertree (XMSS^MT) adaptive SUF-CMA security",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Comp.Hybrid`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`): quantum runtime, O2H/hybrid infrastructure, and total query bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #3974, #3927, #3891, #3908, #3559, #3125, #3414",
+      "relationship": "#3974 (`pr-3974-617fb44c3bb5-df116986d9e0`, imported directly) provides the sponge DAG 2nd-preimage master theorem, chain-prefix involutive swap hybrid, and zero-M-loss conditioned-DAG preimage base. #3559 covers single-tree QRPM sponge WOTS+C/Merkle; #3891/#3927/#3125/#3414 work in random-function QROM; #3908 covers FORS+C/PORS+FP ITSR. Here we lift #3974 to full adaptive (qs + 1)-stage d-layer XMSS^MT hypertree SUF-CMA with active-tree budget tTot <= d * (qs + 1)."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/346",
+      "relationship": "Hülsing-Kudinov multi-target tweaked hypertree/WOTS+ chain-hybrid reduction methodology, formalized here in the single-permutation bidirectional parallel-QRPM (MAXDEPTH) sponge model."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hülsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Multi-target tweaked hypertree and WOTS+ chain-hybrid reduction methodology lifted here to adaptive (qs + 1)-stage d-layer single-permutation bidirectional parallel-QRPM sponge XMSS^MT SUF-CMA.",
+        "priority_evidence": "IACR ePrint 2022/346."
+      }
+    ],
+    "discovery_basis": "Follow-up brick directly building on merged #3974 (`pr-3974-617fb44c3bb5-df116986d9e0`): survey of merged and open records on `MuncleUscles/post-quantum-signatures` found no formal single-permutation bidirectional parallel-QRPM (MAXDEPTH) multi-layer sponge XMSS^MT SUF-CMA theorem."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrpm-maxdepth-sponge-xmssmt-suf-cma.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrpm-maxdepth-sponge-xmssmt-suf-cma.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`, direct dep `pr-3974-617fb44c3bb5-df116986d9e0`). Local: `lean --trust=0 -DwarningAsError=true` (19.1s), axioms `['Classical.choice', 'Quot.sound', 'propext']`, `proof_body_uses` `['pr-3974-617fb44c3bb5-df116986d9e0']`, `leanexport` 277.58 MB / 5,440,487 lines, `bundle_hash` `ea19cfbd8281c0434935366f783e4366307d3e44b644dbc9dc88ab4fb428ec42`, `statement_hash` `2c5b056886bdc5e4abc151b7d4fc464d7ca8b3ccc96d2749123c375fba58d248`, `IntakeProbe` `VCVio: 19, QuantumFoundations: 8, PolyFun: 3, truncated: false, fallen: 0`, kernels (271.3s total): `leanchecker` 49.58s, `leanchecker-paranoid` 58.47s, `lean4lean` 61.70s, `nanoda_bin` 15.40s, `con-leche` 38.98s, `con-ron` 47.19s."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3974-617fb44c3bb5-df116986d9e0",
+      "use": "Applies `B_1683686b...P.result.2.1` (sponge chain-prefix involutive swap hybrid, wrapped via `brick_chain_step` and passed into `xmssmt_suf_cma_bound` -> `ht_event2_bound` -> `ht_event2_tuple_bound` -> `ht_event2_step`) at every hybrid chain step `s < r0 + 1`, and reuses #3974's sponge DAG 2nd-preimage (`generic_sponge_dag_second_preimage_le`) and zero-`M`-loss conditioned-DAG preimage base (`generic_sponge_chain_base_le`) lemmas for Event 1 and Event 2 base cases.",
+      "importance": "Essential foundation: supplies the bidirectional parallel-QRPM sponge DAG second-preimage master bound, involutive chain-prefix swap hybrid, and zero-M-loss conditioned-DAG preimage base on which this adaptive d-layer XMSS^MT SUF-CMA reduction is built."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `XmssMt.result` importing `pr-3974-617fb44c3bb5-df116986d9e0` and ran the Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models the ideal single-block truncated-rate tweaked sponge `x -> (eY (φ (x, tw)).1).1` over one uniform random permutation `φ ∈ Perm (X × C)` on finite `[AddCommGroup]` rate `X` and capacity `C` with an injective tweak map `τ : Fin M ↪ C` over active DAG nodes (without multi-block absorb/squeeze chaining or concrete Keccak/Poseidon instantiation). The security bound is non-tight in the Event 2 union-bound factor `tTot * 2^h * L * w` and per-step quadratic chain-length factor `w^2` from telescoping `r0 + 1 <= w` O2H-style `sqrt(...)` hybrid steps, and models stateful index-ordered `XMSS^MT` signing (`0, ..., qs - 1`) without a stateless FORS/PORS bottom layer (SPHINCS+)."
+}
