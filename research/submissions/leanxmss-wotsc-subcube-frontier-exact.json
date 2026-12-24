@@ -1,0 +1,66 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact subcube frontier of pinned leanXMSS WOTS+C acceptance: accept rigid at dimension 0, reject flat to dimension 44 (formal)",
+  "research_direction": "Pinned leanXMSS WOTS+C acceptance (64 chains, digits [0,3], target 133): verdict-constant subcubes and their free-dimension spectra.",
+  "claim": "A subcube fixes every chain outside a free set F to a base word x and lets F range over all digits. For every length v, digit cap c and target S, the attained digit sums on the subcube are exactly the interval [s, s+c|F|] with s the fixed sum outside F (every intermediate sum is attained). Hence, for c>=1, the subcube is accept-constant iff F is empty and x itself sums to S, and it is reject-constant iff S<s or s+c|F|<S. At the pinned leanXMSS parameters (LeanXmss.Encoding, HashSig.digitSum, targetSum 133): accept-constant subcubes exist in free dimension r iff r=0, while reject-constant subcubes exist iff r<=44. The extremal 44-dimensional reject subcubes are classified exactly: the 20 fixed chains must all carry digit 0 (attained interval [0,132], one below target; the overshoot branch is impossible since 20 fixed chains sum to at most 60). Acceptance is subcube-rigid; rejection has 44-dimensional flat regions pressed against the target from below.",
+  "novelty": "Measured 2026-12-24 over all 1375 submission files on the research branch (head a89ec0b) and 200 open PR titles: 'subcube' has 0 mentions in both, and the slug is free. Nearest neighbours measure different objects: the credited digit certificate-complexity dichotomy asks which displayed chain subsets certify the verdict at one word (decisive-chain criterion), not the free-dimension spectrum of verdict-constant regions or the extremal-region classification; influence, vertex-boundary and block-sensitivity laws count verdict flips under coordinate changes; layer covering-radius entries measure Hamming distance to the acceptance layer; the open restriction law (#3874) counts completions of a fixed prefix. The interval characterization of attained sums, the accept spectrum {0}, the reject spectrum r<=44 and the unique extremal form (20 chains pinned to zero) are new.",
+  "limitations": "Subcubes are axis-aligned regions (free chains range over the full digit alphabet, fixed chains are pinned); no statement about non-axis-aligned flat regions, decision-tree depth, randomized query complexity, digest preimages, or signature security is claimed. The general accept classification assumes digit cap c>=1 (at c=0 every word is the zero word). Local verification is stub-partial against a faithful same-name anchor (chainLength=2^2, WinternitzDigit, digitSum, chainCount=64, ChainIndex, Encoding, targetSum=133); the hosted verifier compiles against the real Statement.LeanXmss. The root names only pinned upstream constants, canonical pp.all rendering about 12 KB in the stub replica, far below the 32768 limit.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-digit-certificate-complexity-dichotomy.json",
+      "relationship": "Credited nearest neighbour: which displayed chain subsets certify the digit-sum verdict at a word, via a decisive-chain criterion; accepting encodings need all 64 chains. Displayed-coordinate certification at a point, not verdict-constant subcube regions, their dimension spectra, or extremal classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-exact-influence-law.json",
+      "relationship": "Credited: single-coordinate influence of the acceptance verdict. Counts flipping coordinates at a word; no flat-region dimension spectrum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-exact-vertex-boundary-law.json",
+      "relationship": "Credited: vertex boundary of the acceptance layer. Neighbour counts across the layer boundary, not subcubes contained in either verdict region."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-block-sensitivity-ceiling-spectrum.json",
+      "relationship": "Credited: block-sensitivity ceiling spectrum of the verdict. Disjoint flipping blocks at a word, not axis-aligned verdict-constant regions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/wots-c-layer-covering-radius.json",
+      "relationship": "Credited: Hamming covering radius of the acceptance layer. Distance from arbitrary words to the layer, not dimensions of regions avoiding or contained in it."
+    },
+    {
+      "reference": "https://doi.org/10.1007/978-3-642-11486-1_2",
+      "relationship": "Wegener, The Complexity of Boolean Functions (Wiley, 1987): subcubes and verdict-constant regions as a complexity measure. The measure transported here to the WOTS+C acceptance verdict; no leanXMSS content."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "On 2026-12-24, after the convolution splitting law (#4226) was final-rejected on merit/novelty, candidate measures were screened against all 1375 research-branch submissions at head a89ec0b and 200 open PR titles: subcube had 0 mentions everywhere, while certificate complexity, influence, boundary, block sensitivity and covering radius were credited neighbours and restriction was open (#3874). The frontier was derived from interval attainability of free-chain sums: attained sums form [s, s+c|F|] with no gaps, giving both classifications; at target 133 the reject dimension cap 44 comes from 3*44=132<133<=3*45 with fixed sum at most 3*(64-r), and extremality forces fixed sum 0.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/tree/research/research/submissions",
+        "title": "post-quantum-signatures credited submissions",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "relationship": "Coverage screen over 1375 submissions for subcube and neighbouring measures.",
+        "priority_evidence": "Research branch head a89ec0b on 2026-12-24."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-wotsc-subcube-frontier-exact.json",
+    "reproduce": "Run pnp check research/submissions/leanxmss-wotsc-subcube-frontier-exact.json with the pinned tools (clientCommit da044c0). Contribution.result is proved over Statement.LeanXmss plus specific Mathlib modules (no sorry, no native_decide, no Fintype.card of a subtype, no classical choice in the counting path); the root names only pinned upstream constants, canonical stub replica about 12 KB <= 32768. Locally verified 2026-12-24 stub-partial against a faithful same-name anchor (chainLength=2^2, WinternitzDigit, digitSum, chainCount=64, ChainIndex, Encoding, targetSum=133): lake env lean --trust=0 -DwarningAsError=true, EXIT=0, axioms propext, Classical.choice, Quot.sound, no sorryAx. Hosted verifier compiles the real Statement.LeanXmss."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate selection, coverage checks, proof and submission draft by Muse Spark (Meta AI) via Muse, directed by the account owner.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xC39caEf59a3038dfe2Fd9FC28f0E36CE170C4da8"
+  }
+}
