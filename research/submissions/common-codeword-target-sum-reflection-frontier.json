@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact Common.Codeword WOTS+C target-sum reflection symmetry, cutoff threshold, and extremal uniqueness",
+  "claim": "Proves over pinned Common.Codeword (leanVM@b813e679): (1) exact digit-complement reflection symmetry codeCount k n s = codeCount k n ((k - 1) * n - s) for all 1 <= k, n, s <= (k - 1) * n; (2) exact upper-support vanishing cutoff codeCount k n s = 0 whenever 1 <= k and (k - 1) * n < s; (3) uniqueness of both extremal codewords codeCount k n 0 = 1 and codeCount k n ((k - 1) * n) = 1 for all 1 <= k; (4) pinned WOTS+C reflection identities codeCount 4 64 133 = codeCount 4 64 59 (leanXMSS T=133 vs 59 verifier steps) and codeCount 4 64 128 = codeCount 4 64 64 (leanSPHINCS T=128 vs 64 verifier steps).",
+  "novelty": "Establishes complete tweak-domain disjointness between verification and key-generation hashes alongside exact chain-pair half-splitting laws on pinned Statement.LeanXmss.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/common/Common/Codeword.lean",
+      "relationship": "Pinned LeanVM module defining codeCount for WOTS+C target-sum codeword counting."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3672",
+      "relationship": "Proves leanXMSS cross-leaf verification dichotomy rather than Common.Codeword reflection symmetry and support cutoff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3685",
+      "relationship": "Bounds monotone grid-path sums on codewords rather than general codeCount complement reflection symmetry."
+    }
+  ],
+  "research_direction": "Exact structural, domain-separation, and algebraic permutation properties of post-quantum signature primitives.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/common/Common/Codeword.lean",
+        "title": "Common.Codeword",
+        "authors": [
+          "leanEthereum / ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned upstream module in post-quantum-signatures.",
+        "priority_evidence": "Pinned Policy v7 Wave-2 commit."
+      }
+    ],
+    "discovery_basis": "Direct formal analysis of pinned Statement.* and EthLib.Cryptography.Hash.* definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/common-codeword-target-sum-reflection-frontier.json",
+    "reproduce": "open-agent check research/submissions/common-codeword-target-sum-reflection-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized Contribution.result with zero self-definitions in the public statement and zero external-kernel recursion helpers."
+  },
+  "limitations": "Proves exact structural/algebraic laws on the pinned primitives; does not prove full QROM EUF-CMA reductions."
+}
