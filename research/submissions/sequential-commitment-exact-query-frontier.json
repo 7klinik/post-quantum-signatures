@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact total-query frontier for sequential Merkle commitment phases: rounds * q is the least uniform budget (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio sequential multi-extractability layer (import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.SequentialBound; dependencies []) the exact total-query frontier of SequentialCommitter.runFromEmpty, the adaptive sequence of Merkle commitment phases sharing one random-oracle log. For every per-phase budget q and phase count rounds, two facts hold together. First, for every configuration-tag, query, address and response type, every SequentialCommitter and every Configuration, if every phase commit round state is IsTotalQueryBound q then the whole runFromEmpty config rounds is IsTotalQueryBound (rounds * q). Second, this product is best possible uniformly: there is a concrete committer and configuration whose every phase is IsTotalQueryBound q and whose runFromEmpty config rounds is IsTotalQueryBound n if and only if rounds * q <= n, so no smaller total budget bounds all q-per-phase committers, at any q and rounds including the degenerate cases. The lower bound is proved by two sequencing lemmas showing query lower bounds add under bind, applied phase by phase through the query-logging wrapper, which is resource-transparent. The signature 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) and FORS predicate are those of the underlying hash-based instantiation and unchanged; this pins the exact adversarial query budget consumed by sequential commitment phases in the multi-extractability game.",
+  "novelty": "No credited, locally merged or open/closed submission was found on the pinned VCVio sequential-committer surface (searched 2026-12-24: local research submissions and artifacts, and GitHub PR search, all zero for SequentialCommitter, runCommitments and commitmentQueryBudget). Upstream proves only the upper schedule bound runCommitments_isTotalQueryBound_schedule and evaluates the constant schedule commitmentQueryBudget_const = rounds * phaseBudget; it never shows the product is attained or that any smaller uniform total budget fails. This result closes that gap with an exact if-and-only-if frontier: a concrete committer spending exactly q queries per phase forces the full rounds * q, via new lower-bound sequencing lemmas for IsTotalQueryBound. Neighbouring surfaces were checked and avoided: the half-preimage saturation frontier (#3141), salted-Merkle check budget (#3406) and opening-support frontier (#3245) are occupied, as are the GPV guessing-probability floor (#3968) and BGLS aggregate frontier (#3936).",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 CryptoFoundations/MerkleTree/MultiExtractability/SequentialBound runCommitments_isTotalQueryBound_schedule, commitmentQueryBudget_const; Sequential SequentialCommitter.runFromEmpty (pinned upstream)",
+      "relationship": "Upstream gives the sufficient schedule bound and the constant-schedule product value, but no attainment, no lower bound and no least-budget characterization, which is the new step here."
+    },
+    {
+      "reference": "post-quantum-signatures multi-extractability-verifier-exact-query-frontier (own queued PR #4201): claimsQueryCount is the least total-query bound of verifyOpeningClaims",
+      "relationship": "That result extremizes the honest verifier's query count over a static claim list. This is the adversarial sequential commitment runner: adaptive phases threaded through private state and extractor checkpoints, a different pinned object, quantity and conclusion."
+    },
+    {
+      "reference": "post-quantum-signatures multi-checkpoint-error-numerator-exact-closed-form (own queued PR #4281) and merkle-labelled-path-tree-log-maximum-frontier (own credited PR #3978)",
+      "relationship": "Nearest own neighbours evaluate the multi-checkpoint error numerator and extremize a labelled-path query log. Neither touches the sequential committer's total query budget or its sharpness."
+    }
+  ],
+  "research_direction": "Exact adversarial query budget for sequential Merkle multi-extractability in hash-based signatures.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-24: local pq-signatures research submissions/artifacts and GitHub PR search (open and closed) all zero for SequentialCommitter, runCommitments, commitmentQueryBudget, LateOpeningFailure, StableAt; occupied neighbours avoided: half-preimage saturation #3141, salted check budget #3406, salted opening-support #3245, GPV guessing floor #3968, BGLS aggregate #3936/#4386, HashForest #3054/#3267, SeededFork #4163, OrderedResolver #3140. Near neighbours cleared: multi-extractability-verifier-exact-query-frontier (#4201), multi-checkpoint-error-numerator-exact-closed-form (#4281), merkle-labelled-path-tree-log-maximum-frontier (#3978 credited), merkle-batch-cache-certificate-exact-frontier (#4197 merit-rejected, different mechanism). Dead families avoided: FS-abort, Fischlin, CoordinateFork, withPost, aggregate, counted, sync, HashChain, Wire, hazard, incomparable, DV WOTS+C, Transcript, textbook/upgrade/census/readout."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sequential-commitment-exact-query-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sequential-commitment-exact-query-frontier.json --lean; locally the assembled source compiles under Lean 4.36.0 with --trust=0 against pinned VCVio@de1c84d6 and #print axioms Contribution.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the pinned VCVio sequential-committer surface as unmined, observed upstream proves only the sufficient schedule bound with no sharpness, formulated the exact rounds * q frontier with a concrete extremal committer, and proved it by query lower-bound sequencing lemmas through the resource-transparent query-logging wrapper."
+  },
+  "limitations": "Exact total-query accounting for the pinned abstract sequential commitment runner: it does not by itself bound extraction-failure probability, instantiate a concrete hash function or SPHINCS/XMSS parameter set, or give byte/gas floors or a FORS predicate. It sharpens the query-budget input to the upstream sequential and strong multi-extractability bounds; converting it into a probability bound still uses those upstream theorems."
+}
