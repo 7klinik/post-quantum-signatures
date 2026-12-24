@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio query-bound exact frontier: predicate/budget implication iff containment plus budget order",
+  "claim": "For pinned VCVio OracleComp.IsQueryBoundP with inhabited answer types, a predicate-targeted query bound implies another for every oracle computation iff the second predicate is pointwise contained in the first and, when the second is inhabited, its budget is at least the first budget; both conditions are sharp via repeated-query computations. Separately, a branching computation has disjunction budget 1 and each disjunct budget 1, yet no split of budget 1 between the disjuncts exists, so disjunction budgets do not decompose over answer branches.",
+  "novelty": "Upstream gives one-way transfers only: IsQueryBoundP.of_imp (predicate antitonicity), IsQueryBoundP.mono (budget monotonicity) and IsQueryBoundP.or (disjunction budgets add). This card proves the exact converse frontier for transfers between ROM hash/signing query budgets: containment and budget order are also necessary, with repeated-query sharpness witnesses, and the additive disjunction law is shown non-decomposable over branching computations, where different answer branches spend the same budget on different disjuncts.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 OracleComp/QueryTracking/QueryBound/Basic.lean: IsQueryBoundP.of_imp, IsQueryBoundP.mono, IsQueryBoundP.or, isQueryBoundP_query_bind_iff",
+      "relationship": "Upstream one-way transfer lemmas and the query-bind unfolding. This card classifies exactly when a transfer holds for all computations (iff, with sharpness witnesses) and shows the disjunction budget cannot in general be split back over branches; neither direction is stated upstream."
+    },
+    {
+      "reference": "post-quantum-signatures closed PR 3957: pinned VCVio mapLens query-accounting frontier (total, predicate and all-queries bounds preserved iff lens surjective)",
+      "relationship": "That card transports bounds along a lens relabelling of one fixed program. This card fixes the program class and classifies implication between two predicates/budgets on the same spec, plus disjunction non-decomposition; no lens or relabelling is involved."
+    },
+    {
+      "reference": "post-quantum-signatures closed PRs 3162/3703: whole-experiment ROM work bounds and sharpness for signatures",
+      "relationship": "Those cards bound total hash/signing work of the signature experiment. This card is the predicate/budget transfer classification for IsQueryBoundP itself, the qH/qS budget currency those bounds are stated in, not an experiment work bound."
+    },
+    {
+      "reference": "post-quantum-signatures closed PR 3862: exact frontier of pinned VCVio weighted query cap (refusal iff budget exceeded)",
+      "relationship": "That card classifies refusal of a weighted cap handler. This card classifies implication and splitting of predicate-targeted count budgets; no handler, weights or refusal semantics appear."
+    }
+  ],
+  "research_direction": "ROM signature query budgets: exact transfer and splitting frontier for pinned IsQueryBoundP",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-way search 2026-12-24: GitHub open+closed PR search (query_bound_predicate_budget_implication_frontier 0, IsQueryBoundP predicate implication 0, IsQueryBoundP disjunction budget split 0; IsQueryBoundP 8 hits with adjacent mapLens PR 3957 and ROM-work PRs 3162/3703 distinguished), credited research-branch slugs (query-bound/querybound/query_bound 0), bricks index https://ethpq.org/bricks.json generated 2026-12-23T19:35Z (query_bound_predicate 0; IsQueryBoundP matches are hypothesis uses and the mapLens card, no implication classification). Pinned definitions read from VCVio@de1c84d6 OracleComp/QueryTracking/QueryBound/Basic.lean, OracleComp/OracleSpec.lean and OracleComp/OracleQuery.lean; import VCVio.OracleComp.QueryTracking.QueryBound.Basic verified present in the pinned VCVio.lean root import list via scripts/gh.py. Online .open-math config re-read 2026-12-24: protocol da044c0, policy v7, VCVio pin de1c84d6 unchanged."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/query-bound-predicate-budget-implication-frontier.json",
+    "reproduce": "Lean 4.36, imports [VCVio.OracleComp.QueryTracking.QueryBound.Basic] (present in pinned VCVio.lean root imports), no import lines in source. Theorem Contribution.query_bound_predicate_budget_implication_frontier; local replica with pinned IsQueryBoundP query-bind semantics compiles under lean --trust=0 exit 0, axioms [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x69d3f440CA63A7fbf33dE925b9eF38C442329F12",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Authored the proof, exact predicate/budget implication frontier statement, and submission record with AI assistance."
+  },
+  "limitations": "The implication classification assumes inhabited answer types, as for ROM hash/signing oracles; with empty answer types a query continuation is unchecked and the frontier changes. It classifies transfers valid for every computation, not bounds for one fixed adversary, and the disjunction example is a single branching computation showing non-decomposition in general, not a characterization of when a split exists."
+}
