@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact SM-DT-UD advantage frontier: pointwise response-law equality forces 0, marginal does not (seed reveal 1/2, top 1) (formal)",
+  "claim": "Stated over the pinned VCVio declarations TweakableHash.SM_DT_UD_Advantage and SM_DT_UD_response (the SM-DT undetectability game for the tweakable hash abstraction that SLH-DSA/SPHINCS+ F, H and T_l instantiate), standalone (empty collection), one target. Contribution.sm_dt_ud_seed_reveal_separation_exact_frontier proves: (1) for every SM-DT-UD problem, if the real and ideal response laws agree pointwise at every public seed and tweak, then every adversary has advantage exactly 0; (2) this cannot be weakened to seed-averaged (marginal) equality: at Bool tweaks/messages/digests with uniform input and output distributions, the hash that echoes its public seed has marginal response law exactly uniform at every tweak, yet an adversary comparing the challenge response with the revealed seed attains advantage exactly 1/2; (3) the frontier top is attained: a constant-true hash against pure-false ideal outputs admits an adversary with advantage exactly 1. The proof shows the two worlds' oracles are the same term under pointwise equality, and evaluates the one-query adversary's real and ideal success probabilities exactly (1 vs 1/2, and 1 vs 0).",
+  "novelty": "Upstream SMDTUD defines the undetectability game, both worlds, the response law and the advantage, and proves only per-query oracle run lemmas (fresh/refused/two-query/collection); no advantage value, sufficiency condition, or separation appears. Here the exact frontier is computed: pointwise-in-seed response-law equality is sufficient for advantage 0 against all adversaries, seed-averaged equality is not (the seed-echoing hash is marginally uniform yet distinguishable with advantage exactly 1/2 once the seed is revealed), and advantage 1 is attained. This isolates the seed reveal after the challenge phase as the exact mechanism that breaks marginal undetectability.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio HardnessAssumptions/TweakableHash/SMDTUD.lean (game, worlds, response law, advantage, oracle run lemmas).",
+      "relationship": "Upstream defines the experiment and per-query oracle behaviour only. Here whole-game advantages are evaluated exactly and the pointwise-vs-marginal frontier is classified."
+    },
+    {
+      "reference": "Merged artifacts sm-dt-openpre-le-dspr-plus-3tcr-coupling and smdt-openpre-from-tcr-dspr-tight; in-flight sm-dt-pre-trivial-tcr-separation-exact-frontier (PR #4155) and sm-dt-dspr-advantage-dichotomy-exact-frontier (PR #4227).",
+      "relationship": "Those treat the PRE/TCR/DSPR notions. This is the distinct undetectability notion UD, whose two-world distinguishing advantage and seed-reveal correlation none of them evaluate."
+    },
+    {
+      "reference": "Closed PR #3086 (parallel-QROM SM-DT-TCR/PRE/UD trinity upper bound, unmerged) and merged hash-chain-undetectability-hybrid-w-minus-two-exact.",
+      "relationship": "#3086 bounds QROM advantage from above and was not merged; the hash-chain card is a WOTS-TW hybrid distance. Neither evaluates the classical SM_DT_UD_Advantage of any hash nor separates pointwise from marginal response-law equality."
+    }
+  ],
+  "research_direction": "SPHINCS+/SLH-DSA tweakable-hash security notions: exact SM-DT-UD advantage frontier and the role of the post-challenge seed reveal.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate duplicate search on post-quantum-signatures (2026-12-23): research-branch tree 2682 entries / 1278 artifacts (undetectability slugs: hash-chain hybrid, leanxmss preimage-undetectability, programming-oracle; sm-dt/smdt slugs 8 files, none UD advantage; this slug 0 hits); PR search SM_DT_UD 1 hit (#1739 leanXMSS reduction, closed), SM-DT-UD 4 hits incl. #3086 closed unmerged QROM bound and #1830 hash-chain hybrid, undetectability+advantage 4 hits, marginal+undetectability 0 hits; code search SM_DT_UD_Advantage 0 hits. Bricks contain no UD entry."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sm-dt-ud-seed-reveal-separation-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports ['VCVio.CryptoFoundations.HardnessAssumptions.TweakableHash.SMDTUD'] (pinned VCVio); root theorem Contribution.sm_dt_ud_seed_reveal_separation_exact_frontier. Verified locally 2026-12-23: lean --trust=0 exit 0; #print axioms reports exactly [propext, Classical.choice, Quot.sound]; pp.all statement 9,569 bytes."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after three-gate duplicate search, proved the exact SM-DT-UD seed-reveal separation frontier over the pinned VCVio tweakable-hash game, and prepared the formal bundle."
+  },
+  "limitations": "Attaining examples at Bool tweaks/messages/digests, standalone empty collection, one target; the attaining adversaries are information-theoretic one-query distinguishers, so this classifies the formal advantage notion rather than attacking SPHINCS+. Local lean --trust=0 verification passed (exit 0, axioms propext/Classical.choice/Quot.sound only)."
+}
