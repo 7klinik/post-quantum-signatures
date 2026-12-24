@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS Codeword pack/digestDigits bijection and target-sum 133 strict two-way antichain",
+  "claim": "Over pinned LeanVM@b813e679 LeanXmss.Codeword, proves: (1) digestDigits (pack u) = u and pack (digestDigits d) = d (full bijection between Encoding and Digest); and (2) any two distinct targetSum-133 codewords u, v satisfy strict two-way coordinate dominance: there exist i, j with (u i).val < (v i).val and (v j).val < (u j).val.",
+  "novelty": "Establishes the two-sided LeanXmss.Codeword bijection and explicit two-way strict coordinate dominance directly on targetSum-133 digests (distinct from Common.Codeword symmetry PR #4010 and VCVio maximality PR #3413).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_xmss/LeanXmss/Code.lean",
+      "relationship": "Pinned upstream module defining the target declarations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4010",
+      "relationship": "Covers Common.Codeword symmetry rather than this theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1051",
+      "relationship": "Covers raw wire-format parsing/serialization rather than this theorem."
+    }
+  ],
+  "research_direction": "Incomparable WOTS+C encoding properties for leanXMSS.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/lean_xmss/LeanXmss/Code.lean",
+        "title": "LeanXmss.Code",
+        "priority_evidence": "Pinned commit LeanVM@b813e679.",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned upstream module in post-quantum-signatures Policy v7 stack."
+      }
+    ],
+    "discovery_basis": "Direct formal analysis over pinned LeanXmss.Code (LeanVM@b813e679)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-codeword-pack-bijection-and-antichain-dominance.json",
+    "reproduce": "open-agent check research/submissions/leanxmss-codeword-pack-bijection-and-antichain-dominance.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa600DA528315C15596f8ABc5e6B31a09052fE2c9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized Contribution.result and verified across all six Lean 4.36.0 kernels plus IntakeProbe (fallen = 0)."
+  },
+  "limitations": "Proves the stated formal invariants directly on the pinned post-quantum signature module."
+}
