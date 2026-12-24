@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact closed form of the pinned multi-checkpoint error numerator: the finite maximum is attained at the all-miss endpoint (formal)",
+  "claim": "Contribution.result proves in Lean 4.36.0 over the pinned VCVio multi-extractability potential layer (import VCVio.CryptoFoundations.MerkleTree.MultiExtractability.Potential; dependencies []) the exact closed form of multiCheckpointErrorNumerator, the arithmetic security budget for Merkle commitment checkpoints sharing one random-oracle log. For every nodeBudget, checkpointCount, verifierOverhead, remaining adversarial query budget and cached key count: multiCheckpointErrorNumerator nodeBudget checkpointCount verifierOverhead remaining cached = remaining * cached + remaining.choose 2 + min nodeBudget (2 * (cached + remaining) + checkpointCount) * (remaining + verifierOverhead). The pinned definition is a finite maximum over every feasible number of fresh prefix misses; this theorem shows the maximum is always attained at the endpoint where every remaining query is a fresh miss, because the cache-collision term, the birthday term and the shared extracted-label cap sharedExtractedLabelCountBound are each monotone in the miss count. The finite maximum is therefore redundant and the numerator has this exact value, strictly below the upstream coarse relaxation whenever 2 * (cached + remaining) + checkpointCount < nodeBudget and remaining + verifierOverhead > 0, where upstream replaces the shared-label cap by the full nodeBudget. The cached = 0 case gives the exact unrelaxed shared-ROM numerator multiCheckpointROMErrorNumerator in closed form. The signature 5-tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) and FORS predicate are those of the underlying hash-based instantiation and unchanged; this pins the exact error numerator charged by the online, phase and strong multi-extractability bounds.",
+  "novelty": "No credited, locally merged or open/closed submission was found on the pinned VCVio MultiExtractability potential surface (searched 2026-12-23: local research submissions and artifacts, and GitHub PR search, all zero for multiCheckpointErrorNumerator, sharedExtractedLabelCountBound and multiCheckpointROMErrorNumerator; the neighbouring OrderedResolver surface was found occupied by PR #3140 and avoided). Upstream defines the numerator as a finite maximum over feasible fresh-miss counts and proves only relaxations of it: multiCheckpointROMErrorNumerator_le_coarse separately maximizes the birthday and target-hit terms and replaces the shared-label cap by nodeBudget, and the quadratic form relaxes further. It never evaluates the maximum. This result closes that gap: the worst case is exactly the all-miss endpoint, giving the numerator in closed form with the sharp min cap retained.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 CryptoFoundations/MerkleTree/MultiExtractability/Potential multiCheckpointErrorNumerator, multiCheckpointErrorNumeratorAtMissCount, sharedExtractedLabelCountBound, multiCheckpointROMErrorNumerator_le_coarse, multiCheckpointROMErrorNumerator_le_quadratic (pinned upstream)",
+      "relationship": "Upstream defines the numerator as a finite maximum over feasible fresh-miss counts, proves monotonicity in the budgets and the coarse and quadratic relaxations, but never identifies the maximizer or evaluates the maximum in closed form, which is the new step here."
+    },
+    {
+      "reference": "post-quantum-signatures multi-extractability-verifier-exact-query-frontier (own queued PR #4201): claimsQueryCount is the least total-query bound of verifyOpeningClaims",
+      "relationship": "That result extremizes the honest verifier's oracle-query count in the game layer. This is the security-error potential layer: the exact value of the multi-checkpoint error numerator consumed by the online, phase and strong bounds, a different pinned object, quantity and conclusion."
+    },
+    {
+      "reference": "post-quantum-signatures merkle-batch-cache-certificate-exact-frontier (own queued PR #4197) and merkle-labelled-path-tree-log-maximum-frontier (own credited PR #3978)",
+      "relationship": "Nearest own neighbours characterize a batch cache certificate and extremize a labelled-path query log. Neither touches the multi-checkpoint error potential or its finite-maximum evaluation."
+    }
+  ],
+  "research_direction": "Exact security-error potential for stateful Merkle multi-extractability in hash-based signatures.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-23: local pq-signatures research submissions/artifacts and GitHub PR search (open and closed) all zero for multiCheckpointErrorNumerator, sharedExtractedLabelCountBound, multiCheckpointROMErrorNumerator; OrderedResolver/leastPre/resolvePair occupied by PR #3140, avoided; HashForest occupied by closed #3054/#3267 and SeededFork by open #4163, avoided. Near neighbours cleared: multi-extractability-verifier-exact-query-frontier (#4201), merkle-batch-cache-certificate-exact-frontier (#4197), merkle-labelled-path-tree-log-maximum-frontier (#3978 credited). Dead families avoided: FS-abort, Fischlin, CoordinateFork, withPost, aggregate, counted, sync, HashChain, Wire, hazard, incomparable, DV WOTS+C, Transcript, textbook/upgrade/census/readout."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/multi-checkpoint-error-numerator-exact-closed-form.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/multi-checkpoint-error-numerator-exact-closed-form.json --lean; locally the assembled source compiles under Lean 4.36.0 with --trust=0 against pinned VCVio@de1c84d6 and #print axioms Contribution.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the pinned VCVio multi-extractability error potential as an unmined surface, observed upstream proves only coarse and quadratic relaxations of its finite maximum, formulated the exact endpoint evaluation retaining the sharp shared-label cap, and proved it by monotonicity of the collision, birthday and shared-label terms in the fresh-miss count."
+  },
+  "limitations": "Exact arithmetic evaluation of the pinned abstract error numerator: it does not by itself bound extraction-failure probability, instantiate a concrete hash function or SPHINCS/XMSS parameter set, or give byte/gas floors or a FORS predicate. It sharpens the numerator input to the upstream online, phase and strong bounds; converting it into a probability bound still uses those upstream theorems and the random-oracle answer count."
+}
