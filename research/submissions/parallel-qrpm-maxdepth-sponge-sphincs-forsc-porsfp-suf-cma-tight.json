@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Parallel-QRPM (MAXDEPTH) single-permutation sponge SPHINCS+ (XMSS + FORS+C / PORS+FP) adaptive SUF-CMA bound and inverse-oracle floor (formal)",
+  "claim": "Proves `QrpmSphincs.result` (direct dependencies `pr-3974-617fb44c3bb5-df116986d9e0` and `pr-3908-8c38cd5fd1b2-898390c7c421`, 0 self-defs in statement, `baselineOnlyStatement: true`) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`.\n\nScheme: stateless 1-layer SPHINCS+ on ONE bidirectional random permutation `φ ∈ Perm (X × C)` with truncated-rate tweaked sponge `trH tw x = (eY (φ (x, tw)).1).1`: randomized grinding message hash `hQ (r, c, m)` (counter `c : Fin G`, predicate `Pg`) selects a leaf `idx < 2^h` and FORS digest; each leaf carries `T` few-time trees of height `a`, a WOTS+ key (`L` chains, length `w`) signs the FORS public key, and a height-`h` Merkle tree authenticates the WOTS+ public keys. All `M` sponge nodes get distinct tweaks `τ : Fin (M + 1) ↪ C`.\n\n1. **FORS+C SUF-CMA** (`K = T`, `FDig ≃ (Fin K -> Fin 2^a)`): for every adaptive `(s + 1)`-stage parallel-QRPM adversary (queries to `φ` and `φ⁻¹`, per-stage depth/width `(ds i, Qs i)`, final `(df, Qf)`), any `ρ`, averaged over `φ` and all secret keys, `Pr[fresh valid forgery] <= C(M,3)/|Y|^2 + 4/|Y| + 16·dq·(1/|Y| + 2/|C|) + 2^h·L·w·(8/|Y| + 4w^2 M/|C| + 16(w^2+2)·dq·(1/|Y| + 1/|C|)) + 2^h·T·2^a·(8/|Y| + 4M/|C| + 48·dq·(1/|Y| + 1/|C|)) + (sqrt((2 + dqs)·(|Pg|/|Extra|·targetCoverBound h a K s + s/(|X||C|)) + dqs/|C|) + Σ_i sqrt(8·d_i·Q_i·(1/|Rand| + |Msg|/(2^h 2^(aK)·|Pg|·|C|))))^2`, where `dq`, `dqs`, `d_i`, `Q_i` are explicit total depth/width terms including verification post-processing.\n2. **PORS+FP SUF-CMA** (`T = 1`, `K <= N_p <= 2^a`, digest `≃` strictly increasing `Fin K -> Fin N_p`): the same bound with `C(N_p, K)` in place of `2^(aK)` and the exact binomial inclusion-exclusion cover term `Σ_r C(s,r) 2^(-hr) (1 - 2^-h)^(s-r) Σ_j (-1)^j C(K,j) (C(N_p - j, K)/C(N_p, K))^r`.\n3. **Inverse-oracle floor**: for `G = s = 1`, trivial `Pg`, `|Extra| >= 2`, an explicit adversary (signing stage depth/width 0, final stage depth/width 2) wins, averaged over `φ`, with exact probability `(|Rand|·|Msg| - 1)/(|X|·|C| - 1)` for every secret key and signing randomness, so the `s/(|X||C|)` message-hash term cannot be dropped.",
+  "novelty": "First machine-checked SUF-CMA theorem for a complete stateless SPHINCS+-style scheme (message hash, FORS+C or PORS+FP, WOTS+, Merkle) in the single-permutation bidirectional parallel-QRPM (`MAXDEPTH`) sponge model.\n\nChecked 2026-12-24 against `MuncleUscles/post-quantum-signatures`: #3974 (merged) gives the sponge DAG 2nd-preimage theorem, chain-prefix swap hybrid and conditioned preimage base; #3908 (merged) gives adaptive FORS+C/PORS+FP grinding ITSR in the same model; neither composes a signature scheme with FORS. #4331 (open) treats d-layer XMSS^MT without a FORS/PORS layer; #4338 (open) treats 1-layer SPHINCS+ in AI-QROM with random functions, not permutations. New proof steps: (i) deterministic verification post-processing that extracts the full FORS + WOTS+ + Merkle verification trace at explicit extra depth/width; (ii) a four-way split of every fresh valid forgery into a sponge DAG 2nd-preimage, a WOTS+ chain break, a FORS leaf preimage, or a message-hash target-cover event; (iii) a conditioned lifting of #3908's grinding ITSR bound to the grinding-predicate message hash with per-stage `sqrt` hybrid terms; (iv) the exact 2-query inverse-oracle floor via a swap-counting identity on `Perm (X × C)`.",
+  "research_direction": "Single-permutation bidirectional parallel-QRPM (MAXDEPTH) sponge SPHINCS+ (FORS+C / PORS+FP) adaptive SUF-CMA security",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Comp.Hybrid`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`, `KeyedHash.Covering`): quantum runtime, hybrid infrastructure, total query bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #3974, #3908, #4331, #4338, #3559",
+      "relationship": "#3974 and #3908 (merged) are imported directly. #4331 (open) is d-layer XMSS^MT without FORS; #4338 (open) is AI-QROM 1-layer SPHINCS+ over random functions; #3559 (merged) is single-tree QRPM WOTS+C/Merkle. Here the two merged bricks are composed into a full stateless SPHINCS+ SUF-CMA bound with an exact inverse-oracle floor."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/346",
+      "relationship": "Hülsing-Kudinov tight SPHINCS+ proof structure (PRF-free hypertree + FORS + interleaved target subset resilience), formalized here in the single-permutation bidirectional parallel-QRPM sponge model."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hülsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "SPHINCS+ security decomposition into hypertree, WOTS+, FORS and ITSR events, lifted here to the single-permutation bidirectional parallel-QRPM sponge model.",
+        "priority_evidence": "IACR ePrint 2022/346."
+      }
+    ],
+    "discovery_basis": "Follow-up composing merged #3974 and #3908: survey of merged and open records on `MuncleUscles/post-quantum-signatures` found no formal parallel-QRPM sponge SPHINCS+ theorem with a FORS+C or PORS+FP layer."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrpm-maxdepth-sponge-sphincs-forsc-porsfp-suf-cma-tight.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrpm-maxdepth-sponge-sphincs-forsc-porsfp-suf-cma-tight.json --lean` (Policy v7, `lean4:4.36.0`, deps `pr-3974-617fb44c3bb5-df116986d9e0`, `pr-3908-8c38cd5fd1b2-898390c7c421`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `c8ce86b0a2034e0843ad27f861f4601289ee658bf58f936dc7737c12fba02e6b`, `statement_hash` `c5e755cac2fa1fcbae43afa5e64fed031f0b6b2bd54298a342c3cb8669b47886` (32,753 B), `leanexport` 322.33 MB / 5,991,025 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 54.54s, leanchecker-paranoid 64.42s, lean4lean 67.59s, nanoda_bin 17.77s, con-leche 44.9s, con-ron 55.77s."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3974-617fb44c3bb5-df116986d9e0",
+      "use": "Supplies the sponge DAG 2nd-preimage bound (Event 1), the chain-prefix involutive swap hybrid and the conditioned DAG preimage base used for the WOTS+ chain-break and FORS leaf-preimage events.",
+      "importance": "Essential foundation: every hash-node event of the SPHINCS+ forgery split reduces to #3974's single-permutation sponge DAG bounds."
+    },
+    {
+      "id": "pr-3908-8c38cd5fd1b2-898390c7c421",
+      "use": "Supplies the adaptive FORS+C / PORS+FP grinding ITSR bound (`targetCoverBound`, grinding swap involution) lifted here to the message-hash target-cover event under the grinding predicate.",
+      "importance": "Essential: gives the few-time-signature target-cover term for both the FORS+C and PORS+FP instantiations."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `QrpmSphincs.result` importing #3974 and #3908, and ran the Policy v7 export, audit_driver, IntakeProbe and all 6 kernel checks."
+  },
+  "limitations": "Models an ideal single-block truncated-rate tweaked sponge over one uniform random permutation `φ ∈ Perm (X × C)` with injective tweaks (no multi-block absorb/squeeze, no concrete Keccak/Poseidon). Only one hypertree layer (`d = 1`); the d-layer case is not composed here. The bound is not tight in the union-bound factors `2^h·L·w` and `2^h·T·2^a` and the `w^2` chain factor; the floor in conjunct 3 shows only the message-hash inverse-oracle term is necessary."
+}
