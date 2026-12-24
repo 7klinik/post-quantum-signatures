@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "At-least-one reused WOTS+C leaf allocation exact: water-level optimal, concentration worst (formal)",
+  "claim": "ALO.result prices query allocation for forging at least one reused WOTS+C leaf. Each leaf carries a nonempty exposure list of fractions in [0,1), one entry per equally likely signed-tuple outcome as in the credited exposure model; f_l(q) is the mean of (1-e)^q, the failure probability of q fresh uniform query codewords against that leaf, and the at-least-one success probability under allocation a over L leaves is 1 - prod_i f_{l_i}(a_i). Proved: f is positive, at most 1, antitone, log-convex (f(q+1)^2 <= f(q)f(q+2)), marginal success gains decrease, failure decays at most at the initial mean rate (f(1)^q <= f(q)), and exposure-range bounds (1-c)^q sandwich f(q). The exchange law f(a-1)f(b+1) <= f(a)f(b) for b+2<=a holds, strict when the exposure list is nonconstant, and f(a)f(b) <= f(a+b). For heterogeneous leaves a multiplicative water level is sufficient for optimality: if theta>0 with theta*f_i(a_i) <= f_i(a_i+1) for all i and f_i(a_i) <= theta*f_i(a_i-1) whenever a_i>0, every allocation of the same total budget has at-least-one success at most that of a. Hence for identical leaves every balanced allocation (entries s or s+1) is optimal, moving one query from a leaf at least two ahead to another strictly raises success when exposures are nonconstant, and at any heterogeneous optimum no single-query move improves the failure product. Concentration is worst: succ(sum a_i) <= at-least-one success of any spread of the same budget over identical leaves. Union bound at-least-one <= sum of per-leaf successes and reverse bound (sum succ)/(1+sum succ) <= at-least-one both hold, each per-leaf success is at most the at-least-one value, and success is monotone in the allocation. Pinned instances: balanced allocation is optimal over Sphincs.chainCount and over Sphincs.forsTreeCount identical reused leaves; the EthLib Merkle Position ancestor index of a FORS leaf is monotone in the leaf index.",
+  "novelty": "Credited #1273 is the expected-number objective (sum of per-leaf successes) for identical leaves; its limitations explicitly exclude the at-least-one probability and heterogeneous leaves. This record proves the product objective 1-prod f_i(a_i), which is the forgery success event itself: the log-convex exchange law, a multiplicative water-level optimality criterion for heterogeneous leaves, strict balancing improvement, the necessary no-improving-move condition, and concentration-is-worst. Credited #1299 is the single-leaf conditional hazard; #547 and #220 price single-leaf reuse forgery, not allocation across leaves. The closed heterogeneous water-level record treats the expected-number objective only. No credited, open or closed record states allocation optimality for the at-least-one event.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1273",
+      "relationship": "Strongest precedent: balanced allocation optimal for the expected number of forged leaves, identical leaves; limitations explicitly exclude the at-least-one probability and heterogeneous leaves, which this record proves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1299",
+      "relationship": "Single-leaf hazard law in the same exposure model; no allocation across leaves and no product objective."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/547",
+      "relationship": "Single reused leaf forgery optimum on the pinned verifier; does not allocate a query budget across leaves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/220",
+      "relationship": "Finite-query success probability for one reused leaf with exact layer sizes; no cross-leaf allocation law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4133",
+      "relationship": "Closed record: heterogeneous water level for the expected-number objective only; the at-least-one product objective and its multiplicative criterion are not stated."
+    }
+  ],
+  "research_direction": "Hash-based signatures: reused WOTS+C leaf forgery, exact query allocation for the at-least-one success event across leaves.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1273",
+        "title": "Exact balanced query allocation across identical reused WOTS+C leaves: spreading forgery queries is optimal (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Strongest precedent: balanced allocation optimal for the expected number of forged leaves, identical leaves; limitations explicitly exclude the at-least-one probability and heterogeneous leaves, which this record proves.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1299",
+        "title": "Exact conditional forgery hazard for a reused WOTS+C leaf: failed queries strictly lower the next-query success probability (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Single-leaf hazard law in the same exposure model; no allocation across leaves and no product objective.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/547",
+        "title": "leanXMSS leaf-index reuse: k signatures at one leaf forge on the pinned verifier, with exact ROM optimum 1-(1-U/2^128)^(q+1) and a matching attack (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Single reused leaf forgery optimum on the pinned verifier; does not allocate a query budget across leaves.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/220",
+        "title": "Exact finite-query WOTS+C forgery probability after random leaf reuse, with three verified layer sizes",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Finite-query success probability for one reused leaf with exact layer sizes; no cross-leaf allocation law.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Credited #1273 proves balanced allocation optimal for the expected number of forged reused leaves and states in its limitations that the probability of forging at least one leaf and heterogeneous leaves are not treated. That product objective is the actual forgery success event; its log-convex exchange law and multiplicative water-level criterion were unproved in credited, open and closed records."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/at-least-one-reused-leaf-allocation-exact.json",
+    "reproduce": "Compile the artifact with Lean 4.36.0 against the pinned EthLib stack (imports EthLib.Cryptography.Proofs.HashSignatures and EthLib.Cryptography.Merkle.Tree) and audit ALO.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt over the pinned upstream definitions. The expected-number allocation law and the single-leaf hazard law are the cited credited precedents; the at-least-one product objective, its log-convex exchange law, the multiplicative water-level optimality criterion, strict balancing improvement, the necessary condition at an optimum, concentration-is-worst and the union/reverse bounds are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Classical fresh uniform query codewords, independent leaves, exposure lists abstract the signed-tuple distribution as in the credited model; per-leaf exposure fractions are not recomputed for pinned parameter sets, and adaptive querying conditioned on failures, chain-preimage and digest-collision routes, and QROM queries are not treated. Balanced optimality is for identical leaves; heterogeneous optimality is given by the water-level sufficient criterion and the necessary single-move condition, not a closed-form allocation."
+}
