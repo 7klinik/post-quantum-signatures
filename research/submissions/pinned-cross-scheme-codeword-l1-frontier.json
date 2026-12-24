@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanSPHINCS/leanXMSS cross-codeword L1 frontier exact: distance 5..123, equality iff dominance resp. max digit 3 (formal)",
+  "claim": "Contribution.result is stated over the pinned leanVM@b813e679 objects (imports Statement.LeanSphincs and Statement.LeanXmss): x ranges over Sphincs.Encoding with Sphincs.TargetSum.Valid x (64 WOTS+C chains, digits 0..3, HashSig.digitSum x = Sphincs.targetSum = 128) and y over LeanXmss.Encoding with HashSig.digitSum y = LeanXmss.targetSum = 133, zero custom definitions in the root statement. Writing d for the L1 distance sum over the 64 chains of the absolute digit difference: (1) for every such pair, 5 <= d <= 123; (2) d = 5 iff y dominates x digitwise on every chain; (3) d = 123 iff on every chain max(x_i, y_i) = 3; (4) both bounds are attained, by x the all-2 word against y with five 3s and fifty-nine 2s at the bottom, and by an explicit extremal pair (22 chains (3,3), 21 chains (0,3), 19 chains (3,0), one chain (3,1), one chain (2,3)) at the top. So the two pinned codeword sets, priced 5 apart in digit sum, are exactly 5 apart at closest approach, with digitwise dominance the only closest pairs, and 123 apart at farthest, with a maximal digit on every chain the only farthest pairs.",
+  "novelty": "Duplication scan 2026-12-24 of MuncleUscles/post-quantum-signatures: the newest 600 PR titles (#3829-4427) were scanned by keyword. Codeword distance records are within one scheme: Lee distance for codeword pairs of a single target sum (#3990, at most 128 resp. 118, distinct at least 2), the leanSPHINCS codeword distance frontier (#3843, #4312), and agreement counts within leanXMSS (#4283). Digit-sum records classify attainable sums (#3899) and reflection symmetry (#4010). No record states the distance between the two different pinned codeword sets (digit sum 128 against 133): cross-scheme, 128/133, Manhattan and L1 keyword hits were zero apart from the within-scheme records above. This is the first exact cross-scheme frontier: both bounds 5 and 123 with equality characterizations at both ends and attainment witnesses, where the upper bound 123 = 384 - 128 - 133 comes from the per-chain maximal-digit identity and is not a within-scheme distance.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3990",
+      "relationship": "Distinct closed Lee-distance frontier for codeword pairs within one pinned scheme (at most 128 resp. 118, distinct pairs at least 2). That compares two codewords of the same target sum; this compares a leanSPHINCS codeword (digit sum 128) with a leanXMSS codeword (digit sum 133), giving the cross-scheme bounds 5 and 123 with equality iff digitwise dominance resp. a maximal digit on every chain, which #3990 does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4283",
+      "relationship": "Distinct open agreement frontier for leanXMSS codeword pairs (agreement counts exactly 0..62 and 64, never 63). Agreement counts equal digits within one scheme; this is the L1 digit distance across the two schemes at different target sums, with both extremal characterizations and attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3899",
+      "relationship": "Distinct closed HashSig digit-sum chain floor (attainable sums iff T <= 3n, sharp 43/45 for the two target sums). That classifies which digit sums occur; this fixes the two pinned sums 128 and 133 and classifies the L1 distance between the two codeword sets exactly, including which pairs attain the bounds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4010",
+      "relationship": "Distinct closed target-sum reflection symmetry, cutoff threshold and extremal uniqueness for the common codeword shape. Reflection pairs a word with its digit complement inside one target sum; this pairs words across the two pinned target sums and characterizes the closest and farthest cross pairs."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact L1 distance frontier between pinned leanSPHINCS (128) and leanXMSS (133) WOTS+C codewords",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/tree/b813e6792/formal/Statement",
+        "title": "leanVM Statement: LeanSphincs, LeanXmss and HashSignatures (pinned b813e679)",
+        "authors": [
+          "leanEthereum/leanVM contributors"
+        ],
+        "relationship": "Defines Sphincs.Encoding and Sphincs.TargetSum.Valid at Sphincs.targetSum = 128 over 64 chains, LeanXmss.Encoding at LeanXmss.targetSum = 133, and the shared HashSig.digitSum and HashSig.WinternitzDigit (digits 0..3) that the theorem compares; the track pins LeanVM@b813e679.",
+        "priority_evidence": "Checked 2026-12-24 against the pinned Statement sources used for local Lean verification."
+      },
+      {
+        "reference": "https://csrc.nist.gov/pubs/fips/205/final",
+        "title": "FIPS 205: Stateless Hash-Based Digital Signature Standard",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "WOTS+ digit encoding background (base_2b digits and digit-sum target) that pinned leanSPHINCS WOTS+C and leanXMSS instantiate at 64 chains of 2-bit digits with target sums 128 and 133; the distance frontier itself is about the pinned Lean definitions.",
+        "priority_evidence": "Standard reference for the digit encoding; the classification itself is about the pinned Lean definitions."
+      }
+    ],
+    "discovery_basis": "Inspection of the pinned Statement.LeanSphincs and Statement.LeanXmss codeword definitions showed the two schemes share the 64-chain 2-bit-digit encoding shape but pin different target sums, 128 against 133, so their codeword sets are disjoint digit-sum fibres whose L1 separation is governed by the sum gap at the bottom and by the per-chain identity digit difference + x + y = 2 * max(x, y) <= 6 at the top. A duplication scan of the newest 600 track PR titles (#3829-4427) on 2026-12-24 found only within-scheme codeword distance, agreement, attainable-sum and reflection records, and no cross-scheme distance record. The proof sums the two per-chain inequalities over the 64 chains, characterizes equality at both ends through the sum-equality lemma, and exhibits explicit attaining pairs at both bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pinned-cross-scheme-codeword-l1-frontier.json",
+    "reproduce": "pnp preflight on the PR (hosted 6-checker Lean verification of research/artifacts/pinned-cross-scheme-codeword-l1-frontier.json, theorem Contribution.result, imports Statement.LeanSphincs and Statement.LeanXmss)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: duplication scan of the newest 600 track PR titles, pinned-module inspection, and authoring of the Lean exact cross-scheme codeword L1 frontier proof."
+  },
+  "limitations": "Scope boundary: the frontier compares the two pinned codeword sets as digit words (digit sums 128 and 133 over the shared 64-chain shape). It does not claim that a given codeword is produced by a particular digest, counter search or signer run, nor anything about chain-walk forgery cost; it shows exactly how far apart the two pinned encodings can and must lie digitwise, and which pairs realize the extremes."
+}
