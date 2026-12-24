@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "A QROM forward-security reduction for ratcheted XMSS with an adaptive compromise epoch",
+  "claim": "EpochSeal.result bounds the probability of a strong forgery at an earlier XMSS leaf after the player chooses a compromise epoch. The ratchet starts from a uniform seed in a finite abelian group S of size N. A uniform random function H assigns a row to each seed. The untagged entry advances the seed, and entry i of the same row supplies the key material for leaf i.\n\nFor c < 2^32, replace the first c keys by independent uniform keys and restart the suffix at c with an independent uniform seed. This changes the probability of any q-query test by at most c d(q), where d(q) = (2^32 + 4q sqrt(N))/N. The test may use all derived keys and the exposed seed. Queries can address a superposition of seeds and tags.\n\nFor normalized input and e < c, disclosing the seed at e raises the probability of recovering it by at least 1 - (1/N + (e+1)d(q)). The comparison is with a player who receives the live seed at c and all derived keys.\n\nFor N = 2^256, the loss per row is d(q) = q/2^126 + 1/2^224.\n\nThe signature game uses a fixed public parameter, any conversion from S to one-time key material and XMSSChecks.leanVM on 1556-byte signatures. The player sees the public key, chooses messages adaptively and stops at epoch c. It then receives the live seed and retains its quantum state. The budget q covers both stages. A win requires a verifying message and signature at i < c that differ as a pair from the signing record.\n\nFor each c from 0 through b < 2^32, the ideal experiment uses independent keys for the first c leaves. Its contribution is the probability of an addressed Merkle collision plus the sum of the c one-time strong forgery probabilities. The sum of the real win probabilities is at most the sum of these contributions plus b(b+1)d(q)/2. Each probability counts the joint event with stopping at c.",
+  "novelty": "A public Merkle root depends on future keys. Unlike a static hidden seed, a ratchet can revisit the hidden row while the signer builds the tree. The proof couples the key vectors unless the suffix returns to that row, at a cost of at most 2^32/N. The query cost is 4q/sqrt(N), from the norm of the query projected onto the row. The proof identifies the additive query with the corresponding block of the compressed oracle. Scoring recovery against the erased seed lets the comparison stop after e+1 rows rather than c.\n\nThe proof defines the allowed strategies by quantifying over all predicates that the query, instrument, signing and stop rules preserve. Each signing request advances the index. The stop rule lets the player spend the remaining queries on the same register. Comparing the joint events separately at each stop gives the cumulative loss without conditioning on the stop.\n\nThe proof walks backwards from a verified root. A collision requires equal parent outputs at the same address with unequal current nodes or siblings. If none occurs, all 32 siblings and the recovered leaf agree. Replacing the submitted path by the honest path in the one-time replay test prevents path edits alone from counting as a fresh opening.",
+  "limitations": "This is a reduction to two residual risks, not a numerical security estimate for Keccak or WOTS+C. Only ratcheting and derivation have random-oracle access. The verifier, tree and one-time routines use fixed Keccak. The adaptive bound concerns a single compromise and joint events. A rare stop need not have a small conditional risk. The disclosure comparison concerns the exact erased seed.\n\nThe game models sequential leaf use directly. Each classical signing request consumes an index even on failure. The theorem does not verify a counter implementation or modify the static EthLib signer. Erasure means retaining the next seed instead of the old one. The theorem does not cover hardware deletion, signing success rates, aggregate proofs or tree construction costs.\n\nThe query count excludes the honest computation. The instrument condition allows all zero-preserving families that contract total squared distance, including trace-nonincreasing Kraus families.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5832361a12b98f4d02210dd16515a0486eed3a1f/research/submissions/forward-secure-keccak-seed-ratchet-suf-cma.json",
+      "relationship": "The earlier reduction handles a generic period scheme with classical permutation queries. Here the model uses a tagged random function, quantum queries and a single XMSS root. No submission is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5832361a12b98f4d02210dd16515a0486eed3a1f/research/submissions/qrom-hidden-seed-reprogramming.json",
+      "relationship": "This proof bounds the cost of reprogramming the slice of one static hidden seed by 4q/sqrt(N). It does not cover a ratchet chain, returns to the hidden row along the suffix or adaptive compromise of an XMSS signer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5832361a12b98f4d02210dd16515a0486eed3a1f/research/submissions/leanxmss-forgery-extraction.json",
+      "relationship": "This proof extracts Merkle path collisions and one-time signature outcomes from an accepted leanXMSS signature. It does not decouple a ratcheted prefix in the quantum random oracle model or bound forward security under adaptive compromise."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/LeanVM.lean",
+      "relationship": "Supplies the verifier bridge and the signature codec. The 512 bytes after the 1044-byte prefix give the authentication path."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Defines the addressed tree hash, leaf computation, signing, one-time recovery and verification on the parsed fields."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+      "relationship": "The compression isometry and intertwining identity give the query block in total-table coordinates. The hidden-row coupling is proved here."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/MatrixMap/OpNorm.lean",
+      "relationship": "The operator norm bounds control the norm of the query on each input slice."
+    }
+  ],
+  "research_direction": "Adaptive forward security of stateful hash-based signatures with quantum random-oracle access",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "I compared the local classical ratchet submission with the pinned counter, codec, verifier and oracle libraries. I developed the hidden-row coupling and the signing game for this wrapper. The comparison is limited to the local research tree and pinned libraries."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-forward-secure-ratchet-xmss-epoch-suf.json",
+    "reproduce": "Run pnp check research/submissions/qrom-forward-secure-ratchet-xmss-epoch-suf.json --lean with the pinned PQS configuration. The selected theorem is EpochSeal.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the wrapper, security games, reduction and Lean proof with AI assistance."
+  }
+}
