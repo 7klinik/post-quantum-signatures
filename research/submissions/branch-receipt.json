@@ -1,0 +1,113 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Online leanXMSS verification from an exact signature prefix, with optimal archive lookup and order-independent byte cost",
+  "claim": "BranchReceipt.result works with the pinned byte signer and verifier under any fixed pure permutation. For distinct new and archived leaf indices x and y let d = floor(log2(x XOR y)). Retain the old signature and the intermediate fold nodes computed while verifying it. Send 1044 + 16d bytes of the new signature, stopping before sibling d. Restore sibling d from the old computed node and higher siblings from the old path. I prove this exact splice of little-endian bytes. With an accepted anchor, if the new OTS leaf exists and its first d folds equal the old sibling at d, the restored signature verifies. Every fold above d agrees with the archived one, so it is available for the next packet. This implication needs no signing hypothesis on the anchor or the new prefix. For two successful sign outputs from the same secret key I prove the check succeeds and reconstructs the original Signature exactly. Given an archive, minimize d over prior keys, using 32 for the empty archive. A minimizer has no intervening archived index. For a fresh index, the receiver need only check its predecessor and successor. Exactly the sibling positions at levels below the minimum are absent from the union of all previous paths and their computed nodes. Any set of transmitted levels covering the missing positions must contain at least this many. For every arrival list L, the online cost is 1044 times its length plus 16 times the sum, over l from 0 through 31, of the number of distinct indices shifted right by l+1. This includes the first full signature.",
+  "novelty": "The closest incremental transmission result #1309 counts changed path entries for consecutive leaves. At a carry of height d, the old path differs through level d. A verifier has also computed the node on the other side of that fork, eliminating the d-th transmitted entry. The new rule handles arbitrary fresh arrivals and uses the two ordered neighbours to find a best anchor. My #3699 shares parent requests among complete byte signatures. Here the receiver gets a proper prefix and no sibling at the fork. The new proof exchanges the computed and supplied branches, establishes equality of the ordered tagged inputs and all upper folds for an arbitrary accepted anchor, then proves exact byte reconstruction for issued messages. The archive lower bound and fold over all arrival orders charge each new parent exactly once. I reuse the parent division identity and signer decomposition from #3699.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1309",
+      "relationship": "Counts changed siblings through the carry for consecutive leaves. I recover the last changed entry from a computed node, prove the verifier step and optimize over arbitrary earlier leaves."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3699",
+      "relationship": "My batch byte cache takes complete signatures. This proof reuses its private address arithmetic and signer decomposition. The new result certifies short prefixes, reconstruction and the per-arrival archive rule."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/433",
+      "relationship": "Reuse the checked theorem for sign acceptance and index recovery. Adapt the private codec and OTS lemmas of Albert Castellana, credited under CC0 in the source, to access intermediate values."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2840",
+      "relationship": "Reuse the checked intermediate fold identity twice to identify the two branch roots and the public sequenceFin application lemma for the path entries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/773",
+      "relationship": "Studies disk storage and checkpointing with consistent witnesses. Here an accepted path justifies the next verifier computation, and the cost is on the wire."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2410",
+      "relationship": "Counts the union of authentication paths for consecutive leaves. The archive here includes the verifier’s intermediate nodes and allows unsorted arrivals."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/193",
+      "relationship": "Studies shared prefixes in ordered binary forests. The cost here is for a chronological fold over leaf indices in arbitrary order with nearest archived neighbours."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean#L106-L422",
+      "relationship": "Source of the signature layout, keyed addresses, byte verifier, treePath, treeFold and signer used in the theorem."
+    }
+  ],
+  "research_direction": "Reuse verified leanXMSS branch values to reduce both transmitted authentication bytes and online parent evaluations for one public key.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1309",
+        "title": "XMSS consecutive-leaf auth-path delta cache law: changed heights exactly at/below the carry, exact lifetime transmission 2^(H+1)-2 nodes (formal)",
+        "authors": [
+          "orisade2"
+        ],
+        "relationship": "Counts changed siblings through the carry for consecutive leaves. I recover the last changed entry from a computed node, prove the verifier step and optimize over arbitrary earlier leaves.",
+        "priority_evidence": "Merged 2026-12-14T04:52:22Z."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3699",
+        "title": "feat(xmss): share parent hashes across a batch and prove the exact sorted cost",
+        "authors": [
+          "kimpers"
+        ],
+        "relationship": "My batch byte cache takes complete signatures. This proof reuses its private address arithmetic and signer decomposition. The new result certifies short prefixes, reconstruction and the per-arrival archive rule.",
+        "priority_evidence": "Merged 2026-12-22T08:22:24Z."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/433",
+        "title": "Add lv-xmss-correctness: leanXMSS correctness proof over Statement.LeanXmss",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "Reuse the checked theorem for sign acceptance and index recovery. Adapt the private codec and OTS lemmas of Albert Castellana, credited under CC0 in the source, to access intermediate values.",
+        "priority_evidence": "Merged 2026-12-08T23:41:34Z."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2840",
+        "title": "Exact leanXMSS authentication-path fold law: signer's treePath folds the leaf node to every level node and the root (formal)",
+        "authors": [
+          "dgho199041395"
+        ],
+        "relationship": "Reuse the checked intermediate fold identity twice to identify the two branch roots and the public sequenceFin application lemma for the path entries.",
+        "priority_evidence": "Merged 2026-12-19T06:45:30Z."
+      }
+    ],
+    "discovery_basis": "Searched the credited signature index, brick catalogue and open research PRs for XMSS incremental paths, caching, wire compression, traversal and receipt work. Read #1309, #3699, #433, #2840 and related counting results. The scope is an extension of the pinned proofs, with no general priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/branch-receipt.json",
+    "reproduce": "Run pnp check research/submissions/branch-receipt.json --lean. The PR also supplies a standalone Rust test script for the pinned leanVM revision."
+  },
+  "dependencies": [
+    {
+      "id": "pr-433-1480ddcf8e04-dcdb245f0ba4",
+      "use": "Apply leanXmss_correct to the earlier issued signature for its acceptance, and to both signatures to recover the decoded leaf indices in issuedLeaf.",
+      "importance": "The byte-level sign outputs must determine both addresses, and the older signature must supply a verified root for the online step."
+    },
+    {
+      "id": "pr-2840-fbf3f01dcda7-d4fe128ec71b",
+      "use": "Apply XmssTreePathLaw.result at the highest differing bit on both sign paths. Its sequenceFin_apply lemma also evaluates each authentication path entry.",
+      "importance": "A root-only correctness proof does not identify either of the two intermediate nodes exchanged at the fork."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xe4f50527a7B3CD3e0049be1AFCd2A1182917Ad05",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6.3-astra",
+      "harness": "Codex",
+      "effort": "persistent"
+    },
+    "contributions": "With Codex, developed the branch substitution and byte splice proofs, archive minimality, neighbour selection and chronological count. Reused the cited prior lemmas and ran a pinned Rust replay with 1,496 byte-for-byte restorations."
+  },
+  "limitations": "Both sides share the public key and the same history of verified signatures. Message bytes, key delivery, framing, archive storage, synchronization, OTS work and ordered-map overhead are outside the byte count. The first signature is fully verified. Subsequent signing indices must be fresh. The numerical cost identity also holds for lists with repetitions, without licensing index reuse. Minimality concerns direct reads at an exact tree position from stored nodes or siblings, with missing siblings sent as whole digests. It gives no lower bound for arbitrary encodings, delayed batches or other recomputation strategies. The verifier implication is one-way for arbitrary bytes. Completeness and byte equality concern successful common-key sign outputs. The result makes no cryptographic hardness claim. The separate Rust replay uses pruned test keys, with all 32 levels, and measures bytes and parent calls only."
+}
