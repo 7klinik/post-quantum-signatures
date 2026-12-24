@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio IdenSchemeWithAbort commitment-recovery exact frontier: recoverable iff verify is commitment-injective",
+  "claim": "Exact frontier of commitment recoverability for the pinned VCVio identification scheme with aborts (Verified-zkEVM/VCVio@de1c84d6, import VCVio.CryptoFoundations.IdenSchemeWithAbort), the Fiat-Shamir-with-aborts interface behind ML-DSA-style post-quantum signatures: for every IdenSchemeWithAbort with nonempty commitment type, Contribution.commitment_recoverable_exact_frontier proves (1) a recovery function exists, i.e. some recover with ids.CommitmentRecoverable recover, iff verification is injective in the commitment: whenever ids.verify s cm c z = true and ids.verify s cm' c z = true then cm = cm', the forward direction by evaluating recovery at both commitments and the reverse by an explicit choice construction; (2) any two recovery functions agree on every accepting transcript (s, c, z); (3) sharpness: one commitment collision cm != cm' with both verifications accepting destroys every recovery function; (4) recoverability transports exactly along bijective commitment re-encodings: the re-encoded scheme, whose prover emits psi cm and whose verifier decodes through phi, is commitment-recoverable iff the original scheme is; and (5) a recovered commitment itself verifies whenever some commitment accepts. Commitment recovery is the load-bearing hypothesis of the compact (c, z) Fiat-Shamir-with-aborts signature form and its CMA-to-NMA reduction: this is the exact spec frontier a scheme must meet for the commitment to be omissible from the signature, not merely a sufficient design choice.",
+  "novelty": "First CommitmentRecoverable characterization on this ledger: dedup 2026-12-22 against open/merged PRs found one hit for 'CommitmentRecoverable' (closed unmerged #1973, which uses commitment recovery as a hypothesis for a compact (c, z) Fiat-Shamir-with-aborts ROM reduction and proves no characterization of when recovery exists), zero hits for the theorem name, and no credited slug for identification-scheme commitment recovery. Nearest neighbours are the merged #3238 impersonation frontier for the same pinned structure, which prices impersonation by challenges answered per commitment and says nothing about recovery, and the closed #3543 hash-commitment perfect-binding frontier, a different pinned interface (KeyedHashFamily.toCommitment) about message-constant hash fibres. No prior entry proves recoverability iff commitment-injectivity of verify, uniqueness on accepting transcripts, collision sharpness, or exact transport along bijective commitment re-encodings.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio IdenSchemeWithAbort exact: impersonation frontier k/|Chal| iff one commitment answers k challenges (merged PR #3238, post-quantum-signatures)",
+      "relationship": "Same pinned structure, impersonation game pricing. It does not characterize CommitmentRecoverable, prove recovery uniqueness/sharpness, or transport recoverability along commitment re-encodings."
+    },
+    {
+      "reference": "Fiat-Shamir with aborts, compact (c, z) signatures as in FIPS 204: commitment-recovery ROM reduction (closed unmerged PR #1973, post-quantum-signatures)",
+      "relationship": "Uses commitment recovery as an assumed hypothesis for a ROM reduction at budget qH+qS. It does not prove when a recovery function exists, that verify commitment-injectivity is necessary and sufficient, or that one collision destroys all recovery functions."
+    },
+    {
+      "reference": "Pinned VCVio hash-commitment exact frontier: perfect binding iff every reachable hash fibre is message-constant (closed PR #3543, post-quantum-signatures)",
+      "relationship": "KeyedHashFamily.toCommitment binding frontier over hash fibres. Different pinned interface: no identification scheme, no aborting respond, no CommitmentRecoverable predicate."
+    }
+  ],
+  "research_direction": "Fiat-Shamir-with-aborts signatures: exact commitment-recovery frontier for compact (c, z) signatures.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/IdenSchemeWithAbort.lean",
+        "title": "VCVio IdenSchemeWithAbort: identification scheme with aborts and CommitmentRecoverable pinned definitions",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines the pinned IdenSchemeWithAbort structure and CommitmentRecoverable predicate whose exact existence frontier is proved; its documentation identifies commitment recoverability as required for the Fiat-Shamir-with-aborts CMA-to-NMA reduction.",
+        "priority_evidence": "Pinned Policy v7 library commit de1c84d6 cited in the claim text; module and declarations verified present at that commit."
+      }
+    ],
+    "discovery_basis": "Batch-screened credited slugs and open/merged PR titles for unmined pinned Policy v7 declarations in signature territory; CommitmentRecoverable had a single hypothesis-use hit while neighbouring impersonation and hash-commitment interfaces were already claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-iden-abort-commitment-recoverable-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on this submission; hosted preflight via Open-Mathematics-Check. Locally stub-verified: same-name/same-signature stubs for pinned VCVio@de1c84d6 ProbComp, IdenSchemeWithAbort and CommitmentRecoverable + this source compiles Lean 4.36.0 --trust=0 -DwarningAsError=true, axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide. Real VCVio import not compiled locally."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted research by the contributor's agent (Muse): identified the uncharacterized pinned CommitmentRecoverable predicate, proved its exact injectivity frontier with uniqueness, sharpness and re-encoding transport, checked collision against credited slugs and PR titles, prepared this submission."
+  },
+  "limitations": "Interface frontier only: the theorem characterizes exactly when a commitment-recovery function exists for IdenSchemeWithAbort and how recoverability transports under bijective commitment re-encodings; it proves no impersonation bound, HVZK property, or CMA-to-NMA reduction, which need the scheme's own security proof. Existence uses classical choice and a nonempty commitment type; uniqueness is stated on accepting transcripts, where recovery is pinned."
+}
