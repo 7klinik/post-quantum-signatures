@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanXMSS tweakable hash binding exact: cross-class equality is a truncated Keccak collision, node alias sharp",
+  "claim": "For the pinned leanVM@b813e679 leanXMSS tweakable hash tweakableHash pi P d x = Truncate_16(keccakHash(P||A||M)) (Statement.LeanXmss: Verification.tweakableHash, thPair, thInput, hashDomainFields; Statement.HashSignatures: hasherInput, truncateHash, keccakHash), where thPair is the untruncated keccakHash of the framed input, over the four verification domains chain/leaf/node/message, in the identity monad, for every permutation pi, parameters, domains and payloads, with no hypothesis: (1) binding-or-collision: Th equality implies either exact binding (same parameter, same domain fields, same payload) or a truncated Keccak collision, namely distinct framed inputs whose keccakHash outputs agree after Truncate_16, stated as truncateHash (thPair ...) equality; (2) cross-class: a chain-step hash equal to a tree-node hash is always such a collision on distinct inputs, never a framing alias; (3) aliasing sharpness: node (l+2^24, i+2^32) is a different domain from node (l,i) yet gives the identical Th for every pi, parameter and payload, so the mod-width alias is real and no collision is needed there; (4) the collision branch is attained: some pi (constant), distinct parameters and a chain/node pair give equal Th on distinct framed inputs, so it cannot be removed. Kernel-checked; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Triple dedup re-run 2026-12-23: research ledger 1329 slugs, tweak-hash-binding/tweakable/binding-collision 0 (nearest leanxmss-tweak-address-exact classifies addressBytes alone, hashsig-hasher-input-exact-fiber the generic prefix framing); evidence index 3100 entries/1328 credited, theorem/slug/thPair 0; bricks index theorem/slug/thPair 0; GitHub theorem name 0 PRs, thPair+collision only open #4209 folded walk signatures (different object), tweakableHash+collision 10 closed PRs are leaf-binding/forgery/tree-layer/QROM results, none classifying tweakableHash output equality. Credited neighbours stop at the input layer (address injectivity, framing fiber); this composes the input layer at the operation layer actually used by verification: every Th equality is classified as exact parameter/field/payload binding or an explicit truncated-Keccak collision on distinct framed inputs, cross-class equalities are forced into the collision branch, and both branches are sharp (node width aliasing with no collision; constant-permutation collision with distinct parameters). Slimmed 2026-12-23 from 7 to 4 conjuncts, dropping the input-layer framing/domain/deployed-range statements already covered by credited neighbours.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/leanxmss-tweak-address-exact.json (credited, research branch)",
+      "relationship": "Credited address layer: addressBytes injective, verification addresses separated from seed-derivation addresses, node truncation mod 2^24/2^32. Distinct: that is the address encoding alone; this is the composed tweakable hash Th = Truncate_16(keccakHash(P||A||M)) over all verification domains, classifying output equality as exact binding or truncated-Keccak collision, with cross-class extraction and both branches sharp."
+    },
+    {
+      "reference": "research/submissions/hashsig-hasher-input-exact-fiber.json (credited, research branch)",
+      "relationship": "Credited generic framing fiber: hasherInput binds the 16-byte prefix exactly and address/payload only as concatenation. Distinct: generic framing with arbitrary address; here the address is the pinned 16-byte leanXMSS domain address, so parameter, domain fields and payload are jointly bound, domains are classified up to node width aliasing, and the conclusion is about Th outputs, not inputs."
+    },
+    {
+      "reference": "PR #3442 leanXMSS verification hash inputs: exact fibers and lengths (closed, unmerged)",
+      "relationship": "Closed input-fiber classification per verification domain with concrete payloads and lengths. Distinct: input equality only, never merged; this theorem is about tweakable-hash output equality across domains and parameters, the binding-or-collision dichotomy a verifier/forgery argument consumes, plus aliasing and collision-branch sharpness."
+    },
+    {
+      "reference": "PR #4209 folded walk signatures on LeanXMSS tweaks (open)",
+      "relationship": "Open folded shift-register walk-signature formalization on EthLib tweaked hashes with VCVio reduction; shares only the thPair search term. Distinct: different object (walk signatures), no classification of leanXMSS tweakableHash output equality."
+    }
+  ],
+  "research_direction": "Hash-based signatures: exact domain-separation binding of the leanXMSS tweakable hash.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM",
+        "title": "leanVM Statement formalization, Statement/LeanXmss.lean (th, thInput, hashDomainFields, addressBytes, TweakFields) and Statement/HashSignatures.lean (hasherInput, truncateHash, keccakHash) at pinned commit b813e679",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "The theorem is stated and proved directly over these pinned declarations, imported via the bundle imports array (Statement.LeanXmss, which publicly imports Statement.HashSignatures): Verification.tweakableHash is the tweakable hash every leanXMSS chain, leaf, node and message verification call instantiates, and thPair is its untruncated form.",
+        "priority_evidence": "LeanVM pin b813e6792f81be77b6b6bef8baae539a0426fe48 in the track Policy 7 library set; LeanXmss.lean defines tweakableHash via th as Truncate_16(keccakHash(thInput P fields payload)) and thPair as keccakHash(thInput P fields payload), with chain/leaf/node/message tags 1/2/3/12 and 24/32-bit node fields."
+      }
+    ],
+    "discovery_basis": "Domain separation is usually quoted at the address layer, but verification consumes Th outputs: composing the exact framing fiber and the domain-field classification with the truncation gives the exact dichotomy every cross-domain hash equality in leanXMSS must satisfy, and the node field widths make one aliasing family where equality needs no collision at all."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leanxmss-tweak-hash-binding-collision-exact.json",
+    "reproduce": "Bundle v2 with imports [Statement.LeanXmss]; compile source with Lean 4.36.0 against the pinned LeanVM@b813e679 Statement library (lean --trust=0, exit 0) and check #print axioms Contribution.leanxmss_tweak_hash_binding_collision_exact gives exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xcc27cF16729deFb7DEBC3818b78C4a246A75d6Ec",
+    "contributions": "Statement design, proof, local Lean verification and submission by the contributor's agent pipeline.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "effort": "default"
+    }
+  },
+  "limitations": "The theorem classifies equality of leanXMSS verification-domain tweakable-hash outputs over arbitrary permutations in the identity monad; the collision branch is a truncated-Keccak collision on distinct framed inputs, not a claim that such collisions are hard or easy for the deployed Keccak-f[1600], and seed-derivation/keygen domains and leanSPHINCS addressed hashes are outside its scope."
+}
