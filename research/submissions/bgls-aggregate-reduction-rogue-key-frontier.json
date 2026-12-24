@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio BGLS aggregate signatures: tight 1x extraction reduction, exact ROM list-aggregation equivalence, and sharp N=2 rogue-key separation (formal)",
+  "claim": "Establishes the multi-key chosen-key reduction and separation frontier for pinned VCVio.CryptoFoundations.AggregateSignatureAlg (single 4-line canonical helper def listVerify, 27,800 B canonical kernel S-expression under the 32,768 B cap): (1) Tight 1x ROM extraction reduction: for every OracleSpec hs, every AggregateSignatureAlg over unifSpec + hs, every ambient per-coordinate extractor with hash-query budget qe and soundness error epsilon across all caches, and every chosen-key adversary with RomQueryBound qh qs N, a deterministic signing-query-tracking reduction produces a single-key EUF-CMA adversary with exact budgets (qh + qe, qs) and AggregateSignatureAlg.unforgeableAdvantage (ProbCompRuntime.rom hs cache) adv <= SignatureAlg.unforgeableAdvantage (ProbCompRuntime.rom hs cache) baseAdv + epsilon, with zero 1/N guessing loss and zero extra signing queries. (2) Exact ROM list-aggregation equivalence: via a general random-oracle pre-sampling invariance theorem (evalDist_romImpl_presample) and prefix-discard monotonicity theorem (evalDist_romImpl_discard_prefix_le), canonical foldlM list-verification (listVerify) reduces 1x with epsilon = 0 and exact (qh, qs) budgets for every batch size N and arbitrary rogue keys. (3) Sharp N <= 1 vs N = 2 rogue-key cancellation dichotomy: singleton coherence implies a zero-loss (qh, qs) reduction for all N <= 1 adversaries, whereas at N = 2 a concrete singleton-coherent, deterministically multi-signature-complete ZMod 3 scheme with base EUF-CMA advantage 0 against all adversaries suffers 0-query (pure) chosen-key advantage 1 via additive cancellation pk + (-pk) = 0. (4) Commutativity necessity: under a 1-bit stateful non-commuting runtime over Unit ->o Bool, canonical foldlM list-aggregation has 0-hash-query N = 2 advantage 1 while every 0-hash-query (arbitrary signing-query budget qs) base EUF-CMA adversary has advantage 0.",
+  "novelty": "Extends the sole prior AggregateSignatureAlg record on post-quantum-signatures (s5-aggregate-singleton, which proved only the forward singleton lift EUF-CMA -> BGLS at N = 1 and explicitly noted multi-key aggregation and rogue-key defenses as open) in four orthogonal directions: (i) the reverse tight 1x BGLS -> EUF-CMA reduction via deterministic signing-log tracking with zero 1/N loss, (ii) random-oracle pre-sampling and prefix-discard invariance yielding exact zero-loss list-aggregation reduction for arbitrary N and rogue keys, (iii) the sharp N <= 1 converse vs N = 2 multi-signature-complete rogue-key separation, and (iv) the stateful-runtime separation proving ROM commutativity is necessary for query-preserving list-aggregation. Checked against all 1,353 merged submissions and open PRs (including #4287 on BLS verify hash counts and #4306 on pigeonhole signing-query freshness): zero overlap with any credited or open contribution.",
+  "prior_art": [
+    {
+      "reference": "VCVio.CryptoFoundations.AggregateSignatureAlg (pinned VCVio@de1c84d6)",
+      "relationship": "Defines AggregateSignatureAlg, UnforgeableAdversary, RomQueryBound, unforgeableExperiment, and unforgeableAdvantage with no security reductions; all theorems here target these exact declarations."
+    },
+    {
+      "reference": "post-quantum-signatures credited submission s5-aggregate-singleton (AggregateSingletonFrontier.result)",
+      "relationship": "Proved the forward singleton lift EUF-CMA -> BGLS at N = 1 under singleton coherence and left multi-key reductions, list-aggregation, and rogue-key separations open."
+    },
+    {
+      "reference": "Boneh, Gentry, Lynn, Shacham (EUROCRYPT 2003), Aggregate and Verifiably Encrypted Signatures from Bilinear Maps",
+      "relationship": "Originates the chosen-key aggregate unforgeability game formalized by VCVio.CryptoFoundations.AggregateSignatureAlg and the rogue-key attack model."
+    },
+    {
+      "reference": "Bellare, Namprempre, Neven (EUROCRYPT 2007) / Ristenpart, Yilek (EUROCRYPT 2007)",
+      "relationship": "Standard literature on multi-key and rogue-key separations and proof-of-possession / extractable aggregate reductions."
+    }
+  ],
+  "research_direction": "Multi-key chosen-key reductions, ROM prefix-discard invariance, and rogue-key separations for VCVio AggregateSignatureAlg",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/AggregateSignatureAlg.lean",
+        "title": "VCVio AggregateSignatureAlg interface (pinned Policy v7 commit de1c84d6)",
+        "authors": [
+          "Quang Dao",
+          "VCVio Contributors"
+        ],
+        "relationship": "Defines the exact pinned BGLS aggregate signature game and random-oracle runtime characterized here.",
+        "priority_evidence": "Pinned Policy v7 commit de1c84d6 in .open-math/open-policy.json."
+      },
+      {
+        "reference": "https://iacr.org/archive/eurocrypt2003/26560416/26560416.pdf",
+        "title": "Aggregate and Verifiably Encrypted Signatures from Bilinear Maps",
+        "authors": [
+          "Dan Boneh",
+          "Craig Gentry",
+          "Ben Lynn",
+          "Hovav Shacham"
+        ],
+        "relationship": "Standard cryptographic definition of chosen-key aggregate unforgeability and rogue-key attacks.",
+        "priority_evidence": "EUROCRYPT 2003 proceedings."
+      }
+    ],
+    "discovery_basis": "Searched all 1,353 merged submissions in post-quantum-signatures (research head 0d48c14) and all open PRs for AggregateSignatureAlg, BGLS, rogue-key, and romImpl prefix-discard invariance; only s5-aggregate-singleton (forward N = 1 lift) and open PRs #4287/#4306 (query counts / freshness pigeonhole) touch AggregateSignatureAlg."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/bgls-aggregate-reduction-rogue-key-frontier.json",
+    "reproduce": "Run `pnp check research/submissions/bgls-aggregate-reduction-rogue-key-frontier.json --lean` or compile with Lean 4.36.0 (`lean --trust=0 -DwarningAsError=true`) against pinned VCVio@de1c84d6 and Mathlib@fc4f59e5; `#print axioms AggregateReductionFrontier.result` reports strictly `[propext, Classical.choice, Quot.sound]`."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8237538BA9e26FB210ae665E649CcEeB5671F6C8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity",
+      "model": "gemini"
+    },
+    "contributions": "Designed and proved the random-oracle pre-sampling/prefix-discard invariance lemmas, exact signing-query tracking simulation, tight 1x extraction reduction, canonical foldlM list-aggregation reduction, N <= 1 converse, ZMod 3 multi-signature-complete N = 2 rogue-key counterexample, and stateful-runtime commutativity separation in Lean 4.36.0."
+  },
+  "limitations": "Characterizes the abstract BGLS chosen-key game (AggregateSignatureAlg) in the classical random-oracle model (ProbCompRuntime.rom) and plain ProbComp. The extraction reduction assumes an explicit per-coordinate soundness bound epsilon for the supplied extractor and does not itself instantiate a concrete SNARK/STARK extractor (such as EIP-8288 WHIR/leanVM recursion) or prove QROM/compressed-oracle aggregate extraction. The ZMod 3 rogue-key witness is an algebraic counterexample (homomorphically complete across all valid signatures, base EUF-CMA advantage 0) rather than a computational pairing/lattice instantiation."
+}
