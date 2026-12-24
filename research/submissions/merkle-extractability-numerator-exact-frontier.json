@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact three-candidate form of the VCVio Merkle extractability ROM error numerator (formal)",
+  "claim": "Contribution.result (Lean 4.36.0, imports [VCVio.CryptoFoundations.MerkleTree.Extractability] at pinned VCVio de1c84d6) determines the exact value of MerkleTreeExtractability.extractabilityROMErrorNumerator s qb, the numerator in upstream extractability_rom_bound, for every BinaryTree Skeleton s and query budget qb: it equals the maximum of three explicit candidates f(qb), f(min qb (leafCount-1)) and f(min qb (2*(qb+depth)/3)), where f(m) = m.choose 2 + min (2*leafCount-1) (2*m+1) * (qb-m+depth) is inlined in the root statement (0 self-defs, single equality). The candidates are the birthday endpoint, the cap-crossing point where 2*m+1 reaches the tree size 2*leafCount-1, and the exact integer vertex floor(2*(qb+depth)/3) of the concave uncapped regime. Upstream only relaxes this finite maximum to a coarse two-endpoint bound; here the maximum is evaluated exactly, so the ROM extraction-failure bound extractabilityROMErrorNumerator s qb / |Y| inherits the exact numerator with no relaxation loss in any regime.",
+  "novelty": "Credited #2736 proves a Merkle multiproof ROM binding bound (Q+2(n-1))^2/|R| whose limitations state the generic cache birthday bound is not claimed tight in the extraction-cost term; credited #2833 proves a Q*T/N fixed-target bound likewise not claimed tight. Neither evaluates VCVio's extractabilityROMErrorNumerator finite maximum. Corpus credited full-text search for extractabilityROMErrorNumerator: 0 hits (2026-12-22); gh search of post-quantum-signatures for extractabilityROMErrorNumerator and Merkle extractability ROM: 0 hits. The exact numerator is at most max(C(Q,2)+(2n-1)*depth, about 2*(Q+depth)^2/3) versus #2736's (Q+2n-2)^2 (e.g. n=1024, depth=10, Q=2^20: exact about 2^39.4 versus 2^40; low-Q regime exact C(Q,2)+(2Q+1)*depth versus (Q+2046)^2). Not a corollary: the concave/convex regime analysis identifying the cap-crossing and vertex maximizers is new.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2736",
+      "relationship": "Credited Merkle multiproof ROM binding bound (Q+2(n-1))^2/|R|; its limitations leave tightness of the extraction-cost term open, and it does not evaluate the VCVio extractability numerator maximum that this result computes exactly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2833",
+      "relationship": "Credited fixed-target Q*T/N Merkle bound, explicitly not claimed tight; a different quantity (target-set size over leaf space) from the stopping-time numerator maximum over fresh commit misses evaluated here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Extractability.lean",
+      "relationship": "Pinned upstream VCVio source defining extractabilityROMErrorNumerator as a Finset.sup over commit misses and proving extractability_rom_bound with only a coarse two-endpoint relaxation of that maximum."
+    }
+  ],
+  "research_direction": "Merkle ROM extractability: exact query-bound numerator maximizers",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/MerkleTree/Extractability.lean",
+        "relationship": "Pinned VCVio module (Policy v7 commit de1c84d6) defining Skeleton leafCount/depth, extractabilityROMErrorNumerator and extractability_rom_bound; the root theorem is about this exact upstream numerator.",
+        "title": "VCVio.CryptoFoundations.MerkleTree.Extractability at the Policy v7 pin",
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision for the post-quantum-signatures track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2736",
+        "relationship": "Nearest credited Merkle ROM bound on this track; its stated limitation (extraction-cost term not tight) is the gap the exact numerator evaluation closes.",
+        "title": "Credited Merkle multiproof ROM binding bound (PR 2736)",
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "priority_evidence": "Merged on post-quantum-signatures research; duplicate searches for extractabilityROMErrorNumerator returned no records."
+      }
+    ],
+    "discovery_basis": "Prior-art search over the track corpus (credited and open full text) for extractabilityROMErrorNumerator, Merkle extractability ROM bounds and stopping-time numerator maxima (2026-12-22): 0 credited hits for the numerator itself; nearest records are credited #2736 and #2833, both explicitly non-tight bounds of different quantities. The candidate-maximizer analysis (birthday endpoint, cap-crossing, concave vertex) was derived from the pinned upstream definition."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-extractability-numerator-exact-frontier.json",
+    "reproduce": "Run pnp check research/submissions/merkle-extractability-numerator-exact-frontier.json --lean against Lean 4.36.0 with the pinned Policy v7 libraries."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement and Lean proof: exact three-candidate evaluation of the VCVio Merkle extractability ROM error numerator via concave uncapped-regime vertex analysis, capped-regime monotonicity, and the cap-crossing maximizer, for every skeleton and query budget."
+  },
+  "limitations": "Evaluates the numerator of the upstream ROM bound exactly; it does not improve the probability-space denominator |Y|, the two-phase adversary model, or the extraction strategy itself, and the bound remains the upstream stopping-time union bound rather than a lower bound on extraction failure."
+}
