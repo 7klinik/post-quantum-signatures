@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Two-list claw exact frontier: 1-C(N-a,b)/C(N,b), balanced split optimal, ab/N ceiling (formal)",
+  "claim": "Claw.result prices the two-list claw attack on an N-point hash range: a fixed list of a distinct values against a uniform list of b distinct values intersect with probability claw N a b = 1 - C(N-a,b)/C(N,b), where miss N a b = C(N-a,b)/C(N,b) is the disjoint probability. Proved: miss and claw lie in [0,1], claw is symmetric in the two lists, claw = 1 iff N < a+b (pigeonhole certainty), claw = 0 iff a = 0 or b = 0, and a one-element list claws with probability exactly a/N from either side. The parameter ceiling claw <= ab/N holds with the matching reverse bound (ab/N)/(1+ab/N) <= claw, miss <= (1-a/N)^b (distinct values claw at least as often as independent draws), and miss*(1+ab/N) <= 1. One more second-list element multiplies miss by exactly (N-a-b)/(N-b), so the marginal claw price is miss*a/(N-b). The exchange identity miss N (a+1) (b-1) = miss N a b * (N-b+1)/(N-a) holds, moving one element from the longer list to the shorter never hurts and strictly helps when the lists differ by at least two; hence every balanced split of a fixed total is optimal, strictly better than any split differing by at least two when a+b <= N, and any optimal split satisfies |a-b| <= 1. Claw is monotone in each list size. Counting form: for a fixed first list A in Fin N, exactly C(N-|A|,b) of the C(N,b) second lists are disjoint and exactly C(N,b)-C(N-|A|,b) claw, and claw N |A| b is that ratio. Parameter consequence at every scale s: two lists of 2^s values in a 2^(2s)-point range claw with probability at least 1/2, any lists with ab < 2^(2s-1) claw with probability below 1/2 (at s = Sphincs.targetSum/2 this is the 128-bit range), and balanced splits are optimal at total Sphincs.chainCount and at total Sphincs.forsTreeCount whenever those totals fit the range; the pinned FORS leaf ancestor index is monotone in the leaf index.",
+  "novelty": "No credited, open or closed record states a probabilistic two-list claw probability: corpus and live search for claw return only the closed deterministic hash-chain claw existence classification, and meet-in-the-middle returns closed Hellman time-memory pieces. The exchange identity with factor (N-b+1)/(N-a), strict balanced optimality and the necessary condition for this hypergeometric objective, the ab/N ceiling paired with the reverse bound (tight at ab = N, giving the 1/2 threshold at ab = N), the certainty/zero iff classification and the exact marginal price are new. This differs from balanced query allocation across reused leaves, whose mechanism is log-convexity of an exposure product, not a choose-ratio exchange.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2664",
+      "relationship": "One-list birthday bound for collision-exposing extraction from an empty cache; limitations state the bound is not shown tight. No second list, no intersection event, no split allocation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2833",
+      "relationship": "Fixed targets against adaptive queries with bound QT/N, explicitly not claimed tight. The second list here is a uniform distinct-valued subset, the probability is exact, and the reverse bound and optimal split are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3135",
+      "relationship": "One-call preimage kept-denominator sharpening; limitations explicitly give no matching lower bound or exact optimal advantage and do not treat collision or multi-target games."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1700",
+      "relationship": "Closed record: deterministic claw existence for injective hash iteration. No probability, no list sizes, no allocation; different mechanism sharing only the claw name."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1273",
+      "relationship": "Balanced allocation optimal for expected forged reused leaves via log-convex exposure products. The claw objective is a hypergeometric choose ratio with exchange factor (N-b+1)/(N-a); allocation is one clause family here, not the headline."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3731",
+      "relationship": "Zero-query exact frontier of the one-list ROM collision game; limitations prove nothing about positive budgets. Two-list intersection at arbitrary list sizes is a different event."
+    }
+  ],
+  "research_direction": "Hash-based signatures: two-list claw / meet-in-the-middle collision attacks on an N-point hash range, exact success probability and optimal list split.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2664",
+        "title": "EthLib ROM experiment wins at most q(q-1)/(2N): sharp birthday bound for collision-exposing extraction (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "One-list birthday bound for collision-exposing extraction from an empty cache; limitations state the bound is not shown tight. No second list, no intersection event, no split allocation.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2833",
+        "title": "Merkle node-hash fixed multi-target preimage bound in the ROM: T fixed targets, Q adaptive queries, hit probability at most QT/N",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Fixed targets against adaptive queries with bound QT/N, explicitly not claimed tight. The second list here is a uniform distinct-valued subset, the probability is exact, and the reverse bound and optimal split are new.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3135",
+        "title": "EthLib one-call preimage bound is strict: kept-denominator sum beats the closed form when F+K>0, q+1<=N (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "One-call preimage kept-denominator sharpening; limitations explicitly give no matching lower bound or exact optimal advantage and do not treat collision or multi-target games.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1700",
+        "title": "Exact hash-chain claw frontier: bounded claw exists iff one seed lies in the other chain within bound, sharp",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Closed record: deterministic claw existence for injective hash iteration. No probability, no list sizes, no allocation; different mechanism sharing only the claw name.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Credited collision and preimage records price one list against itself or fixed targets against adaptive queries, with tightness explicitly untreated; the only claw record is a closed deterministic hash-chain existence classification. The probabilistic two-list claw frontier - exact intersection probability for distinct-valued lists, its exchange law and optimal split - was unproved in credited, open and closed records."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/two-list-claw-exact-frontier.json",
+    "reproduce": "Compile the artifact with Lean 4.36.0 against the pinned EthLib stack (import EthLib.Cryptography.Proofs.HashSignatures) and audit Claw.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt over the pinned upstream definitions. The one-list birthday bound, the fixed multi-target preimage bound and the deterministic hash-chain claw classification are the cited precedents; the two-list claw exact probability, its exchange identity, balanced-split optimality with strictness and the necessary condition, the ab/N parameter ceiling with matching reverse bound, the certainty and zero classification, the counting form and the pinned targetSum consequence are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Classical finite model: both lists have distinct values, the second list is a uniform b-subset of the N-point range, and the first list is fixed before the second is drawn; adaptive list construction conditioned on partial matches, repeated values within a list, quantum claw finding and concrete hash instantiation are not treated. The scale consequence is stated for every s and instantiated in prose at s = Sphincs.targetSum/2; chain-endpoint distributions for a deployed parameter set are not recomputed."
+}
