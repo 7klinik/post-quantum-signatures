@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned OptimalOTS ofBits exact codec frontier: decode fiber is exactly the first n bits, tail discarded",
+  "claim": "Exact bit-string codec frontier of the pinned OptimalOTS model (leanEthereum/ots.golf-dev@8b140a99, import OptimalOTS.Model), the least-significant-first wire format of one-time-signature words: Contribution.optimalots_ofbits_exact_frontier proves (1) ofBits n (toBits x) = x for every word x, so decoding the encoded bits recovers the word exactly; (2) every bit of a decoded list is exact: (ofBits n l).getLsbD i = (decide (i < n) && l.getD i false), the first n entries zero-padded and nothing beyond; (3) the decode fiber is exact: ofBits n l = ofBits n l' iff l and l' agree on the first n entries (with false padding), so entries past position n are exactly the information discarded and no other collision occurs; (4) appending arbitrary bits past a full-width prefix changes nothing, and truncating to the first n entries changes nothing; and (5) toBits is injective with length exactly n. This is the exact spec frontier a one-time-signature wire decoder must implement: a signature word is determined by, and only by, its first n least-significant-first bits.",
+  "novelty": "First ofBits codec characterization on this ledger: dedup 2026-12-25 against open/merged PRs found zero hits for OptimalOTS.ofBits and two closed hits for OptimalOTS.toBits in DAG disclosure and leanISA loader contexts, neither characterizing the decode fiber. No credited slug covers the OptimalOTS bit-string codec. The round-trip, exact bit formula, fiber iff, tail-discard and injectivity conjuncts are new.",
+  "prior_art": [
+    {
+      "reference": "OptimalOTS DAG disclosure payload splice using toBits (closed PR #3736, post-quantum-signatures)",
+      "relationship": "Splices disclosure payloads with toBits. It does not characterize ofBits, prove the decode fiber iff, or show tail bits past n are exactly the discarded information."
+    },
+    {
+      "reference": "OptimalOTS leanISA statement loader exact fiber (closed PR #2990, post-quantum-signatures)",
+      "relationship": "Loader fiber over leanISA statements mentioning toBits. Different pinned interface: no ofBits decode, no least-significant-first codec round-trip or fiber characterization."
+    }
+  ],
+  "research_direction": "One-time signatures: exact OptimalOTS least-significant-first bit codec frontier for signature words.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Model.lean",
+        "title": "OptimalOTS Model: toBits/ofBits pinned definitions over BitVec words",
+        "authors": [
+          "OptimalOTS contributors"
+        ],
+        "relationship": "Defines the pinned toBits/ofBits least-significant-first codec whose exact round-trip and decode fiber are proved; the module is the shared OptimalOTS model every scheme variant builds on.",
+        "priority_evidence": "Pinned Policy v7 library commit cited in the claim text; module and declarations verified present at that commit."
+      }
+    ],
+    "discovery_basis": "Batch-screened credited slugs and open/merged PR titles for unmined pinned Policy v7 declarations in signature territory; the anchored declarations had zero or near-zero hits in dedup search 2026-12-25."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-ofbits-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check on this submission; hosted preflight via Open-Mathematics-Check. Locally stub-verified: exact pinned toBits/ofBits definitions over core BitVec + this source; axioms exactly propext/Classical.choice/Quot.sound. compiles Lean 4.36.0 --trust=0 -DwarningAsError=true, no sorry/native_decide/bv_decide. Real pinned import not compiled locally."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x60860E8468f91B06B8B668a8d9A0a00A5e0d46A6",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted research by the contributor's agent (Muse): identified the uncharacterized pinned ofBits codec, proved its exact round-trip and fiber frontier, checked collision against credited slugs and PR titles, prepared this submission."
+  },
+  "limitations": "Codec frontier only: the theorem characterizes exactly what ofBits/toBits preserve and discard; it proves no one-time-signature security, compression record, or DAG lower bound. The fiber statement is at fixed width n with false padding, matching the pinned definitions."
+}
