@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact two-transcript meet/join frontier over pinned HashSig digits: join least upper bound, meet greatest lower bound, exposure sizes multiply",
+  "claim": "For two codewords x, y of equal length over the pinned HashSig.WinternitzDigit type (HashSig.chainLength = 4, digit cap 3) — two signing transcripts revealing chain depths x and y — let join be the coordinatewise maximum (combined revealed depths), meet the coordinatewise minimum (common revealed depths), Le the pointwise order, and ds the down-set size prod over digits of (d+1), the number of chain-position tuples a codeword dominates. Then exactly: for every codeword z, x and y are both pointwise at most z iff join x y is pointwise at most z, and z is pointwise at most both x and y iff z is pointwise at most meet x y; and the exposure sizes multiply exactly, ds x * ds y = ds (meet x y) * ds (join x y). So the combined-transcript forgeable region is precisely the down-set of the join, the common forgeable region is precisely the down-set of the meet, and neither region's size is ever a free parameter: each is pinned by the other through the identity.",
+  "novelty": "Stated and proved over the pinned upstream HashSig.WinternitzDigit / HashSig.chainLength declarations via EthLib.Cryptography.Proofs.HashSignatures, with a deliberately small statement. The family is the two-transcript exposure lattice: the exact least-upper-bound and greatest-lower-bound characterizations of the combined and common revealed-depth vectors, coupled with the exact multiplicative identity ds x * ds y = ds (meet x y) * ds (join x y) for the sizes of the two forgeable regions. This is not another digit-sum classification: no digit sum, count, mask, adjacency pattern, increment sequence or order statistic appears; the classified objects are which codewords two transcripts jointly dominate or are jointly dominated by, and how the two region sizes are locked together. The credited aggregation-limit result shows a shared coordinatewise-maximum vector is insecure without a commitment at 66 chains/16 positions; it does not state the exact lattice characterizations or the size identity over the pinned digit type.",
+  "prior_art": [
+    {
+      "reference": "Hash-chain aggregation limit, credited slug hash-chain-aggregation-limit (PR 15)",
+      "relationship": "It shows a shared chain vector publishing the coordinatewise maximum join of two constant-sum encodings (66 chains, 16 positions) verifies for every digest below the join and is insecure without a binding commitment, with byte-cost comparisons. Here there is no aggregation scheme or security claim: over the pinned chainLength = 4 digit type, join and meet are characterized exactly as least upper and greatest lower bounds for arbitrary z, and the down-set sizes of x, y, meet and join satisfy an exact product identity."
+    },
+    {
+      "reference": "Spherical Winternitz layer frontier, closed unmerged PR #1751",
+      "relationship": "It proves, under an equal quadratic-sum hypothesis on the two words, an antichain property and a join-meet energy identity for sums of squared digits. Here there is no quadratic-sum or equal-sum hypothesis and no energy statistic; the identity is multiplicative over down-set sizes prod (d+1), and the lattice bounds are exact iffs for arbitrary z."
+    },
+    {
+      "reference": "WOTS+C digit-product law, credited slug wotsc-digit-product-law; down-set size frontier candidate in flight (#4175)",
+      "relationship": "The digit-product law computes moments and the nonzero census of prod of the digits d. The down-set candidate classifies which integers occur as prod of (d+1) at a fixed length. Neither relates two transcripts: here the exact product identity locks the combined-exposure size ds (join x y) to the common-exposure size ds (meet x y) and the two individual sizes, with the meet/join order characterizations."
+    },
+    {
+      "reference": "Parity-homogeneous, run-length-two and adjacent-distinct pinned-digit frontiers credited in this track; AND-fold, increment-walk and down-set-size candidates in flight; adjacent-pair-floor, adjacent-ascent, zero-sum-joint, threshold-profile, triple-zero-cover, window-distinct and every-depth merit-rejected in this track",
+      "relationship": "They classify digit sums under parity/run/adjacency/depth-coverage/mask conditions, bound pair sums and ascents, or characterize realizable increment sequences and attainable ideal sizes. None forms the coordinatewise meet/join of two transcripts or states the exposure-size product identity; no digit sum or adjacency pattern appears in this statement."
+    }
+  ],
+  "research_direction": "Exact two-transcript meet/join frontier for pinned WOTS+C digits: lattice bounds plus down-set size product identity.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-check duplicate scan: credited research-branch slugs, pnp bricks, GitHub open+merged PR titles and theorem names; details in local research notes. Re-scan on submission day."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-meet-join-exposure-pinned-digit-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/wotsc-meet-join-exposure-pinned-digit-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6eB9B9740909d4349882d8549Bdda130dB985431",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Agent-authored formal proof with human direction: candidate selection, duplicate scan, proof and submission."
+  },
+  "limitations": "Exact two-transcript lattice and exposure-size identity over the pinned chainLength = 4 two-bit digit alphabet only, at equal codeword length: no attainable down-set-size spectrum (that is the separate down-set size frontier), no digit-product moments or nonzero-product census (the credited digit-product law, over prod of d), no forgeable-count formula for a general signing transcript beyond the meet/join regions, no aggregation security or byte-cost claim, no QROM/EUF-CMA reduction, and no claim about deployed parameter sets. Hosted checker import assembly for EthLib.Cryptography.Proofs.HashSignatures is the residual risk; local verification uses an identical stub HashSig model, the same import pattern as credited parity/run-length/adjacent-distinct candidates."
+}
