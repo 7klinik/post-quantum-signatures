@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact gate frontier of the pinned VCVio signing-hazard bound: every phase gate is sharp at probability one",
+  "claim": "Directly over the pinned VCVio@de1c84d6 signing-hazard bound SignatureAlg.prEvent_run_unforgeableTranscriptExperiment_le for the unforgeability transcript experiment, Contribution.result proves the five gates of the q*epsilon hazard bound are individually sharp. In a concrete unit scheme over one ambient oracle whose handler raises the hazard deterministically on every query, flags select whether key generation, the adversary ambient step, signing (reached only when the adversary spends its signing query), or verification issues such a query. The end-of-experiment hazard probability is exactly the indicator of k || a || (t && s) || v. With the honest gates shut the pinned bound applies at q = t ? 1 : 0 and epsilon = s ? 1 : 0. Hence dropping any single gate admits hazard probability 1 where q*epsilon = 0: querying key generation, adversary ambient step or verification, a signing run raising at epsilon = 0, or one signing query over a q = 0 budget each breaks the bound maximally.",
+  "novelty": "Upstream VCVio SigningHazard proves only sufficiency: hazard probability at most q*epsilon under five gates (key generation, allowed ambient queries, per-signing epsilon, signing budget q, verification), with no sharpness or necessity statement. This candidate gives the exact hazard probability of a five-flag family realizing every gate combination and shows each gate is individually necessary at the maximal gap, probability 1 against q*epsilon = 0. Live rescan 2026-12-23 incl. closed: closest is credited PR #3184 (signing-only hazard sufficiency exactness, CMA q*epsilon / NMA 0), disclosed in prior_art; this candidate is the gate-necessity converse (each opened gate gives probability exactly 1), not a restatement of #3184. Slug hazard otherwise only conditional-forgery-hazard-reused-leaf (WOTS+C leaf reuse, different object).",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio SigningHazard at de1c84d6 (VCVio/CryptoFoundations/SignatureAlg/SigningHazard.lean)",
+      "relationship": "Pinned hazard bound and transcript experiment the root statement anchors in; upstream proves the q*epsilon bound but no exact probability, sharpness, or gate-necessity frontier."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures research slug conditional-forgery-hazard-reused-leaf",
+      "relationship": "Conditional forgery hazard of a reused WOTS+C leaf. This candidate is about the phase gates of the generic VCVio signing-hazard bound, not leaf reuse."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #2895 / closed SigningView work, VCVio signing-oracle logs",
+      "relationship": "Signing-oracle log accounting. The hazard state, its phase gates and their sharpness are a different VCVio declaration and statement."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3184 vcvio-signing-only-hazard-exact (merged & credited 475, 2026-12-20)",
+      "relationship": "Closest neighbour, disclosed on 2026-12-23 live rescan: it proves sufficiency-side exactness under all gates shut (CMA hazard at most q*epsilon, EUF-NMA exactly 0, zero at q=0 or epsilon=0). This candidate proves the converse necessity side it does not: with any single phase gate opened (keygen, adversary ambient, verification, epsilon=0 signing run, or q=0 budget spent) the hazard probability is exactly 1 against q*epsilon=0, via the exact indicator formula over all five flag combinations. No statement of #3184 is reproved."
+    }
+  ],
+  "research_direction": "VCVio ROM/QROM signing-hazard accounting: exact sharpness frontier of the phase gates in the q*epsilon bound",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/SigningHazard.lean",
+        "title": "VCVio.CryptoFoundations.SignatureAlg.SigningHazard at de1c84d6 (prEvent_run_unforgeableTranscriptExperiment_le)",
+        "relationship": "Pinned declaration the root statement constrains and applies; the local VCVio package is exactly this commit, so the local true compile is against the pinned declarations.",
+        "priority_evidence": "post-quantum-signatures open-policy.json Policy v7 library table pins VCVio@de1c84d6; objective territory (3) ROM/QROM unforgeability and query bounds for signature schemes.",
+        "authors": [
+          "Alexander Hicks"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-19 as in novelty; no bricks path in the research tree."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-signing-hazard-gates-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-signing-hazard-gates-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact five-flag hazard probability of the pinned VCVio signing-hazard experiment and the sharpness of each phase gate, by deterministic handler computation and instantiation of the pinned q*epsilon bound."
+  },
+  "limitations": "Sharpness is shown by a deterministic unit family: probabilistic per-signing hazard below 1, correlated hazards across phases, and quantitative slack inside the q*epsilon bound for a fixed scheme are not classified here; the result is the exact gate frontier of the bound's hypotheses."
+}
