@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "EthLib leanXMSS leaf-history capacity exact: draws at most counter span, equality iff consecutive from start, empty history can skip (formal)",
+  "research_direction": "Hash-based signature signer state: exact capacity and rigidity of pinned EthLib leanXMSS leaf-counter histories",
+  "claim": "Contribution.result (anchored to pinned EthLib.Cryptography.Xmss XmssLeafHistory and getNextXmssLeafIndex): for every leaf history from a counter to a last counter, the number of leaves drawn is at most the counter span last-minus-first; if equality holds then the i-th drawn leaf is exactly first-plus-i for every i, so a full-capacity history has no skips and is consecutive from the start; if first and last counters agree then no leaf was drawn; conversely every n with first-plus-n below 2^64 is attained by a history drawing exactly n leaves ending exactly n past the start; an empty history can nevertheless end at any later counter by skipping; and drawn leaves are pairwise increasing and duplicate-free. Capacity is therefore exactly the counter span, with rigidity at equality and a sharp empty-history defect.",
+  "novelty": "GitHub search 2026-12-22, re-checked 2026-12-23 (slug 0, XmssLeafHistory-length still only #3777; open neighbour #3577 multi-history multiplicity disclosed): XmssLeafHistory length total 1 hit (#3777 closed, counting histories matching overlapping logs); XmssSignerRun length 1 hit (#3810 open, duty draws). No PR states the span capacity bound with equality rigidity leaf-by-leaf, attainability of every n below the 2^64 boundary, and the empty-history skip defect together. Closest neighbours disclosed: #2885 signer remaining capacity under a record cap, #2433 signer run releases strictly increasing with count at most final record, #3777 history counting.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2885 EthLib leanXMSS signer remaining capacity under a record cap (closed)",
+      "relationship": "Capacity under an external record cap for the signer state machine. Here capacity of a leaf history itself, with equality rigidity."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2433 EthLib leanXMSS signer run releases leaves strictly increasing (closed)",
+      "relationship": "Run count at most final record. Here history span bound, consecutive-leaf rigidity at equality, and attainability."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3777 Count global EthLib XMSS leaf histories matching overlapping local logs (closed)",
+      "relationship": "Counting histories matching logs. Here the capacity frontier every history obeys."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3577 Exact leanXMSS multi-history leaf-reuse multiplicity bound (open)",
+      "relationship": "Multiplicity across histories sharing one leaf. Here single-history span capacity with equality rigidity and attainability; different quantity."
+    }
+  ],
+  "limitations": "Histories of the pinned counter model only; no claim about the height-32 tree leaf bound, crash persistence, or two instances sharing a counter. Attainability requires first-plus-n below 2^64, matching the checked draw.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked for the exact capacity of a pinned XmssLeafHistory after length search returned only history counting: induction on the history gives the span bound and rigidity, consecutive draws give attainability."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xa9BD42CA48F06e317d5c84D3AD515C87C86dEa3C",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the span capacity bound, equality rigidity, attainability of every count below 2^64, and the empty-history skip defect; proved in Lean 4.36 against pinned EthLib definitions (axioms propext, Quot.sound)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-xmss-leaf-history-capacity-rigidity-exact.json",
+    "reproduce": "pnp check research/submissions/ethlib-xmss-leaf-history-capacity-rigidity-exact.json --lean; assembled source compiled locally with lean 4.36 --trust=0 exit 0, axioms propext/Quot.sound."
+  }
+}
