@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Durable XMSS receipts refine EthLib signer runs and replay committed replies across arbitrary intervening requests",
+  "claim": "For any XMSSProver, key, initial service state and finite request trace, the fresh leaves emitted by Receipt.run form a native XmssSignerRun between the specified persisted counters. For a cache miss, a successful native draw advances the record even if interrupted before signing. An uninterrupted draw releases that leaf and returns its exact prover signature. Every uninterrupted fresh binding survives any suffix. Overflow on a miss freezes the whole state across every subsequent request trace with no fresh releases. After any successful reply, arbitrarily many intervening calls preserve that binding. Repeating the identifier returns the exact saved reply for the original message and rejects a different message, with no state change or fresh release either way.",
+  "novelty": "The service distinguishes replay of a committed response after a lost acknowledgement from another invocation of the signer. Each new committed call refines to restart, persist, sign and crash in EthLib. An interruption after reservation advances only the durable record. A separate invariant shows that every previously bound identifier survives every update, including conflicts and exhausted counters. This gives a trace-level conformance theorem for both the native leaf discipline and the client-visible retry contract. EthLib's XmssSignerRun.nodup applies to fresh releases.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean",
+      "relationship": "Defines the restart, persist, sign and crash steps and the native no-repeat theorem."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3948",
+      "relationship": "Our earlier replay checks linearizability of raw draws. This service implements request replay with persisted signature replies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3896",
+      "relationship": "Characterizes reachable releases under ceilings. This theorem handles arbitrary calls and client-visible receipt bindings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3889",
+      "relationship": "Studies rollback thresholds. The receipt store here never rolls back."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3988",
+      "relationship": "Studies backup restoration. This service assumes durable writes and distinguishes lost replies from interrupted reservations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4397",
+      "relationship": "Subsequent work compares replacement signers by release logs and final counters. Our service also specifies the exact stored signature and response for each identifier after arbitrary intervening calls, including conflicting messages."
+    }
+  ],
+  "research_direction": "Functional correctness of restartable XMSS signing services",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean",
+        "relationship": "Defines the restart, persist, sign and crash steps and the native no-repeat theorem.",
+        "title": "EthLib signer proofs",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3948",
+        "relationship": "Our earlier replay checks linearizability of raw draws. This service implements request replay with persisted signature replies.",
+        "title": "A single sorted replay decides linearizability of overlapping EthLib XMSS leaf draws including overflow",
+        "authors": [
+          "kirilaa"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3896",
+        "relationship": "Characterizes reachable releases under ceilings. This theorem handles arbitrary calls and client-visible receipt bindings.",
+        "title": "Which leaf can a live or crashed leanXMSS signer release within k outputs and a durable ceiling?",
+        "authors": [
+          "metaremover"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3889",
+        "relationship": "Studies rollback thresholds. The receipt store here never rolls back.",
+        "title": "EthLib leanXMSS signer rollback is safe exactly above every non-maximal released leaf (formal)",
+        "authors": [
+          "gqzy1"
+        ],
+        "priority_evidence": "Published before this submission."
+      }
+    ],
+    "discovery_basis": "Reviewed native signer steps, research ledger and public PRs on replay, recovery, durable counters and request identifiers."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signer-receipts.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/signer-receipts.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the service and proved native run refinement, cache stability and reply behavior, with an independent trace model. This revision preserves the original proof on PR #4008 after registration failed before merit review and discloses subsequent related work."
+  },
+  "limitations": "One fixed key, serialized requests, atomic durable state updates and an unbounded receipt map. Start with an empty map for fresh provenance. Existing bindings are trusted. The interruption flag models only a stop after reservation and before signing on a miss. Delivery of a committed response can be lost. There is no physical storage, concurrency, rollback or signature validity theorem. The native counter is UInt64. A deployment must separately enforce its tree capacity. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A). No FORS predicate or signing budget at 2^16 or 2^20 is assumed. A frozen state after overflow precludes fresh releases. Previously saved responses remain available for matching requests, even after exhaustion."
+}
