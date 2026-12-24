@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "OptimalOTS multi-user strong unforgeability and public-key collisions in one random oracle",
+  "claim": "Assume S.Secure in OptimalOTS. Write D = 2^securityBits. For u >= 1, run S.keygen u times and give the public keys to an oracle algorithm A. For every public vector and answer path A must request exactly one signature per user, in any adaptive order. Sampling and hash queries can interleave with requests. All parties share one lazy random oracle. The output names a user and a message-signature pair. Success requires acceptance and a pair different from that user's signed pair, with no exclusion on signing failure. Write p for this probability. (1) If S.VerifyCostAtMost d and the whole game costs at most B on every path, one single-user Adversary has experiment cost at most B+d and success q with p <= u*q. Hence p < u*(B+d)/D. (2) If S.Admissible and A costs at most b on every path for every public vector, charging queryCost and zero for signing requests, then p < u*(b+u*(keygenBudget+signBudget)+verifyBudget)/D. At u = 1 a single-user experiment has probability exactly p and cost at most b+keygenBudget+signBudget+verifyBudget, with p strictly below this cap divided by D. (3) Independently of A, assume S.Correct and pathwise keygen, sign and verify caps k, s and v. For any distinct fixed messages m1 and m2, two fresh key generations sharing the oracle satisfy Pr[pk1 = pk2 and signing m2 with sk2 succeeds] < (2*(k+s)+v)/D.",
+  "novelty": "The compiler samples one uniform target and pauses the adaptive algorithm at its request. A swap law transfers both cache-dependent success and pathwise cost. A wrong guess can change verification cost, so the proof charges one verifier cap after the common transcript. The same law transports perfect correctness to the two-key comparison.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/OracleAlgorithm.lean",
+      "relationship": "Defines the single-user experiment, security, correctness and admissibility used here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Commute.lean",
+      "relationship": "Supplies the two-query cache swap. The proof treats the combined sampling and hash oracle and transfers compression budgets."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7307ca318ba9fa28d8e845739720b0e96f12e418/research/submissions/multikey-sufcma-reduction.json",
+      "relationship": "Uses one reduction per index for a leanVM random permutation. Here one randomized reduction pays for verification in the OptimalOTS experiment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/7307ca318ba9fa28d8e845739720b0e96f12e418/research/submissions/optimalots-secure-admissible-budget-vacuity-sharp.json",
+      "relationship": "Splits single-user stage costs. The new cap covers interleaved requests and gives probability equality for one user."
+    }
+  ],
+  "research_direction": "Classical random-oracle security reductions for one-time signatures",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the continuation split, cost transfer and collision comparison directly from the pinned oracle programs and checked the statements against merged research."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-multiuser-ro-suf-cma-and-key-collision.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-multiuser-ro-suf-cma-and-key-collision.json --lean with the pinned Policy v7 image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the experiment, proved the reductions in Lean and checked the submission with AI assistance."
+  },
+  "limitations": "Security is a premise, not a consequence of admissibility. The bound concerns a joint collision and signing success event, not a conditional probability or a pointwise entropy guarantee. Queries are classical and the game has no secret-key disclosure requests."
+}
