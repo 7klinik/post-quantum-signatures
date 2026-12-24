@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "SM-DT-DSPR success exact maximum: 0 at cap 0, seed mass otherwise, attained by exact prediction",
+  "claim": "One theorem, Contribution.sm_dt_dspr_success_exact_maximum, over the pinned VCVio SM-DT-DSPR game (TweakableHash.SM_DT_DSPR_Success and SM_DT_DSPR_Advantage at VCVio de1c84d6, for an arbitrary problem prob with inhabited tweak and message types). It computes the exact maximum B of SM_DT_DSPR_Success over all adversaries in closed form: B is 0 if prob.numTargets = 0 and the seed-generation mass Pr{let pk <- prob.th.seedGen}[True] otherwise. Every adversary has success at most B: at cap zero the challenge history stays empty so every named index is invalid, and in general success is bounded by the seed mass because the experiment first draws the seed. B is attained: at positive cap the adversary that records one default target and, after the seed is revealed, predicts SecondPreimageExists exactly succeeds with probability exactly the seed mass. The baseline-subtracted SM_DT_DSPR_Advantage of every adversary is also at most B, and B = 0 if and only if the cap is zero or the seed sampler has no mass.",
+  "novelty": "Upstream VCVio defines TweakableHash.SM_DT_DSPR_Experiment, SM_DT_DSPR_Success, SM_DT_DSPR_SPProbability and SM_DT_DSPR_Advantage and proves only the challenge-oracle run equations; it proves no upper bound, attaining adversary, or classification of when prediction success vanishes. GitHub search on the track for SM_DT_DSPR_Success, decisional-second-preimage and SecondPreimageExists returned zero competing results, and SM_DT_DSPR hits are OpenPRE/PRE reduction bounds that consume the advantage rather than maximise success. This result identifies the exact maximum as 0 at zero target cap and the seed-generation mass otherwise, exhibits the exact-prediction attainer, bounds every advantage by the same maximum, and classifies the zero regime exactly.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTDSPR.lean",
+      "relationship": "Defines TweakableHash.SM_DT_DSPR_Experiment, SM_DT_DSPR_Success, SM_DT_DSPR_SPProbability and SM_DT_DSPR_Advantage and the challenge-oracle run equations; proves no bound, tightness, attainer, or zero-regime classification for SM_DT_DSPR_Success."
+    }
+  ],
+  "research_direction": "Exact maximum of SM-DT-DSPR success: 0 at cap 0, seed mass otherwise, exact-prediction attainer.",
+  "provenance": {
+    "discovery_basis": "Read VCVio HardnessAssumptions/TweakableHash/SMDTDSPR at the Policy v7 pin de1c84d6; checked GitHub PR search on MuncleUscles/post-quantum-signatures for SM_DT_DSPR (only OpenPRE/PRE reduction bounds), SM_DT_DSPR_Success, decisional-second-preimage and SecondPreimageExists (all 0 competing hits), and local contrib-pqsig/proofs slugs (no dspr entry). Avoided saturated salted-Merkle, entropy-smoothing, ROM-collision, DDH/hash-and-MAC in-judging, incomparable-encoding, XMSS, signing-readback, claim-set, aggregate, Sigma/FiatShamir/MacAlg, GPV guessing-floor, NoisyLearning, Fischlin, universal-hash AU/AXU and synchronized-signature families. Limits: search-API title/body matching, not every PR body read in full.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM/VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision; upstream has no bound or classification for TweakableHash.SM_DT_DSPR_Success.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/TweakableHash/SMDTDSPR.lean",
+        "relationship": "SM-DT-DSPR game, success and advantage used in the proof; the exact maximum, attainer and zero classification are proved here.",
+        "title": "VCVio.CryptoFoundations.HardnessAssumptions.TweakableHash.SMDTDSPR at the pinned Policy v7 commit"
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sm-dt-dspr-success-exact-maximum.json",
+    "reproduce": "With Lean 4.36.0 and VCVio at de1c84d6a948a3f7f6b379d94dd4358904188b34, compile the bundle source with the listed imports (lake env lean --trust=0); it checks with exit code 0 and #print axioms Contribution.sm_dt_dspr_success_exact_maximum reports only propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x0d6979c704E3DAC45dd459dF5Dc56ab6c18c1Ed2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "I scanned open and closed PR titles and bodies on the track for SM_DT_DSPR, SM_DT_DSPR_Success, decisional-second-preimage and SecondPreimageExists (no competing exact-maximum result; the only DSPR hits are OpenPRE/PRE reduction bounds consuming the advantage), read the pinned VCVio SMDTDSPR module, noticed upstream defines the experiment, success, SPprob baseline and advantage but proves no bound, tightness, attainer or degenerate-cap classification for the success probability itself, and proved the exact maximum: 0 at zero target cap and the seed-generation mass otherwise, via the history-length invariant and the seed-first coupling bound, attained by the record-one-target exact-prediction adversary, with vanishing classified by cap zero or zero seed mass."
+  },
+  "limitations": "This is about the pinned VCVio rejection-on-arrival SM-DT-DSPR experiment exactly as stated, for an arbitrary problem with inhabited tweak and message types and an arbitrary collection: the information-theoretic maximum of raw prediction success over all adversaries, its attainer, the induced bound on the baseline-subtracted advantage, and the zero classification. It does not bound the advantage away from the baseline for any concrete tweakable hash, does not assert SM-DT-DSPR hardness or easiness for SLH-DSA instantiations, and the attainer uses that the guess phase sees the revealed seed and SecondPreimageExists is decidable over the finite message type, exactly as the pinned game defines it."
+}
