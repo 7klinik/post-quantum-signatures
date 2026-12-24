@@ -1,0 +1,70 @@
+{
+  "attribution": {
+    "contributions": "williamscarried0-netizen, with Muse Spark. The pinned definitions are leanEthereum's; the statement and proof are original to this bundle.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89"
+  },
+  "claim": "Selected theorem LeanSphincsWotsPkAddressExact.leansphincs_wots_pk_address_exact, over the pinned leanSPHINCS one-time leaf domain Sphincs.HashDomain.leaf/hashDomainFields with treeOfIndex/leafOfIndex/layerHeight/bitsBelowLayer/indexBits (leanEthereum/leanVM@b813e679, formal/Statement/LeanSphincs.lean). The leaf hash T_v of a one-time key carries the wotsPublicKey (WOTS_PK) address of its layer, tree and leaf. The typed space is uniform (tree<2^26, leaf<1024 at every layer), but a deployed key is K_l(idx) for a 26-bit index, so only tree<2^(26-(bitsBelowLayer l+layerHeight l)) (2^18, 2^10, 1 by layer) and leaf<2^layerHeight l (256, 256, 1024) occur. It proves in one conjunction: (1) the complete deployed image iff: an Address is hashDomainFields (.leaf l (treeOfIndex l idx) (leafOfIndex l idx)) for some layer and index iff at some layer it is wotsPublicKey with those tree/keyPair bounds and chain/hash words 0; (2) the exact index fibre: at a fixed layer, two indices give the same deployed leaf address iff they agree after division by 2^bitsBelowLayer l, i.e. the address forgets exactly the low bitsBelowLayer l index bits and no more. This is the deployed-coordinate frontier inside the unrestricted wotsPublicKey box of the merged domain-address census. Kernel-checked; axioms {propext, Classical.choice, Quot.sound}.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leansphincs-wots-pk-address-exact.json",
+    "kind": "formal",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/leansphincs-wots-pk-address-exact.json --lean (Policy v7 image, LeanVM@b813e679, Lean 4.36.0). Locally verified with the same pinned modules: lean --trust=0 exit 0, #print axioms within propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "(1) Deployed-coordinate image and index fibre of the pinned WOTS_PK leaf addresses only; outside the deployed ranges the typed leaf family still attains the unrestricted wotsPublicKey box (merged census #3127), and no leaf-hash collision resistance or signature security is proved. (2) Tree/leaf bounds are the coordinate rectangle induced by the 26-bit index split 8/8/10, not a claim about other hypertree parameterizations.",
+  "novelty": "Dedup 2026-12-24: local contrib index (651 submissions) has wotsPublicKey in 0 artifacts/claims. GitHub search 'wotsPublicKey' returns 3 PRs (open WOTS+C chain #4223 and credited hypertree node #4216, both other address types; merged census #3127 unrestricted per-type boxes, wotsPublicKey box layer<3, tree<2^26, keyPair<1024, words 0); 'WOTS_PK' returns merged #2826 (1072-byte leaf hash input jointly injective in seed/layer/tree/leaf/endpoints over the typed space, no deployed rectangle or index fibre) among others; closed-unmerged #3742 classifies reachable typed (tree,leaf) pairs per layer but states no Address image iff and no fibre law for hashDomainFields (.leaf ...). None classifies the deployed WOTS_PK image (tree below 2^18/2^10/1 and keyPair below 256/256/1024 by layer, chain/hash words 0) together with its exact index fibre (same address iff indices agree above the low bitsBelowLayer bits). Neighbours are disjoint types/domains: forsNode (credited #4213, forsTree), hypertree node (credited #4216, tree), WOTS+C chain (in judging #4223, wotsHash), secret PRF (in judging #4453, wotsPrf/forsPrf), encoding (merged, wotsEncoding) and FORS roots (merged, forsRoots); wotsPublicKey is the remaining address type.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned HashDomain.leaf/hashDomainFields/treeOfIndex/leafOfIndex/layerHeight/bitsBelowLayer/indexBits definitions this theorem is stated over; the deployed image and index fibre frontier is original to this bundle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3127",
+      "relationship": "Merged census: unrestricted per-type address boxes (wotsPublicKey: layer<3, tree<2^26, keyPair<1024, remaining words 0). It does not give the deployed layer-dependent rectangle or the index fibre classified here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2826",
+      "relationship": "Merged WOTS_PK/TREE input classification: 1072-byte leaf hash input jointly injective over the typed (layer,tree,leaf) space. It does not restrict to deployed K_l(idx) coordinates or classify which indices share a leaf address."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3742",
+      "relationship": "Closed-unmerged layer-key reachable domain: reachable typed (tree,leaf) rectangles per layer. It states no Address-level wotsPublicKey image iff and no exact index fibre of hashDomainFields (.leaf ...)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4216",
+      "relationship": "Credited hypertree node address exact: deployed image for address type tree, disjoint from wotsPublicKey here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4223",
+      "relationship": "In-judging WOTS+C chain address exact: deployed wotsHash image, disjoint from wotsPublicKey here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4213",
+      "relationship": "Credited FORS node address exact: forsTree type, disjoint from wotsPublicKey here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4453",
+      "relationship": "In-judging secret PRF address exact: wotsPrf/forsPrf keygen types, disjoint from the hash-domain wotsPublicKey type here."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Dedup 2026-12-24: local contrib index (651 submissions) has wotsPublicKey in 0 artifacts/claims. GitHub search 'wotsPublicKey' returns 3 PRs (open WOTS+C chain #4223 and credited hypertree node #4216, both other address types; merged census #3127 unrestricted per-type boxes, wotsPublicKey box layer<3, tree<2^26, keyPair<1024, words 0); 'WOTS_PK' returns merged #2826 (1072-byte leaf hash input jointly injective in seed/layer/tree/leaf/endpoints over the typed space, no deployed rectangle or index fibre) among others; closed-unmerged #3742 classifies reachable typed (tree,leaf) pairs per layer but states no Address image iff and no fibre law for hashDomainFields (.leaf ...). None classifies the deployed WOTS_PK image (tree below 2^18/2^10/1 and keyPair below 256/256/1024 by layer, chain/hash words 0) together with its exact index fibre (same address iff indices agree above the low bitsBelowLayer bits). Neighbours are disjoint types/domains: forsNode (credited #4213, forsTree), hypertree node (credited #4216, tree), WOTS+C chain (in judging #4223, wotsHash), secret PRF (in judging #4453, wotsPrf/forsPrf), encoding (merged, wotsEncoding) and FORS roots (merged, forsRoots); wotsPublicKey is the remaining address type.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "relationship": "The pinned leanSPHINCS definitions the theorem characterizes.",
+        "title": "LeanSphincs: leanSPHINCS scheme statement"
+      }
+    ]
+  },
+  "research_direction": "Exact pinned leanSPHINCS WOTS_PK leaf addressing: deployed HashDomain.leaf image at K_l(idx) and its exact index fibre.",
+  "schema_version": 3,
+  "title": "Pinned leanSPHINCS WOTS_PK leaf address exact: deployed image and index fibre (formal)"
+}
