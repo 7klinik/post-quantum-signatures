@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact frontier of the pinned VCVio expected charged-query budget: pathwise bound iff expected bound under every handler",
+  "claim": "Directly over the pinned VCVio@de1c84d6 expected charged-query count OracleComp.expectedSimulatedQueryCount and the pathwise budget IsQueryBoundP, Contribution.result proves the exact frontier between the two ROM query budgets: for every oracle program, charged predicate and budget q, IsQueryBoundP oa p q holds if and only if the expected number of charged queries is at most q under every stateful, possibly failing handler and every initial state. Necessity is realized by a mode-switch handler answering the first query with any prescribed response and then delegating, so every path is priced; the failing handler already charges a first charged query at q = 0. The handler quantifier is essential: a concrete program has expected charged count exactly 0 under a handler steering it away from its charged query while its pathwise bound at q = 0 fails, so a single-handler expected budget is not a pathwise ROM budget.",
+  "novelty": "Upstream VCVio proves only sufficiency (expectedSimulatedQueryCount_le_of_isQueryBoundP: a pathwise bound bounds the expected count under every handler), with no converse. This candidate proves the converse exactness: expected budget under all stateful possibly-failing handlers is equivalent to the pathwise bound, via mode-switch handlers realizing every first response, and shows the all-handler quantifier is necessary by a concrete zero-expectation program whose pathwise bound fails. Closest neighbour is merged PR #3857 (inclusion-exclusion, complement and total laws and zero/strict-monotonicity iff for the same expected count), disclosed in prior_art; it does not relate the expected count to IsQueryBoundP or to handler quantification.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio ExpectedQueryCount at de1c84d6 (VCVio/OracleComp/QueryTracking/ExpectedQueryCount.lean)",
+      "relationship": "Pinned expected charged-query count and sufficiency lemma the root statement anchors in; upstream proves pathwise implies expected under every handler but no converse or handler-quantifier necessity."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3857 vcvio-expected-query-count-exact-frontier (merged 2026-12-23)",
+      "relationship": "Closest neighbour: inclusion-exclusion, complement and total laws, zero and strict-monotonicity iff for expectedSimulatedQueryCount over disjoint/charged predicates. This candidate proves a different statement about the same declaration: equivalence with the pathwise IsQueryBoundP budget under all handlers, plus a single-handler zero-expectation counterexample. No statement of #3857 is reproved; its merged artifact also evidences the same import in the verifier mirror."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3892 vcvio-resource-profile-pricing-frontier-exact (merged & credited 650)",
+      "relationship": "ResourceProfile order iff priced/instantiated dominance. Different pinned declaration and accounting object; this candidate is about expected versus pathwise charged-query counts of an oracle program."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures open PR #3957 mapLens query-accounting frontier",
+      "relationship": "Query bounds preserved under mapLens answer translation. Different transformation and statement; no expected count or handler quantification."
+    }
+  ],
+  "research_direction": "VCVio ROM query-budget accounting: exact equivalence of pathwise and all-handler expected charged-query budgets",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/ExpectedQueryCount.lean",
+        "title": "VCVio.OracleComp.QueryTracking.ExpectedQueryCount at de1c84d6 (expectedSimulatedQueryCount)",
+        "relationship": "Pinned declaration the root statement constrains and applies; the local VCVio package is exactly this commit, so the local true compile is against the pinned declarations.",
+        "priority_evidence": "post-quantum-signatures open-policy.json Policy v7 library table pins VCVio@de1c84d6; objective territory (3) ROM/QROM unforgeability and query bounds for signature schemes.",
+        "authors": [
+          "Emile"
+        ]
+      }
+    ],
+    "discovery_basis": "Dedup 2026-12-23 incl. closed PR title search: expectedSimulatedQueryCount only merged #3857 (disclosed), IsQueryBoundP+expected no same statement, modeHandler/every-handler-expected 0; no bricks path."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-expected-query-budget-pathwise-iff-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-expected-query-budget-pathwise-iff-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2D6BDce3D4d0Dd07e9A4680180B24F7eD887116a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the exact equivalence of the pinned VCVio pathwise charged-query bound with the expected charged-query bound under every stateful possibly-failing handler, by mode-switch handlers realizing every path, and a concrete single-handler zero-expectation counterexample showing the handler quantifier is essential."
+  },
+  "limitations": "Handlers range over stateful possibly-failing implementations into OptionT ProbComp; the equivalence is for the charged-query count of a single program, not for weighted costs, per-index budgets, or quantitative slack of a fixed handler's expectation below the pathwise bound."
+}
