@@ -1,0 +1,79 @@
+{
+  "attribution": {
+    "contributions": "williamscarried0-netizen, with Muse Spark. The pinned definitions are leanEthereum's; the statement and proof are original to this bundle.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89"
+  },
+  "claim": "Selected theorem CrossSchemeDigitOrderExact.cross_scheme_digit_order_exact, over the pinned WOTS+C digit readings of both schemes (leanEthereum/leanVM@b813e679): leanSPHINCS Sphincs.TargetSum.base2bDigits (formal/Statement/LeanSphincs.lean, FIPS 205 base_2b, most significant digit of each byte first), the shared HashSig.digestDigits and HashSig.digitSum (formal/Statement/HashSignatures.lean, least significant digit first) that leanXMSS LeanXmss.Codeword.decode uses (formal/Statement/LeanXmss.lean). Both schemes read the 64 base-4 digits of one 128-bit digest. For every digest it proves in one conjunction: (1) exact digit-order classification: leanSPHINCS digit i equals leanXMSS digit j whenever j = 4*(i/4) + (3 - i%4), the within-byte reversal of the four digits of each byte; (2) that reversal is an involution with no fixed position: applying it twice returns i, and the reversed position never equals i; (3) the two digit words are permutations of each other, so their digit sums are equal; (4) with target sums 128 (leanSPHINCS) and 133 (leanXMSS), no digest is simultaneously a valid leanSPHINCS encoding and a valid leanXMSS codeword; (5) decoder dichotomy: for every digest, Sphincs.TargetSum.decodeDigest returns none or LeanXmss.Codeword.decode returns none (at most one pinned decoder accepts any digest). Root statement uses only pinned definitions, zero hypotheses.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/hashsig-cross-scheme-digit-order-exact.json",
+    "kind": "formal",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/hashsig-cross-scheme-digit-order-exact.json --lean (Policy v7 image, LeanVM@b813e679, Lean 4.36.0). Locally verified with the same pinned modules: lean --trust=0 exit 0, #print axioms within propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "(1) Digit-reading relation only: it classifies how the two pinned schemes read one digest and shows their codeword predicates are disjoint; it is not a signature-security, collision or grinding-probability claim, and says nothing about how often either decoder accepts a hashed digest. (2) The reversal formula is for the deployed parameters (64 digits, 2 bits each, 16-byte digest) shared by both schemes at the pin.",
+  "novelty": "Dedup 2026-12-24: local contrib index (651 submissions) mentions base2bDigits in the leanSPHINCS target-sum code, encoding-exact and OTS transcript-binding records, and digestDigits in the HashSig codec and leanXMSS binding records, but no record mentions both readings together or relates the two digit orders; the open-PR title sweep shows digit-sum spectrum and byte-packing work, no cross-scheme reading-order classification. Neighbours are disjoint: target-sum code (digit positions, antichain, chain steps within leanSPHINCS), encoding exact (type-7 input injectivity), codec exact (byte roundtrips, truncation), cross-separation (hash-input disjointness between the schemes, not digit readings). This bundle is the exact within-byte reversal relating the two pinned readings and its sharp consequence that the two codeword validity predicates (targets 128 vs 133) are disjoint on every digest.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned Sphincs.TargetSum.base2bDigits/decodeDigest and target sum 128 this theorem is stated over; the cross-scheme reversal and disjointness are original to this bundle."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned LeanXmss.Codeword.Valid/decode and target sum 133; no digit-order relation to leanSPHINCS is stated there."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+      "relationship": "Pinned HashSig.digestDigits/digitSum shared reading; its relation to base_2b order is not stated there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/sphincs-wots-target-sum-code.json",
+      "relationship": "Merged leanSPHINCS target-sum code: base2bDigits digit positions, decode iff, antichain, chain steps. Within one scheme; no leanXMSS reading or reversal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leansphincs-encoding-exact.json",
+      "relationship": "Merged leanSPHINCS encoding exact: type-7 encoding input injectivity and address image. Hash-input level, not digit-order relation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/hashsig-codec-truncation-exact.json",
+      "relationship": "Merged HashSig codec exact: little-endian roundtrip, digest payload parsing, truncateHash fibre. Byte codec, not the two digit readings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/research/research/submissions/leanxmss-leansphincs-cross-separation.json",
+      "relationship": "Merged cross-scheme hash-input separation between leanXMSS and leanSPHINCS. Input disjointness, not codeword/digit-reading disjointness."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1188",
+      "relationship": "Open WOTS+C digit byte-packing contribution. Packing of digits into bytes, not the pinned base_2b vs digestDigits reversal or decoder dichotomy."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Dedup 2026-12-24: local contrib index (651 submissions) mentions base2bDigits in the leanSPHINCS target-sum code, encoding-exact and OTS transcript-binding records, and digestDigits in the HashSig codec and leanXMSS binding records, but no record mentions both readings together or relates the two digit orders; the open-PR title sweep shows digit-sum spectrum and byte-packing work, no cross-scheme reading-order classification. Neighbours are disjoint: target-sum code (digit positions, antichain, chain steps within leanSPHINCS), encoding exact (type-7 input injectivity), codec exact (byte roundtrips, truncation), cross-separation (hash-input disjointness between the schemes, not digit readings). This bundle is the exact within-byte reversal relating the two pinned readings and its sharp consequence that the two codeword validity predicates (targets 128 vs 133) are disjoint on every digest.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "relationship": "The pinned leanSPHINCS digit reading and decoder the theorem characterizes.",
+        "title": "LeanSphincs: leanSPHINCS signature scheme definitions"
+      },
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "relationship": "The pinned leanXMSS codeword predicate and decoder the theorem characterizes.",
+        "title": "LeanXmss: leanXMSS signature scheme definitions"
+      }
+    ]
+  },
+  "research_direction": "Exact relation between the two pinned WOTS+C digit readings of one digest: within-byte reversal and disjoint codeword validity.",
+  "schema_version": 3,
+  "title": "Cross-scheme WOTS+C digit order exact: leanSPHINCS base_2b reverses leanXMSS digits in each byte, codewords disjoint (formal)"
+}
