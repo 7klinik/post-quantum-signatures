@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS merkleLevelsFrom exact index-window frontier: invisibility, halving shape, entry formula, sharp calls (formal)",
+  "claim": "For the pinned Sphincs.KeyGenerationAndSigning.merkleLevelsFrom (Statement.LeanSphincs, EthLib pin 7e6e4b91), with levelNode and HashSig.OverPermutation.nodePayload, three exact laws in Id with no hypotheses on the node function, starting height, below list or remaining levels. (1) Index-window invisibility: two node functions agreeing at every height h in (height, height+r] and index j < below.length / 2^(h-height) give identical merkleLevelsFrom outputs; calls outside that window are invisible. (2) Shape and entry formula: the output has exactly r+1 levels, level k <= r has exactly below.length / 2^k entries, and its entry j in range is below.getD j 0 at k=0 and otherwise exactly node (height+k) j applied to nodePayload of the two entries 2j and 2j+1 of level k-1. (3) Sharpness: for every height, d and j there are a below list of length 2^(d+1)*(j+1) and node functions agreeing everywhere except possibly the single call (height+d+1, j) whose level lists differ, so no call in the window can be dropped in general.",
+  "novelty": "Exact window frontier for pinned merkleLevelsFrom: fresh dedup 2026-12-23 finds bricks (4594, generated 2026-12-22) mention merkleLevelsFrom in only one credited statement (PR #3169, an adjacent-pair traversal equality), and no credited height/index-window invisibility, entry formula or single-call sharpness. GitHub search in post-quantum-signatures: the originally assigned layerSignatureOffset layout is already open PR #2389 and the digestValue/truncateMessageDigest fibre is closed PR #2965/#2400, so this candidate pivots to merkleLevelsFrom; nearest neighbours are closed #3526 (failure/halving), #2855 (split at a level) and #2362 (truncation support), none stating window invisibility with sharpness.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3169 (credited, adjacent-pair traversal equals level builder)",
+      "relationship": "Nearest credited neighbour: a traversal equality for 1024 leaves; it does not state height/index-window invisibility, the general entry formula, or single-call sharpness for arbitrary below/remaining."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3526 (closed, merkleLevelsFrom failure frontier)",
+      "relationship": "Closed unmerged: reached-level failure iff and halving lengths in a failure monad; no invisibility window or sharpness."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2855 (closed, merkleLevelsFrom splits at every level)",
+      "relationship": "Closed unmerged: cached-prefix split law; this bundle instead characterizes exactly which node calls can influence the output."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2362 (closed, Merkle levels truncation support)",
+      "relationship": "Closed unmerged: top level reads a leaf prefix; no per-height/per-index call window or entry formula."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #2389 (open, layerSignatureOffset layout)",
+      "relationship": "Open competing PR on the originally assigned layer-offset topic; this candidate deliberately avoids that topic."
+    }
+  ],
+  "research_direction": "Exact call-window frontier for pinned merkleLevelsFrom: invisibility outside the window, entry formula, single-call sharpness.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "EthLib pinned 7e6e4b91 Statement.LeanSphincs merkleLevelsFrom/levelNode; three-gate dedup 2026-12-23 (bricks 4594 merkleLevelsFrom 1 credited mention PR#3169, GitHub open layerSignatureOffset #2389 and closed digestValue #2965/#2400 avoided, merkleLevelsFrom neighbours closed #3526/#2855/#2362)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-merkle-levels-window-exact-frontier.json",
+    "reproduce": "At EthLib root (pin 7e6e4b91): flock state/lean.lock lake env lean --trust=0 -DwarningAsError=true on bundle imports + proof.lean; #print axioms MLF.result gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xF7BfAEcfFAF7414236231a2701Df8c192311900A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection after three-gate deduplication, formalization, proof and local verification by the contributor's agent. Work done by AI coding agents operated by the account holder.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    }
+  },
+  "limitations": "Stated in Id only; no claim for other monads' effects. Sharpness is shown for a single call at the last reached height with a suitably long below list, not for every below list. No claim about merkleLevels callers' concrete node functions, hash collision resistance, or verify acceptance."
+}
