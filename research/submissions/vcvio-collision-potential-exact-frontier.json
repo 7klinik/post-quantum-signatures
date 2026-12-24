@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact slack and charge-optimality frontier of pinned VCVio collisionPotential: tight iff c=n or c=n+1, charge t/2 optimal iff t>=2",
+  "claim": "For the pinned VCVio compressed-oracle collision population potential collisionPotential t n c (call budget t, n calls made, population c), the growth step (query fills a cell) and the stay step (query hits a filled cell) have exactly the same slack against the per-call charge t/2, namely t*(n-c)*(n+1-c)/(2*n*(n+1)) for 0<n<t, so each step is tight exactly when c=n or c=n+1. The per-call charge is optimal in the exact sense: a charge K pays every growth step, and likewise every stay step, for all n<t and all populations c if and only if t=0 (vacuous), or t=1 and K>=0, or t>=2 and K>=t/2; in particular the upstream charge t/2 cannot be lowered for any budget t>=2, while for t=1 the optimal charge drops to 0.",
+  "novelty": "Upstream CollisionPotential proves the growth/stay/idle inequalities at charge t/2, nonnegativity, monotonicity and the rate sum, but states no exact slack formula, no tightness classification, no optimality of the charge t/2 (nor its drop to 0 at t=1). Key-function searches on the track return zero PRs and zero credited-ledger hits (2026-12-24).",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum/Oracle/Compressed/CollisionPotential.lean at pinned VCVio@de1c84d6 (collisionPotential, collisionPotential_growth, collisionPotential_stay, collisionPotential_idle, collisionRate, sum_collisionRate)",
+      "relationship": "Pinned upstream layer characterized here. Upstream gives the growth/stay/idle inequalities at charge t/2 and the rate sum; exact slack formulas, tightness iff, charge optimality with the t=1 boundary are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged artifact xmss-joint-node-recording importing VCVio.Quantum.Oracle.Compressed.Collision, which publicly imports CollisionPotential",
+      "relationship": "Hosted-olean evidence for the import module (rule 53): the isolated verifier already loaded CollisionPotential.olean for a merged claim. That artifact is about XMSS joint node recording, disjoint from potential slack/charge optimality."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4200 (credited): marked replies; PR #4219 (credited): reachable answer sets; PR #4442 (open): hook frontier; PR #4455 (open): epsilon-cell probe; PR #4191/#4224 (closed merit-reject 0): observation traces / parallel-state noninterference",
+      "relationship": "Recent VCVio frontiers by this author; marked-reply pricing, restricted answers, hooks and probe mass are disjoint from the QROM compressed-oracle collision potential, and this frontier is quantitative (exact slack plus charge optimality iff), not a trace/noninterference classification."
+    }
+  ],
+  "research_direction": "QROM signature reductions: exact calibration of the compressed-oracle collision-event population potential and optimality of its per-call charge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened pinned VCVio modules with hosted-olean evidence against the credited ledger (711 submissions, 652 artifacts, 59 notes) and open+closed+merged PRs on 2026-12-24 behind in-judging #4442 hook and #4455 probe-eps and credited #3531/#3857/#3862/#4200/#4219; #4191 ObservationOracle and #4224 parallelStateT merit-reject 0 avoided by a quantitative exact-slack/optimality frontier. collisionPotential/collisionRate/CollisionPotential zero hits in all gates; screened-dead families this round: ProgrammingOracle (closed #3471/#3969), SeededOracle (open #4388), ResourceProfile (closed #3155/#3892), FreshAnswer potential bound (merged #3277 fresh-answer q-epsilon exactness, same concept), drawUntil support (merit-0 pq-theory #3050), answerTape (no hosted-olean chain)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-collision-potential-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-collision-potential-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact slack and charge-optimality frontier for pinned VCVio Quantum.collisionPotential: identical growth/stay slack formula, tightness iff c=n or c=n+1, charge K admissible for all steps iff t=0, or t=1 with K>=0, or t>=2 with K>=t/2. AI-assisted (Muse)."
+  },
+  "limitations": "Exact slack/optimality is for the scalar population potential calibration itself (growth and stay steps at every population c, including populations above the call count); it does not reprove the operator-level leak bound or the (7t+5)t*min(w,t)/(4N) collision bound that consumes this potential, and charge optimality is over all populations c, not only reachable ones c<=n."
+}
