@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact frontier of pinned VCVio reachable answer sets: full, deterministic and nonempty regimes iff, mixing strict",
+  "claim": "For the pinned VCVio restricted-answer reachability layer (OracleComp.reachableWhen, the outputs an oracle program can reach when each query may only return answers from a prescribed set, the programming/forbidden-answer view of ROM adversaries), the three answer-set regimes are exact thresholds over all programs: reachable outputs equal the full support for every program iff every answer set is univ; reachable outputs are subsingleton for every program iff every answer set is subsingleton; and reachable outputs are nonempty for every program iff every answer set is nonempty. Restricting to pointwise intersection of two answer-set families only shrinks reachable outputs into the intersection, and pointwise union only grows them from the union, and both inclusions are strict in general: mixing answers from the two families reaches a pair neither family reaches alone, and an output reachable under each family separately need not be reachable under their intersection. Consequently a two-query program reaches an off-diagonal pair (a, b) with a != b under unrestricted answers, but under no deterministic answer function, so reachable outputs need not come from any consistent oracle.",
+  "novelty": "Upstream ReachableWhen proves only the pure/query/bind equations, monotonicity in the answer sets, and that univ answers recover support. Not stated upstream: the converses making univ, subsingleton and nonempty answer sets exact thresholds quantified over all programs, the union/intersection composition inclusions with strictness witnesses, and the consistency gap that an off-diagonal two-query output is reachable under unrestricted answers but under no deterministic answer function. reachableWhen/reachableUnder searches on the track return zero PRs and zero credited-ledger hits (2026-12-23).",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/ReachableWhen.lean at pinned VCVio@de1c84d6 (reachableWhen, reachableWhen_pure/query/bind/mono, reachableWhen_univ_eq_support)",
+      "relationship": "Pinned upstream layer this result characterizes. Upstream states the structural equations, monotonicity and the univ-equals-support direction only; the three threshold converses, composition strictness and consistency gap are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4191 (open): VCVio ObservationOracle trace exact frontier",
+      "relationship": "In-flight observation-trace leakage work by this author; side-channel traces are disjoint from restricted-answer reachability regimes."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4200 (open): VCVio marked-reply exact frontier",
+      "relationship": "In-flight marked-reply hit pricing by this author; random-oracle hit probability is disjoint from which outputs are reachable under restricted answer sets."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3419 (closed): exact query-count certificate frontier, inhabited/empty answers",
+      "relationship": "Nearest answer-set-adjacent work on the track; it characterizes ExactQueryCount certificates under inhabited or empty answer types, a different object from reachableWhen output regimes over arbitrary answer sets."
+    }
+  ],
+  "research_direction": "ROM/QROM signature reductions: exact restricted-answer reachability regimes for programmed/forbidden oracle answers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened pinned VCVio modules with hosted-olean evidence (transitive imports of credited #3857 ExpectedQueryCount: ExpectedQueryCount -> ProbComp -> EvalDist -> ReachableWhen) against the credited ledger (711 submissions) and open+closed+merged PRs on 2026-12-23 behind in-judging #4191 ObservationOracle and #4200 MarkedReplies and credited #3531 DeferredSampling, #3857 ExpectedQueryCount, #3862 WeightedCap. HasUnpredictableSample was occupied by open #4182 and identical-until-bad by open #4099/closed #2177; reachableWhen/reachableUnder zero hits in all gates, upstream proves only equations, monotonicity and univ-equals-support."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-reachable-answer-set-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-reachable-answer-set-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact frontier for pinned VCVio restricted-answer reachability: univ/subsingleton/nonempty answer sets as exact thresholds over all programs, union/intersection composition inclusions with strictness witnesses, and the off-diagonal consistency gap versus deterministic answer functions. AI-assisted (Muse)."
+  },
+  "limitations": "Regime thresholds are quantified over all programs on a fixed oracle spec; for a single fixed program, full support, determinism or nonemptiness can hold under weaker answer sets that only restrict queries the program never asks. Strictness witnesses are on a one-query Bool-answer spec. Reachability is support-level: no probability, query-count or caching-consistency claim is made beyond the deterministic-answer-function gap."
+}
