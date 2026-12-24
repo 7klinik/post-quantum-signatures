@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio saturating-list covered set exact: covered iff no digits or leaf in S",
+  "claim": "Exact covered-set frontier of the pinned VCVio@de1c84d6 saturating list in the interleaved-target coverage model behind the FORS / SLH-DSA hop (KeyedHash.Covering), where a digest is a hypertree leaf together with one digit per index and Covered L z says every digit of z is matched by some digest of L at the same leaf. Upstream proves the saturation direction (covered_satList: every digest at a leaf of S is covered by satList S), the exact covered mass |S| / 2^h, and that no entry of satList S is covered by the other entries, but never the covered set itself. This candidate proves the full classification at every parameter h, a, k: a digest z is covered by satList S if and only if k = 0 (no digits to cover, the vacuous boundary) or z's leaf lies in S. In particular, for k > 0 leaf membership in S is the exact price of coverage by the saturating list: no digest at a leaf outside S is covered, however its digits are chosen, so the covered set is exactly the leaf cylinder over S. No security bound for a concrete scheme is claimed.",
+  "novelty": "New exact iff over the pinned declarations KeyedHash.Covering.Covered and KeyedHash.Covering.satList: zero bricks mention satList or covered_satList, no satlist/saturating-list slug among 1237 research submissions, and GitHub PR search finds satList and covered_satList zero times (KeyedHash.Covering only in closed #3136 coverage bridge, #3125 and #3164 ITSR bounds, disclosed). Upstream states covered_satList (leaf in S implies covered), evalDist_covered_satList_eq (exact covered mass) and not_covered_satList_erase, but never the converse classification: that for k > 0 a digest at a leaf outside S is uncovered for every digit choice, with the k = 0 vacuous boundary made explicit.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean (Digest, Covered, satList, covered_satList, evalDist_covered_satList_eq, not_covered_satList_erase)",
+      "relationship": "Pinned definitions, the saturation direction and the exact covered mass, disclosed; this candidate proves the exact covered-set classification, which upstream does not state."
+    },
+    {
+      "reference": "Credited PR #3136 (vcvio-covered-reuse-bridge-exact, TapeCoveredReuse iff some coordinate is Covered by the other coordinates) and closed PRs #3125/#3164 (parallel-QROM FORS+C/PORS ITSR bounds importing KeyedHash.Covering)",
+      "relationship": "Tuple-reuse coverage bridge and ITSR security bounds over the same covering model; none classifies which digests the saturating list satList S covers."
+    },
+    {
+      "reference": "Credited/research ITSR slugs itsr-query-bounded-random-oracle-randomized-keys and parallel-qrom-maxdepth-fors-itsr-tight / forsc-grinding-itsr-tight / pors-itsr-tight; this account credited radix codec #2373 and addressed-Merkle #2880, SUF/EUF same-message binding #3825 and SM-DT-rTCR resample support #3955 in judging",
+      "relationship": "ITSR game bounds and disjoint families of this account; none states the satList covered-set frontier."
+    }
+  ],
+  "research_direction": "Hash-based signature interleaved-target coverage: exact covered set of the saturating list in the FORS / SLH-DSA digest model.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Triple dedup 2026-12-22: (1) research-branch tree via gh.py, 1237 submissions, not truncated, no satlist slug (only vcvio-covered-reuse-bridge-exact and ITSR bound slugs, disclosed); (2) bricks.json generated 2026-12-22T04:28:52Z, 4417 bricks, satList 0, covered_satList 0, KeyedHash.Covering neighbours #3136/#2563/#1932 disclosed; (3) GitHub PR search via gh.py (all states): satList 0, covered_satList 0, KeyedHash.Covering 3 (closed #3136/#3125/#3164, disclosed). Pin re-verified 2026-12-22: main .open-math four JSON byte-identical to local post-quantum-signatures-config (protocol clientCommit da044c0f), VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34 in open-policy.json libraries, prefix VCVio policy-allowed; Covering.lean read at that pin via GitHub API (Digest/Covered/satList/covered_satList signatures and variable order (h a k), Finset.mem_image/mem_product shapes from upstream usage in the same file). Statement uses only pinned declarations, zero self-definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-satlist-covered-set-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-satlist-covered-set-exact-frontier.json --lean. Locally verified with Lean 4.36.0: exit 0, axioms within propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xf0f6Ec128A1a6d824D5640972f292e99AbA91EDf",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI agent working for the contributor chose the target after triple dedup (credited slugs, bricks index, open+merged PR titles/theorem names), stated the exact frontier, wrote the plain-Lean proof, and verified it locally with Lean 4.36.0 including the axiom check. No credited dependency bundles are reused."
+  },
+  "limitations": "Covered-set classification only: it gives no probability or security bound and does not instantiate the digest model for a concrete scheme. Exact-form stub compile (Init only, pin-exact stub signatures for Digest/Covered/satList/covered_satList, Finset modelled as predicates with mem_image/mem_product proved at pin shapes, source verbatim inside namespace B_stub) passes with Lean 4.36.0 exit 0, no axioms; the pinned wrapper itself is not compiled locally (no VCVio checkout), so name-level risks remain: Finset.mem_product shape and the DecidableEq (Digest h a k) instance Finset.image synthesizes inside satList, both with upstream precedent in the same pin file (mem_image.mp on satList membership, simp [Finset.mem_product]); hosted preflight should confirm before signing."
+}
