@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact flat-byte decoder for EthLib XMSS signature matrices and equivalence to native prover completeness",
+  "claim": "Given ordered aggregate statements, parse a single row-major signature payload with EthLib exactBytes? and the supplied signature checker. The parser returns a specified matrix iff its rows align with the statements, each row pairs one accepted signature with each public key in order, and the payload is exactly the matrix encoding of length 1556 times the total number of key occurrences. For arbitrary XMSSChecks and XMSSProver, acceptance of the prover output on every successful parse is equivalent to the full native XMSSProver.ProveCompleteOn requirement.",
+  "novelty": "The parser consumes one fixed-width vector per key occurrence, checks it against that key and row message, and returns a residual buffer to the next row. A suffix-preserving round trip and its converse establish exact consumption. At the final row boundary the residual must be empty. This gives a byte-level conformance criterion for all well-shaped native inputs, including zero-key rows and repeated keys. The reverse implication uses the wire witness for each entrywise accepted native matrix, so a parser that simply rejects difficult inputs cannot establish completeness here.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+      "relationship": "Defines the nested positional signature relation and ProveCompleteOn obligation."
+    },
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Base/Bytes.lean",
+      "relationship": "Defines exactBytes? for a fixed-size vector without padding or truncation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3202",
+      "relationship": "Classifies native matrix shape constraints. Here an executable byte parser is proved to cover precisely the required inputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3576",
+      "relationship": "Single-vector codec laws are background. This proof implements checked nested matrix decoding and proves the full native contract equivalence."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2972",
+      "relationship": "Studies zip truncation of already supplied claim-set prover inputs, whereas this parser rejects surplus bytes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2284",
+      "relationship": "Analyzes the particular claim-set prover. Our conformance theorem applies to any native prover and checks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4097",
+      "relationship": "Our later dispatcher consumes unordered tagged replies. Here the input is a contiguous untagged byte stream. We prove exact consumption and both directions of native prover completeness for every statement shape."
+    }
+  ],
+  "research_direction": "Functional correctness of the byte interface to an XMSS aggregate prover",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+        "relationship": "Defines the nested positional signature relation and ProveCompleteOn obligation.",
+        "title": "EthLib Cryptography/Proofs/Xmss/Checks",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Base/Bytes.lean",
+        "relationship": "Defines exactBytes? for a fixed-size vector without padding or truncation.",
+        "title": "EthLib Base/Bytes",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3202",
+        "relationship": "Classifies native matrix shape constraints. Here an executable byte parser is proved to cover precisely the required inputs.",
+        "title": "Exact leanXMSS prover-completeness shape frontier: output unconstrained iff signature matrix shape-mismatched or proof already accepted",
+        "authors": [
+          "sfvh043104"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3576",
+        "relationship": "Single-vector codec laws are background. This proof implements checked nested matrix decoding and proves the full native contract equivalence.",
+        "title": "EthLib leanXMSS exactBytes codec exact dichotomy: decode iff exact size, no truncation/trailing alias, packBytes inverse; sig 1556, pubkey 32 (formal)",
+        "authors": [
+          "htormyspsh"
+        ],
+        "priority_evidence": "Published before this submission."
+      }
+    ],
+    "discovery_basis": "Reviewed native checks and fixed-width bytes, research ledger and public PRs on signature matrices, shape, flat inputs, codecs and completeness."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/flat-signatures.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/flat-signatures.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the decoder and proved row suffix preservation, exact matrix reconstruction, payload size and equivalence to the native completeness contract. This revision preserves the original proof from PR #3973 after registration failed before merit review and discloses subsequent related work."
+  },
+  "limitations": "Statement arrays arrive separately and supply the shape. This signature-only payload excludes keys, messages and row headers. The 1556 bytes are per signature, before aggregate proof generation. No total cost, signing, gas or performance bound is asserted. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A). No FORS predicate or signing budget at 2^16 or 2^20 is assumed. Empty rows still occupy a row in the result and consume zero bytes. Repeated key occurrences each require their own 1556-byte segment."
+}
