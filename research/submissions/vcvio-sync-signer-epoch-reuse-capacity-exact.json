@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact epoch-reuse capacity of pinned VCVio synchronized signer: successes at most distinct epochs, equality iff no first request failed (formal)",
+  "claim": "For the pinned VCVio synchronized-signature signing oracle SyncSignatureAlg.signingKernelOracle (VCVio@de1c84d6, the epoch discipline run by SyncSignatureAlg.interaction/runWithSigningOracle under SigningQueryBound), run deterministically over any list of (epoch,message) queries with any signer kernel from the empty history: (1) every recorded history entry (msg,ans) at an epoch was actually queried at that epoch and ans is exactly the kernel's answer there, so no later same-epoch request overwrites the first record; (2) exactly one answer is returned per query; (3) the number of successful (some) answers is at most the number of distinct queried epochs, hence at most the number of queries, so epoch reuse never yields a second successful signature and a qs-query adversary gets at most min(qs, distinct epochs) successes; (4) this bound is sharp with exact slack: successful answers equal the distinct-epoch count if and only if no recorded answer is none, i.e. every first request at a queried epoch succeeded. Failure burns its epoch exactly like success.",
+  "novelty": "Fresh GitHub search 2026-12-23 on post-quantum-signatures: 'signingKernelOracle' 0 PRs and 'SigningQueryBound' 0 PRs (open+closed). Nearest neighbours: closed #3214 (recorded epochs are exactly the distinct requested epochs) and open #4149 (record invariant) characterize which epochs are recorded, but neither counts successful answers; open #4166 treats a single randomized failure burning its epoch. This result adds the multi-query answer-capacity law: recorded-entry necessity (recorded (msg,ans) implies that exact query occurred and ans is the kernel answer), successes <= distinct queried epochs <= queries, and the sharp equality characterization with exact slack - equality iff no recorded answer is none, so each failed first request costs exactly one success and repeats add zero. Upstream VCVio only has single-step used/unused oracle lemmas; the necessity/sharp-equality direction over a query list is new.",
+  "prior_art": [
+    {
+      "reference": "post-quantum-signatures closed PR #3214 recorded epochs are exactly distinct requested epochs; open PR #4149 synchronized-signature record invariant",
+      "relationship": "These characterize the recorded-epoch set / record invariant. Here the subject is the answer stream of signingKernelOracle: how many some answers a query list can extract, with recorded-entry necessity and the exact equality/slack condition, which the recorded-set results do not imply."
+    },
+    {
+      "reference": "post-quantum-signatures open PR #4166 randomized synchronized signing failure burns epoch; closed #2304 freshness frontier; closed #3220 EUF/SUF gap",
+      "relationship": "#4166 is a single-failure epoch-burning statement in the randomized setting; #2304/#3220 concern freshness/advantage gaps. This is the deterministic multi-query capacity law: failures and successes each burn exactly one epoch, successes are capped by distinct epochs, and the slack is exactly the number of distinct epochs whose first request failed."
+    },
+    {
+      "reference": "VCVio pinned SyncSignatureAlg.Unforgeability upstream lemmas signingKernelOracle_used/unused, record_unused/used/other",
+      "relationship": "Upstream gives one-step sufficiency: a used epoch returns none, an unused epoch records the kernel answer. This submission composes those steps over an arbitrary query list and proves the converse/necessity direction plus the sharp count bound, which is not stated upstream."
+    }
+  ],
+  "research_direction": "Exact epoch-reuse capacity of pinned VCVio synchronized signer: successes vs distinct epochs, sharp equality.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prior-art search 2026-12-23 via gh.py on MuncleUscles/post-quantum-signatures (open+closed): signingKernelOracle 0, SigningQueryBound 0, SyncSignatureAlg 10 (nearest #3214 closed, #4149/#4166/#4254 open, #2304/#3220 closed), strongFresh 1 (#2304). Subject is the pinned top-level entry SyncSignatureAlg.signingKernelOracle in VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34, the signing-oracle epoch discipline consumed by SyncSignatureAlg.interaction/runWithSigningOracle under SigningQueryBound qs (synchronized hash-based signatures, Drake-Khovratovich-Kudinov-Wagner ePrint 2025/055 as cited upstream). Proof: induction over the query list with an exact successful-count formula (initial successes + distinct initially-unused epochs whose final recorded answer is some), from which the bound and iff follow. Compiled in verifier assembled form (import Init + imports + namespace wrap) against the real pinned VCVio module, lake env lean --trust=0, axioms propext/Classical.choice/Quot.sound only. Root statement has zero self-definitions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-sync-signer-epoch-reuse-capacity-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-sync-signer-epoch-reuse-capacity-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x5a429cb8f2A7565bdf61c99c5599BfA0F9C3c640",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Target selection by fresh dedup search against open+closed PRs, derivation of the exact epoch-reuse capacity law with necessity and sharp equality/slack, Lean formalization anchored to the pinned SyncSignatureAlg.signingKernelOracle with no self-defined notions in the root statement, local kernel verification against the real pinned VCVio library, and submission packaging. AI-assisted throughout."
+  },
+  "limitations": "The theorem models the signing oracle deterministically (Id monad, arbitrary kernel function, list of queries from the empty history). It characterizes the epoch-discipline capacity exactly but does not itself bound probabilistic EUF/SUF advantage, key generation, verification correctness, or ambient-oracle/randomized-kernel effects; transferring the count bound to the probabilistic interaction is a separate step. Answers are accumulated in reverse order in the formalization; only their count is claimed."
+}
