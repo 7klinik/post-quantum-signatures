@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Which verifier voting rules preserve EthLib XMSS MergeSoundOn for every shared prover?",
+  "claim": "MergeVotes.result classifies Boolean voting rules over arbitrary indexed XMSS checkers. For every shared prover, individual MergeSoundOn guarantees transfer to the voted aggregate checker exactly when the rule accepts unanimity, is upward closed and is closed under binary intersection of winning profiles. Ordinary two-of-three voting fails the last test because {1,2} and {2,3} can both win while {2} loses.",
+  "novelty": "The forward direction realizes the closure tests through actual EthLib mergers. A pair of statement shapes makes the merged vote profile the intersection. A proof-sensitive checker with a constant-output merger realizes an inclusion from a smaller profile to any larger one. Conversely a finite intersection over the parts gives simultaneous votes and monotonicity transfers them to the output. This identifies the implementation consequence of classical filter closure.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3888",
+      "relationship": "Studies zero prover compatibility with a particular claim-set construction. Here the zero prover supplies separating examples for universal preservation across arbitrary checkers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3897",
+      "relationship": "Our earlier submission asked which entries to retest for a changed claim-set predicate. This proof uses the general merge interface and establishes necessity with explicit verifier families."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3963",
+      "relationship": "Synthesizes a merger for given checks. This theorem fixes a shared merger and changes the checks through a vote."
+    }
+  ],
+  "research_direction": "Composition of independent leanXMSS aggregate checkers under a shared prover",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.Checks",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The pinned public EthLib module predates this submission.",
+        "relationship": "Defines XMSSProver.MergeSoundOn on arrays of statement and proof pairs. Empty, unary, binary and arbitrary finite input arrays are used in the proof."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned interface and searched the Signatures evidence index and open PR titles for related results, including the work cited here. The contribution is the formal integration. No exhaustive literature search or general priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-merge-votes.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-merge-votes.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed the theorem and Lean proof for metaremover. Local Lean checks used selected declarations from the pinned EthLib source. The hosted checker verifies the complete imports."
+  },
+  "limitations": "This is a universal interface theorem. A particular correlated verifier family can allow other rules. The witnesses are abstract EthLib checks and use the zero prover. Only aggregate merge acceptance is studied. The result says nothing about cryptographic validity, single-signature voting, validator honesty or live consensus."
+}
