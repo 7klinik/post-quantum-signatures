@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact EthLib ConcatKdf counter law: period iff mod 2^32, wrap, block extraction, counter separation (formal)",
+  "claim": "Contribution.result, anchored directly on the pinned SP 800-56C concatenation KDF (EthLib@7e6e4b91 EthLib.Cryptography.Hash.ConcatKdf: blocks, concatKdf, with EthLib.Base.ByteOrder.toBE counters and EthLib.Cryptography.Hash.Sha256.hash blocks -- the counter-mode KDF used to expand shared secrets and signer seed material into key streams), proves for every shared secret, fixed-info context, counter, block count and requested length, as quantified conjuncts with a baseline-only root (only pinned declarations and core operations, no candidate definition; the source contains only the root theorem), the exact counter law. Two counters write the same four big-endian counter bytes iff they agree modulo 2^32, and shifting the starting counter by 2^32 changes no block. Block j of blocks z fixedInfo i count is exactly SHA256(toBE 4 (i+j) ++ z ++ fixedInfo), read off at byte offset 32*j. For distinct counters below 2^32 the hashed block inputs differ, so equal blocks at distinct counters are SHA-256 collisions on distinct inputs, never a framing alias. Every accepted length in 1..32 returns exactly the corresponding prefix of the counter-1 block, and every accepted derivation long enough to contain block j has exactly SHA256(toBE 4 (j+1) ++ z ++ fixedInfo) at byte offset 32*j. This is the reusable counter classification for programming, relocating and auditing counter-mode KDF key streams in hash-based signer seed derivation.",
+  "novelty": "Collision scout 2026-12-25 on MuncleUscles/post-quantum-signatures before building, plain anchor phrases over open, merged and closed PRs: 'concatKdf' [closed #2489 admission iff and Z/FixedInfo split aliasing], 'concatenation KDF' [], 'counter-mode KDF' [], 'ConcatKdfError' [closed #2489]. Neighbouring result disclosed: closed #2489 (admission/error frontier and secret/context split aliasing for the same pinned ConcatKdf -- this record deliberately contains no admission iff and no split aliasing; it classifies the counter itself: exact period iff modulo 2^32, wrap invariance of blocks, per-block extraction at exact byte offsets, counter-input separation below 2^32, the first-block window formula and output block extraction, none of which #2489 states). Upstream EthLib proofs (Proofs.Hash.ConcatKdf) give blocks_size, blocks_add, concatKdf ok/error iff, output size and prefix law; they do not state the counter period, wrap, block extraction formula, counter separation or output block extraction. No prior record classifies the ConcatKdf counter.",
+  "prior_art": [
+    {
+      "reference": "Pinned EthLib.Cryptography.Hash.ConcatKdf (EthLib@7e6e4b91): blocks, concatKdf, HASH_LEN, with EthLib.Base.ByteOrder.toBE and EthLib.Cryptography.Hash.Sha256.hash/hash32",
+      "relationship": "The counter-mode KDF, its four-byte big-endian counter encoding and SHA-256 blocks are upstream. This record proves the exact counter period iff, wrap invariance, block and output extraction formulas, counter-input separation and first-block window, none of which the upstream file or its proofs state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2489 (closed): EthLib ConcatKdf admission iff and Z/FixedInfo split aliasing",
+      "relationship": "Admission/error frontier and secret/context split aliasing for the same pinned KDF. This record contains neither; it classifies the counter bytes and block positions instead."
+    }
+  ],
+  "research_direction": "Exact EthLib ConcatKdf counter period, wrap, block extraction and separation law",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Extension: the pinned counter-mode KDF, its counter encoding recursion and block recursion are upstream; the new steps are the explicit four-byte counter form, the period iff via byte-wise congruence, wrap invariance by block induction, block extraction by index induction, counter separation by prefix extraction, and the first-block/output extraction formulas. No candidate definition is introduced; the root references only pinned declarations.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-concatkdf-counter-period-wrap-extraction-law.json",
+    "reproduce": "pnp format + pnp check research/submissions/ethlib-concatkdf-counter-period-wrap-extraction-law.json at the current protocol pin, then hosted preflight / hosted Lean in the Policy v7 verifier. Locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true against a hard stub: ByteOrder.toBE/toBE.go and ConcatKdf blocks/concatKdf copied verbatim from EthLib@7e6e4b91, Sha256.hash opaque with the upstream hash_size signature and hash32 defined exactly as upstream (the proof derives the 32-byte size from hash32, as hosted); no sorry, no candidate definition; triviality self-test simp/decide/omega/rfl all fail on the root."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: ConcatKdf counter classification, formalization, and duplicate check."
+  },
+  "limitations": "Classifies the counter and block positions of the pinned SP 800-56C concatenation KDF itself over every secret, context, counter and length; it does not prove PRF security of SHA-256, secrecy of derived keys, or unforgeability of any signature scheme using the KDF. Hosted verifier must resolve the EthLib@7e6e4b91 pin; if ConcatKdf.blocks/concatKdf, ByteOrder.toBE or Sha256.hash/hash32 changed, re-verify before signing."
+}
