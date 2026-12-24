@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "EthLib XMSS merge synthesis from arities zero through two with no extra persistent states",
+  "claim": "Fix arbitrary EthLib XMSS checks and any indexed family of n permitted output proof byte arrays. Three existence conditions are equivalent. First, some prover meets the output restriction and native merge acceptance requirement only for batches of size at most two, with no obligations on larger inputs. Second, a prover meeting the output restriction satisfies MergeSoundOn for all batches. Third, a one-pass left fold with an initial index, a bytes-to-index classifier and a binary index table satisfies MergeSoundOn using just Fin n as its persistent accumulator, with the supplied base prover’s other fields unchanged.",
+  "novelty": "The batch interface sees only proof bytes, while acceptance depends on hidden statement arrays. Extract the initial index from the empty merge, the classifier from singleton merges and the table from pairs of permitted outputs. Unary acceptance transfers each raw proof to an index for every context in which it was accepted. Binary acceptance extends a prefix invariant over concatenated statements in order, preserving repeats. This gives a streaming implementation even if the original prover is completely unspecified on larger arrays. Neither byte associativity nor an identity proof for arbitrary bytes is required.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+      "relationship": "Defines the native all-arity MergeSoundOn obligation, including empty input and ordered repeated statements."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2158",
+      "relationship": "Characterizes joint existence through acceptance in all batch contexts. Here the output family is fixed and only small arities need witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3255",
+      "relationship": "Characterizes attainable bytes for one input array under context aliasing. Here small merges synthesize an all-arity streaming prover."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3161",
+      "relationship": "Tracks byte growth given a binary schedule. This result constructs a bounded-state fold meeting native merge acceptance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3536",
+      "relationship": "Studies closure under forced acceptance for revocation rather than synthesis with a fixed set of outputs."
+    }
+  ],
+  "research_direction": "Functional correctness of a streaming implementation of XMSSProver.MergeSoundOn",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Checks.lean",
+        "relationship": "Defines the native all-arity MergeSoundOn obligation, including empty input and ordered repeated statements.",
+        "title": "EthLib XMSS Checks",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2158",
+        "relationship": "Characterizes joint existence through acceptance in all batch contexts. Here the output family is fixed and only small arities need witnesses.",
+        "title": "EthLib leanXMSS aggregator composition",
+        "authors": [
+          "Jodians"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3255",
+        "relationship": "Characterizes attainable bytes for one input array under context aliasing. Here small merges synthesize an all-arity streaming prover.",
+        "title": "Exact leanXMSS merge-soundness output frontier: merged bytes attainable iff accepted in every all-accepted statement context sharing the proof array",
+        "authors": [
+          "sfvh043104"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3161",
+        "relationship": "Tracks byte growth given a binary schedule. This result constructs a bounded-state fold meeting native merge acceptance.",
+        "title": "Exact leanXMSS aggregate merge size frontier: leaves-1 merges, final size at most leaf sum + c(leaves-1), equality iff every merge saturates (formal)",
+        "authors": [
+          "linzhi101"
+        ],
+        "priority_evidence": "Published before this submission."
+      }
+    ],
+    "discovery_basis": "Reviewed pinned EthLib checks, the research ledger and public submissions covering merge closure, output aliasing, binary schedules and streaming."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merge-adapter.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/merge-adapter.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa proved the bounded arity equivalence, extraction of the three operations and the ordered prefix invariant implementing native MergeSoundOn. This revision preserves the original proof on PR #3963 after its registration failed before merit review. It updates the research base and clarifies the empty and non-injective output families."
+  },
+  "limitations": "This is an existence theorem for a fixed family of allowed outputs. The synthesized merger may return different bytes. The arity restriction still quantifies over all statements and proof bytes. No executable classifier, transient memory bound, running time bound or finite family for a concrete STARK is asserted. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (N/A, N/A, N/A, N/A, N/A). No FORS predicate or signing budget at 2^16 or 2^20 is assumed. For n = 0 all three existence statements fail, since even an empty batch must have an output index. For n > 0 the indexed outputs may repeat. The theorem does not require a unique encoding for a state."
+}
