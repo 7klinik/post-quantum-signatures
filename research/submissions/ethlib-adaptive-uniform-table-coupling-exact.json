@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Adaptive uniform-table coupling exact: fresh answers iff no reachable repeat, lazy oracle with starting cache (formal)",
+  "claim": "AT.result proves the exact adaptive frontier of EthLib's uniform-table coupling (EthLib.Cryptography.Proofs.RandomOracleTable). An adaptive strategy nx chooses each next oracle cell from the answers so far (history, most recent first); fr is the transcript of q fresh independent uniform answers, tb the transcript of reading one uniform table at the adaptively chosen cells, and nr says no reachable later history ever queries a cell already queried earlier in the q-step run. For every finite answer type R with at least two values and every cell count N: fr and tb have the same law iff nr holds. Sufficiency overwrites the cell about to be read with the fresh answer, which no later history queries again; necessity is a transcript answering a repeated cell differently from its first answer, fresh-possible but table-impossible by repeat consistency. The adaptive lazy-oracle program (query nx at the current history, prepend the answer) run from any starting QueryCache has exactly the law of the cache-overridden uniform table, and from the empty cache the plain uniform table; every decoder of the transcript inherits both couplings. With a starting cache, fresh coupling holds under nr plus never querying a cached cell, and a cached first cell obstructs it. No-repeat depth is at most N and this is sharp (length-mod-N strategy). Consequences in the root: one query always couples, two queries couple iff the second cell avoids the first on every first answer, a constant strategy never couples beyond one query, a history-determining strategy couples, nr is monotone in depth, exact support characterizations of fresh/table/cache transcripts, run length, prefix and split laws, and a repeat witness from failure of nr.",
+  "novelty": "Credited #3487 proves the fixed-list frontier (independent samples are uniform-table reads for all decoders iff the listed cells are distinct) and states verbatim that it does not treat adaptive position choice depending on earlier answers or a starting cache. This record closes exactly those two gaps for adaptive strategies: the next cell is an arbitrary function of the answer history, and the iff is no reachable repeat along any answer path, not distinctness of a list fixed in advance. It also proves the adaptive lazy oracle with an arbitrary starting QueryCache equals the cache-overridden uniform table (upstream run_mapM_query_evalDistEq is the fixed-list form), fresh coupling under cache avoidance, obstruction from a cached first cell, and the sharp depth capacity q<=N. #3277 prices fresh answers by a q*epsilon bad-cache bound, #3928/#3743/#3177/#3305 and open #4130 are lazy-permutation cache laws (partial bijection, extension census, compatibility, falling-factorial and tagged transcript probabilities for deterministic query lists), and #3969 classifies programming-oracle invisibility; none states an adaptive fresh-versus-table transcript coupling or its no-repeat frontier.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3487",
+      "relationship": "Strongest precedent: fixed list of positions, fixed cell map, coupling iff listed cells distinct; limitations state adaptive position choice and starting cache are not treated. This record closes both gaps: history-dependent next cell, no-reachable-repeat iff, adaptive lazy oracle from any starting cache."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3277",
+      "relationship": "Prices bad-cache probability by q*epsilon from a per-fresh-answer bound over an abstract oracle spec. It bounds an event probability; it does not couple fresh answers to a uniform table or characterize when the transcript laws are equal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3928",
+      "relationship": "Independent-answers permutation-oracle cache flag frontier (partial bijection / permutation extension). Bijective oracle cache consistency, not function-oracle table coupling for adaptive strategies."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3743",
+      "relationship": "Counts agreeing permutations of a consistent lazy-permutation cache. No adaptive query strategy, no fresh-versus-table transcript law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3177",
+      "relationship": "Extendability of a lazy-permutation cache iff pairwise compatibility. Compatibility of recorded pairs, not equality in distribution of adaptive transcripts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3305",
+      "relationship": "Falling-factorial joint laws of the lazy random permutation under distinct fresh queries. Permutation oracle probabilities, not the function-oracle adaptive coupling frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3969",
+      "relationship": "Programming a cached oracle is undetectable iff programmed points already return the programmed values. Oracle programming invisibility, not fresh answers versus uniform table under adaptive cell choice."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4130",
+      "relationship": "Open: exact transcript probability for a deterministic tagged lazy-permutation query list; limitations state adaptive adversaries are not modelled. Different oracle (permutation) and non-adaptive list."
+    }
+  ],
+  "research_direction": "Hash-based signatures in the random-oracle model: exact adaptive uniform-table coupling frontier for EthLib lazy-oracle transcripts.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3487",
+        "title": "Independent samples are uniform-table reads for all decoders iff cells distinct (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Strongest precedent: fixed list of positions, fixed cell map, coupling iff listed cells distinct; limitations state adaptive position choice and starting cache are not treated. This record closes both gaps: history-dependent next cell, no-reachable-repeat iff, adaptive lazy oracle from any starting cache.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3277",
+        "title": "Fresh-answer estimate is exactly the q * epsilon ROM bound for all budgeted adversaries (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Prices bad-cache probability by q*epsilon from a per-fresh-answer bound over an abstract oracle spec. It bounds an event probability; it does not couple fresh answers to a uniform table or characterize when the transcript laws are equal.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3928",
+        "title": "Exact independent-answers flag frontier at EthLib@7e6e4b91: flag unraised iff cache is a partial bijection iff a permutation extends it (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Independent-answers permutation-oracle cache flag frontier (partial bijection / permutation extension). Bijective oracle cache consistency, not function-oracle table coupling for adaptive strategies.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3743",
+        "title": "Lazy-permutation extension census: a consistent EthLib cache has exactly (N-m)! agreeing permutations and uniformExtension mass 1/(N-m)!",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Counts agreeing permutations of a consistent lazy-permutation cache. No adaptive query strategy, no fresh-versus-table transcript law.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Read credited #3487 and its limitations (adaptive position choice and starting cache untreated) over EthLib.Cryptography.Proofs.RandomOracleTable, whose upstream lemmas mapM_uniformSample_evalDistEq and run_mapM_query_evalDistEq are fixed-list forms. Generalized the cell list to a history-dependent strategy and the cache to an arbitrary starting QueryCache. Collision check over the credited/open corpus and live GitHub PR search (all states) for adaptive uniform table, table coupling, lazy oracle adaptive table and mapM_uniformSample adaptive found no such statement."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-adaptive-uniform-table-coupling-exact.json",
+    "reproduce": "Compile the artifact with Lean 4.36.0 against the pinned EthLib stack (import EthLib.Cryptography.Proofs.RandomOracleTable) and audit AT.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt over the pinned upstream definitions. The fixed-list uniform-table coupling is the cited credited precedent; the adaptive no-reachable-repeat frontier, starting-cache lazy-oracle coupling and capacity bound are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Classical exact equality in distribution for deterministic adaptive strategies whose next cell depends only on the answer history, over a finite answer type; strategies with private coins, signing/programming oracles, and quantum queries (QROM) are not modeled. Necessity and the cached-first-cell obstruction need at least two answers. The starting-cache fresh coupling is stated under cache avoidance plus no reachable repeat, with obstruction proved for a cached first cell; a cached cell first reached only on some later history is not separately classified. Depth is a fixed q; early stopping is not treated."
+}
