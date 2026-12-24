@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio one-way function exact frontier: card-weighted advantage is the fiber-hit sum, zero/one iff supported outputs",
+  "research_direction": "Hash-based one-wayness exactness: OneWay owfExperiment/owfAdvantage (VCVio de1c84d6)",
+  "claim": "Contribution.result, zero custom definitions over pinned VCVio OneWay (Verified-zkEVM/VCVio@de1c84d6), the one-wayness game hash-based signatures rest on: for f : X -> Y with X sampleable/finite and any OWFAdversary adv, (1) |X| * owfAdvantage f adv = sum over x of Pr{let x' <- adv (f x)}[f x' = f x], the exact fiber-hit decomposition of the inversion advantage; (2) owfAdvantage f adv = 0 iff every supported adversary output on every challenge f x is a non-preimage (f x' != f x); (3) owfAdvantage f adv = 1 iff every supported adversary output on every challenge f x is a preimage (f x' = f x); (4) if f is injective the fiber collapses to exact recovery: |X| * owfAdvantage f adv = sum over x of Pr{let x' <- adv (f x)}[x' = x].",
+  "novelty": "Gap scan 2026-12-22: this track's GitHub PR search returns owfExperiment, owfAdvantage, owfRun, 'owf advantage' and 'function inversion experiment' zero hits each, and the local novelty index returns zero for owfExperiment/owfAdvantage/trapdoorPermutation. Generic 'one-way advantage exact' returns only open #1739 (leanXMSS chain-layer forgery/collision, a concrete scheme statement) and closed #1106 (multi-target counter search pricing), neither touching the pinned OneWay game. Nearest occupied families are disjoint cores: KeyedHashFamily collision advantage (closed #3393), SM-DT-PRE tweakable-hash preimage reductions (closed #1908/#1876), HashAndSign collision transplant (closed #3398, merit-rejected), logged-oracles (credited #2592) and the Fiat-Shamir sigma support #3717 (closed 2026-12-22, merit-rejected 0 pts after Lean pass; different core object and statement form here: quantitative one-wayness advantage accounting, not sigma sign/verify support). Upstream OneWay.lean defines owfRun/owfExperiment/owfAdvantage with no theorems at all; the exact card-weighted fiber-hit decomposition, the sharp zero/one supported-output criteria and the injective exact-recovery collapse are the content here. The previous staged reserves' cores were taken (replay-fork by open #3871, vector-commitment position binding by open #3939), so a different core object was required; this is it.",
+  "limitations": "Exact advantage accounting for the abstract one-wayness experiment only: it does not bound the advantage for any concrete f (that needs a hardness assumption or a concrete analysis), does not treat trapdoor permutations, multi-target or quantum adversaries, and the zero/one criteria are support-level (a supported preimage output makes the advantage positive but not large). Zero custom definitions; stated over pinned owfAdvantage/owfExperiment and OWFAdversary only.",
+  "prior_art": [
+    {
+      "reference": "Verified-zkEVM/VCVio@de1c84d6 VCVio/CryptoFoundations/HardnessAssumptions/OneWay.lean (OWFAdversary, owfRun, owfExperiment, owfAdvantage)",
+      "relationship": "Supplies the game and advantage definitions; upstream proves no theorem about them (no decomposition, no zero/one criteria, no injective collapse), which are the content here."
+    },
+    {
+      "reference": "post-quantum-signatures closed PR #3393 (KeyedHashFamily collision advantage frontier)",
+      "relationship": "Different core object and game: keyed-hash collision finding over sampled keys, not unkeyed one-way inversion of a uniform challenge; no owfExperiment/owfAdvantage statement."
+    },
+    {
+      "reference": "post-quantum-signatures closed PRs #1908/#1876 (SM-DT-PRE / SM-DT-OpenPRE tweakable-hash preimage reductions)",
+      "relationship": "Different core: multi-target tweakable-hash preimage resistance with collection oracles and reduction losses, not the exact advantage of the plain OneWay experiment."
+    },
+    {
+      "reference": "post-quantum-signatures open PR #1739 and closed PR #1106 (generic 'one-way advantage' word hits)",
+      "relationship": "Disclosed near-duplicate wording only: #1739 is a leanXMSS chain-layer forgery/collision statement and #1106 prices multi-target counter search; neither references owfExperiment/owfAdvantage or proves a fiber-hit decomposition."
+    },
+    {
+      "reference": "post-quantum-signatures closed PR #3398 (HashAndSign collision transplant, merit-rejected), credited #2592 (logged oracles), closed #3717 (merit-rejected 2026-12-22) (Fiat-Shamir sigma support), open #3871/#3939 (took the previous reserves' replay-fork and position-binding cores)",
+      "relationship": "All disjoint core objects; disclosed because they bound the scan space and forced this reserve onto a new core. No shared statement form beyond exact-spec accounting."
+    }
+  ],
+  "evidence": {
+    "artifact_path": "research/artifacts/vcvio-owf-advantage-exact-frontier.json",
+    "kind": "formal",
+    "reproduce": "Local: lean --trust=0 (Lean 4.36.0, pinned VCVio de1c84d6), imports [VCVio.CryptoFoundations.HardnessAssumptions.OneWay], exit 0, axioms propext/Classical.choice/Quot.sound; proof_gate PASS (see GATE.md for canonical/triviality measurements). Hosted: pnp preflight then 6-checker Lean verification after the signed claim."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark-1.3"
+    },
+    "contributions": "Muse (Muse Spark 1.3) identified the gap by scanning pinned VCVio signature/ROM/commitment/hardness modules against this track's PR record (owfExperiment/owfAdvantage return zero covering PRs; tweakable-hash SM-DT, universal-hash, incomparable-encoding, PRF, MacAlg, hash-chain and SignatureAlg tagged/routed families are occupied), wrote the zero-custom-definition exact advantage decomposition and zero/one/injective criteria and proof, and verified it locally; the user directed the work and owns the GitHub account and the Studio wallet.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xF889F289cC2C045eD67494D0A994641c820af381"
+  },
+  "provenance": {
+    "mode": "discovery",
+    "discovery_basis": "Definition-level gap scan 2026-12-22: pinned VCVio CryptoFoundations modules matched against this track's merged/open PRs by core function name and generic concept; TweakableHash/SM-DT (23 hits, closed #3055/#3085/#3086), UniversalHash (closed #1177/#3485), IncomparableEncoding (open #3667/#3651), PRF (closed #3524), MacAlg (closed #3600), EntropySmoothing (open #3740), Rewinding (closed #3510), SignatureAlg Tagged (open #3616) and Routed (open #3812) are occupied, while owfExperiment/owfAdvantage/owfRun and generic 'owf advantage'/'function inversion experiment' return zero. The previous staged reserves' cores were taken by open #3871 (replay-fork) and open #3939 (vector-commitment position binding), so a different core object was required. Ordinary in-scope exact-spec proof under the current objective (one-wayness foundation of hash-based signatures, pinned VCVio).",
+    "sources": [
+      {
+        "authors": [
+          "Verified-zkEVM contributors"
+        ],
+        "priority_evidence": "Policy v7 pin VCVio@de1c84d6a948a3f7f6b379d94dd4358904188b34 for this track.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/OneWay.lean",
+        "relationship": "Defines OWFAdversary, owfRun, owfExperiment and owfAdvantage; the theorem is stated over these pinned definitions.",
+        "title": "VCVio OneWay hardness assumption (pinned de1c84d6)"
+      }
+    ]
+  }
+}
