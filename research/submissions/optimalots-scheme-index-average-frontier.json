@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact index-average frontier for OptimalOTS DAG schemes: frequency double-counting, root evaluated at every index, average sandwich sharp (formal)",
+  "claim": "For every pinned OptimalOTS.Dag.Scheme (numCuts = 2^115 disclosure cuts, one per valid signature index), the bundle proves the exact index-average law of the whole cut family: total revealed bits over all indices equals the per-node sum of len v times the number of indices disclosing v, total reconstruction cost equals the per-node sum of nodeCost v times the number of indices evaluating v, and total verification cost is numCuts * idxCost plus that frequency-weighted node sum. The root is evaluated at every index, so every verification pays idxCost plus at least one root compression and the total pays numCuts * (idxCost + 1) at least; total revealed bits are at most numCuts * (maxSignatureBits - nonceBits). Some index costs at most the average verification cost and some index at least it, and if all indices cost at most (resp. at least) c with total exactly numCuts * c then every index costs exactly c. Both extremes are sharp: an explicit constant-cut scheme has all indices equal, and an explicit scheme disclosing node 1 at index zero and node 0 elsewhere (source-hash-hash chain) has verify costs 2 and 3, with the cheapest index strictly below the average and the dearest strictly above it. No signature tuple is claimed; this is the exact whole-family average frontier of the pinned DAG contract.",
+  "novelty": "Searched 2026-12-24: open/closed/merged PRs for OptimalOTS DAG average, frequency, double counting, sum over indices, index average, Scheme sets, numCuts sets, minimum verifyCost and root evaluated at every index returned no rival; the merged research tree (1261 submissions in the local fork checkout) has no optimalots average/frequency/index-family slug. Nearest work differs in kind: our credited #1207 and #4048 prove single-cut and two-cut disclosure laws, merged #2693 proves per-cut visited-path/cost facts including reconstructCost <= keygenCost and the verifyCost range, merged #2971 proves the root-free per-cut minimum, and open #2597 normalizes one cut to its reached part. None sums over the full Fin numCuts index family, double-counts disclosure/evaluation frequencies, or sandwiches the average verification cost with equality classification and sharp constant/spread schemes.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged PR #4048 optimalots-two-cut-disclosure-lattice (this wallet)",
+      "relationship": "Pair law for two disclosure cuts of one graph. This submission sums over the entire Scheme index family (all 2^115 cuts) and proves frequency double-counting and the average sandwich, which do not follow from the pair law."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged PR #1207 dag-disclosure-exact (this wallet)",
+      "relationship": "Single-cut evaluated antitonicity and splitting equalities. No index-family sums or frequencies."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged PR #2693 visited-path and cost frontier",
+      "relationship": "Per-cut path characterization, reconstructCost <= keygenCost with equality criterion, verifyCost range 2..1048577. It bounds individual indices; it does not total over the index family or classify average equality."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged PR #2971 root-free reconstruct-cost frontier",
+      "relationship": "Minimum reconstruction cost over root-free cuts is the root hash. This submission instead fixes a Scheme and totals its own cuts, proving the root is evaluated at every one of its indices."
+    },
+    {
+      "reference": "leanEthereum/ots.golf-dev@8b140a99 formal/OptimalOTS/Dag.lean",
+      "relationship": "Pinned Scheme, sets, verifyCost, evaluated, revealBits and numCuts definitions quantified over; no proof is taken from it."
+    }
+  ],
+  "research_direction": "OptimalOTS DAG scheme index family: exact frequency double-counting, root-at-every-index floor and average verification-cost sandwich",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99/formal/OptimalOTS/Dag.lean",
+        "title": "The DAG signature contract (OptimalOTS.Dag)",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Pinned graph, scheme, cut-family and cost definitions that the theorem quantifies over; no proof is taken from it.",
+        "priority_evidence": "OptimalOTS@8b140a99 is the Policy v7 pin named in the track README/AGENTS.md at search time 2026-12-24 (Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842)."
+      }
+    ],
+    "discovery_basis": "On 2026-12-24 searched open/closed/merged track PRs for OptimalOTS DAG average/frequency/double-counting/index-family terms and scanned merged submission slugs for optimalots average/index neighbours (none). The mathematics is Finset double counting over Fin numCuts, root membership in every evaluated set from Scheme.root_not_mem, sum-versus-average sandwich by strict-sum contradiction, equality classification by strict-sum, and two explicit witness schemes on a source-hash-hash chain checked by closed visited-set invariants. Local kernel check: Lean 4.36.0 against a faithful shim of the pinned structural declarations (VCVio oracle parts not used), axioms propext/Classical.choice/Quot.sound only. No new cryptographic security bound is claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-scheme-index-average-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/optimalots-scheme-index-average-frontier.json --lean, or the hosted preflight on the PR for the 6-checker verification."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x65ba277cC12aE05035f28F285C969714f00c6474",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "Statement selection, Lean proof (index-family double counting, root-at-every-index floor, average sandwich and equality classification, explicit constant and spread witness schemes), duplicate search, and submission packaging were performed by the contributor agent for this wallet; no other contributor work is claimed."
+  },
+  "limitations": "Structural family-average law only: it totals revealed bits and verification cost over the pinned Scheme cut family and does not by itself bound forgery probability, the index distribution induced by message/nonce hashing, oracle query cost of an attacker, or security of any concrete scheme; the average is over the uniform index family Fin numCuts, not over signer trials."
+}
