@@ -1,0 +1,83 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Minimum run cost for lossless leanXMSS path coding from two cached signatures with exact verification preservation",
+  "claim": "Archive.result constructs a minimum-cost description of the 32 native authentication digests relative to two arbitrary cached signature fields. Each position is a literal or copies the corresponding level of either cache. The tariff is 17 bytes per literal and one byte per maximal consecutive run from the same cache. For every input the dynamic program returns an exact path, costs no more than every description decoding to that path, restores the entire native SignatureFields and toBytes output and preserves verifyFields for every pure permutation, public key and message.",
+  "novelty": "For equal digests at a level, choosing the first matching archive may split a longer run. The recurrence computes all three incoming modes at every suffix and charges switches explicitly. Its induction proves exact decoding and domination of every decodable competitor by separating literal and both copy heads. This handles arbitrary paths without an accepted anchor, inferred Merkle intermediates, consecutive indices or a common key assumption. It changes only transport, retaining the ordinary verification computation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L104-L141",
+      "relationship": "Pinned signature representation consumed and reconstructed by this planner."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4131",
+      "relationship": "Selects an accepted archive neighbour and reconstructs through a fork. Here both arbitrary caches are available level by level with no intermediate hashes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1309",
+      "relationship": "Uses consecutive path changes. Here both reference paths and the target are arbitrary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3719",
+      "relationship": "Native field serialization. The transport planner must recover the fields before ordinary serialization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/793",
+      "relationship": "Checkpoint replay budgets instead of a per-level archive token compiler."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4576",
+      "relationship": "Produces a cache from selected leaf requests. This work instead encodes a supplied path using two supplied paths."
+    }
+  ],
+  "research_direction": "Implementation correctness and signature transport for leanXMSS authentication paths",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L104-L141",
+        "relationship": "Pinned signature representation consumed and reconstructed by this planner.",
+        "title": "LeanXMSS signature fields and wire layout",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4131",
+        "relationship": "Selects an accepted archive neighbour and reconstructs through a fork. Here both arbitrary caches are available level by level with no intermediate hashes.",
+        "title": "feat(xmss): verify signature prefixes using archived paths",
+        "authors": [
+          "kimpers"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1309",
+        "relationship": "Uses consecutive path changes. Here both reference paths and the target are arbitrary.",
+        "title": "XMSS consecutive-leaf auth-path delta cache law: changed heights exactly at/below the carry, exact lifetime transmission 2^(H+1)-2 nodes (formal)",
+        "authors": [
+          "orisade2"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared direct native wire preservation with archived-prefix verification, consecutive path deltas and checkpoint schedules."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/archive-path.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/archive-path.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the three-mode path planner and proved optimality, exact reconstruction, byte equality and verification preservation."
+  },
+  "limitations": "This proves optimality in the specified token grammar only. One literal tag plus a 16-byte digest costs 17. One run header can identify either cache and lengths 1 through 32. The byte tariff is formalized, not a physical bitstream decoder, and the two reference paths must be identically available. The 1044-byte nonpath prefix is unchanged. An ordinary uncompressed path may be cheaper. Native leanXMSS tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) = (1556, N/A, N/A, N/A, N/A). No FORS predicate, signing budget, speed or security result is claimed."
+}
