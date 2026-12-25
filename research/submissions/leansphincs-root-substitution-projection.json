@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS PK.root substitution forces H_msg projection move: same PK.seed and signature accept two roots only if index or FORS leaves differ (formal)",
+  "claim": "What is proved: over the pinned Statement.LeanSphincs verifier (LeanVM@b813e679, Verification.verifyFields / messageDigest / digestIndex / digestForsLeaves / forsRecover / verifyLayers), for every permutation pi, fixed PK.seed, signature fields sigma, roots r and r' and messages M and M', if sigma verifies under both (PK.seed, r) on M and (PK.seed, r') on M', then: (1) if the two H_msg digests H_msg(R, PK.seed, r, M) and H_msg(R, PK.seed, r', M') agree on the projection verification consumes (the 26-bit hypertree index digestIndex and all 24 FORS leaves digestForsLeaves), then r = r'; (2) consequently r != r' forces the projection to move - the index differs or some FORS leaf differs; (3) a fortiori equal full digests force r = r'; (4) the same conclusion at the byte level for EthLib's pinned leanSPHINCS key/signature types (EthLib.Cryptography.HashSignatures.Sphincs.PublicKey/Signature): two 32-byte keys with equal PK.seed fields accepting one 7740-byte signature on one message with equal digest projections have equal PK.root fields. In the S-CEO game (same message, honest signature, substituted key keeping PK.seed but changing PK.root) this says at most one root per digest-projection class can accept, so any successful PK.root substitution must move the index or a FORS leaf and the hypertree walk from the FORS key recovered at the moved projection must land exactly on the substituted root. Why it matters: credited #4302 proves exclusive ownership against PK.seed substitution ((q+880)/2^48 up to the 1,182,000,000 signature limit) and states in its limitations that claims keeping the honest PK.seed but changing PK.root are not covered; this is the deterministic core of that missing half, the exact reduction a probabilistic PK.root S-CEO bound must price, usable by leanSPHINCS aggregation/wallet verifiers that re-key a signature under a substituted root and by whoever proves the remaining honest-structure bound. Hypotheses are satisfiable: honest key generation and signing produce an accepting (PK.seed, PK.root, M, sigma) (upstream leanSPHINCS correctness), and taking r' = r, M' = M meets every hypothesis with equal projections. What is not covered: no probability bound is claimed - pricing how often a moved projection still walks to the substituted root is the remaining honest-structure argument; PK.seed substitution is #4302, not reproved; no quantum adversary; the statement is about the pinned field-level verifier for every permutation pi, including Keccak-f[1600] as a special case.",
+  "novelty": "First PK.root-side exclusive-ownership statement for native leanSPHINCS: #4302 (merged, credited) covers only PK.seed substitution and explicitly leaves same-seed root change uncovered; this piece proves that half's deterministic core - projection-fixed root substitution is impossible, for every permutation and even across two messages. It is not the generic BUFF bound of open #4473 (an abstract transform with an attached digest, QROM, no leanSPHINCS verifier), nor the two-phase fresh-key RP bound of credited #685 (which charges honest calls, excludes keys already hashed with R, and gives no per-projection uniqueness), nor the byte-level verify dichotomy of open #4433 (accept iff the walk reaches PK.root for one key; no two-root comparison, no projection statement), nor the H_msg input injectivity of credited #1668 (inputs differ, but nothing about acceptance), nor the message-binding fiber of credited #626 (one key, two messages; no root variation).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4302",
+      "relationship": "Credited leanSPHINCS exclusive ownership against PK.seed substitution, (q+880)/2^48 up to the signature limit, adaptive SUF-CMA format, RP model. Its limitations state claims whose key keeps the honest PK.seed but changes PK.root are not covered and full S-CEO needs honest-structure arguments for shared-parameter runs. This piece proves the deterministic core of exactly that uncovered PK.root half: same seed, same signature, two accepting roots force the H_msg index/FORS-leaf projection to move. No probability bound is claimed here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/685",
+      "relationship": "Credited leanSPHINCS key binding: two-phase game, fresh key accepting a given signature costs 21(N+q)^2 2^-128 in the RP model, honest calls charged, keys already hashed with R excluded. Different statement: this piece is deterministic, for every permutation, fixes PK.seed, compares two accepting roots (even across messages), and gives exact per-projection uniqueness rather than a game probability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4473",
+      "relationship": "Open QROM bounds for the generic BUFF transform (attached digest H(k,m), abstract base scheme). Adjacent, not covering: no leanSPHINCS verifier, no PK.seed/PK.root split, no digestIndex/digestForsLeaves projection; this piece is about the native pinned verifier where H_msg already absorbs PK.root."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4433",
+      "relationship": "Open exact byte-level verify dichotomy for one key (accept iff the hypertree walk reaches PK.root). This piece compares two roots under one PK.seed and one signature and proves the projection must move; the dichotomy alone states no two-root or projection conclusion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1668",
+      "relationship": "Credited exact H_msg input package: 84-byte R||PK.seed||PK.root||M||BE32(i) jointly injective. Input injectivity says the digest inputs differ when the root changes; this piece proves the acceptance consequence - the consumed projection (index and FORS leaves) cannot stay fixed across two accepting roots."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/626",
+      "relationship": "Credited leanSPHINCS message binding fiber: one key, two messages with same digestIndex and recovered FORS key verify alike. This piece fixes PK.seed and the signature and varies PK.root (and the message), proving two accepting roots cannot share the index/FORS-leaf projection - the root-substitution direction #626 does not state."
+    }
+  ],
+  "research_direction": "Full S-CEO exclusive ownership for leanSPHINCS: PK.root substitution bound completing #4302's PK.seed half",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Limitations gap in credited #4302 (PK.seed substitution exclusive ownership): its record states claims keeping the honest PK.seed but changing PK.root are not covered. Reading the pinned Statement.LeanSphincs verifier, verification consumes the root only through H_msg's index/FORS-leaf projection and the final root comparison, while forsRecover/verifyLayers depend on PK.seed, index, leaves and the signature alone - so two accepting roots with equal projections coincide. This piece formalizes that deterministic reduction."
+  },
+  "limitations": "Deterministic core only: no probability bound for PK.root substitution is claimed; pricing a moved projection whose walk lands on the substituted root remains the honest-structure argument #4302 flags. PK.seed substitution is not reproved (credited #4302). Field-level verifier Statement.LeanSphincs for every permutation pi; no quantum adversary statement.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-root-substitution-projection.json",
+    "reproduce": "Run pnp check on this submission; source compiles against pinned EthLib@7e6e4b91 (EthLib.Cryptography.Proofs.HashSignatures, re-exporting Statement.LeanSphincs at LeanVM@b813e679) with only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the deterministic PK.root-substitution core of leanSPHINCS exclusive ownership (two accepting roots under one PK.seed and signature force the H_msg index/FORS-leaf projection to move) over the pinned Statement.LeanSphincs verifier."
+  }
+}
