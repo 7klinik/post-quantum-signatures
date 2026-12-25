@@ -1,0 +1,87 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact send masks for an ordered leanXMSS signature decoder under archived record loss",
+  "claim": "Fix a duplicate-free directory of archived leanXMSS indices, a non-full path transmission mask and the lowest omitted height. The target and archived signatures have the corresponding native paths in one tree. With correct nonpath fields and transmitted words, the ordered decoder returns the exact original Signature after every loss of at most f whole records iff the mask includes all heights with at most f matching indices at the same tree position. These mandatory heights form a prefix. The same condition is necessary and sufficient for structural reuse allowing different donors at different heights. The decoder considers the first f+1 matching indices at the lowest omission. It reads until the first survivor and uses its parsed path for all omissions.",
+  "novelty": "The order of decisions matters. The sender commits before record loss, the receiver chooses after loss, and a per-height choice could in principle outperform a single donor. Because matching positions form nested sets, a shortlist chosen at the lowest omission simultaneously covers every omission. An adverse removal of all matches at a single mandatory level proves necessity. The ordered reader reaches the same admission frontier as an adaptive per-height planner. Its proof follows actual donor reads, the typed treePath, field parsing and serialization back to the original signature. If every height is mandatory, no non-full mask succeeds.",
+  "research_direction": "Loss-tolerant reconstruction of same-tree leanXMSS authentication paths",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4131",
+      "relationship": "Uses a stored signature and verifier fold nodes for a splice involving a particular archive and a byte-level verifier. We allow only path entries but optimize a mask before any of several records can disappear."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/976",
+      "relationship": "Pairwise common-prefix structure is the basis for the nested support sets. Our quantifiers concern a pool, optional per-level donors and arbitrary losses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1309",
+      "relationship": "Consecutive-leaf deltas use the immediately preceding path. We permit arbitrary nonconsecutive pools and preset losses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/541",
+      "relationship": "The shared suffix for a pair of arbitrary leaves is prior work. Here the donor is selected after record losses from a fixed directory."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3329",
+      "relationship": "Mixing paths height by height already uses the block criterion. We prove that even this flexible choice cannot beat the bounded ordered reader under the same mask."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3808",
+      "relationship": "Replication alone gives a count bound. Our criterion is equivalent to successful reconstruction of the original serialized signature by the supplied decoder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3870",
+      "relationship": "Links availability and placement to the result of a verifier. This theorem instead concerns recovery of a complete signature with no per-height donor switching."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_xmss/LeanXmss/Codec.lean",
+        "title": "leanXMSS byte codec",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Uses the native round trip from a serialized signature through its parsed fields.",
+        "priority_evidence": "Public source revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned for Policy v7."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean#L368-L381",
+        "title": "leanXMSS tree nodes and path",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Uses the actual treePath keyed by sibling positions at 32 heights.",
+        "priority_evidence": "Public source revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned for Policy v7."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean#L89-L100",
+        "title": "Indexed sequencing",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Evaluates sequenceFin on a fixed pure backend.",
+        "priority_evidence": "Public source revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned for Policy v7."
+      }
+    ],
+    "discovery_basis": "Compared prior work on archived paths, suffixes, delta updates, shared siblings, caches, unavailability and receipt splices. The nested dyadic structure itself is known. Search coverage depends on public indexing and terminology."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-path-reserve-under-record-loss.json",
+    "reproduce": "Run pnp check research/submissions/xmss-path-reserve-under-record-loss.json --lean using the pinned Policy v7 verifier. Select PathPool.exactRecovery."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "AI-assisted research with OpenAI Codex. Codex drafted the theorem and proof. Separate Codex sessions performed technical reproduction and a prior-art assessment."
+  },
+  "limitations": "Requires paths equal to native paths in one fixed tree, a supplied index directory, at least one omitted height, a correct header and correct transmitted words. No archive authentication or physical I/O cost is inferred. Only archived siblings at matching structural positions may be reused. No intermediate fold nodes, recomputation, equality of digests across distinct positions, metadata overhead or general compression lower bound is modeled. Loss means whole archived records are unavailable. No verifier acceptance, malicious input, or security claim is made."
+}
