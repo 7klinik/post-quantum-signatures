@@ -1,0 +1,82 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "leanSPHINCS FORS deadline admission and ordered recovery with separately arriving opening words",
+  "claim": "Each of the 24 pinned FORS trees runs on one lane for 11 consecutive ticks. Its secret and ten siblings may arrive separately. Word j must be present by the start of tick j of that tree. Write R_i = max_j (arrival[i,j] - j), with truncated subtraction, and w_i = (T - R_i) div 11. A calendar finishing every tree by T on L lanes exists iff for each i, the number of k with w_k ≤ w_i is at most L times w_i. A canonical packing by increasing (w_i,i) meets the same deadline whenever feasible. A clocked lane reads the released word at its scheduled stage and computes from its own previous register. Its value at each completion time is the corresponding native tree root. Gathering the registers in tree order gives the pinned forsRecover result for every pure backend.",
+  "novelty": "A peak lane count or a total-work bound cannot detect a cluster of late siblings. Every feasible calendar injects the jobs in each tight group into the last w_i waves, even if starts are unaligned. The converse uses the same counts to construct a backward schedule without migration or preemption. At each tick a lane selects an active job and ignores words not yet released. A register invariant follows the native fold at every occupied stage. It establishes the contents at the deadlines from the input stream without assuming a prefilled table. This specializes elementary equal-duration scheduling to an input stream with word-specific release constraints.",
+  "research_direction": "Time and lane constraints for nonpreemptive leanSPHINCS verification",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2870",
+      "relationship": "Optimizes critical-path width and migration with final aggregation. This deadline ends before aggregation and every tree keeps its lane. The individual word releases are arbitrary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4506",
+      "relationship": "Whole-tree work and height lower bounds with balanced instances. Here release profiles can rule out an otherwise perfectly balanced assignment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1315",
+      "relationship": "Device-type assignment concerns which workers can process particular tasks. Here a single path consumes separately released words while staying on one lane."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2173",
+      "relationship": "Studies verification makespan and processor saturation. The criterion here uses every tree's partial opening arrival schedule."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2839",
+      "relationship": "Compact signing and in-place parent sweeps concern a different data flow. This theorem gathers verification roots under a pure backend."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3619",
+      "relationship": "Decomposition and gathering alone would leave the tree results assumed. Here each tick computes from a released word and the previous register."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3380",
+      "relationship": "Scheduling arithmetic alone would not imply a native result. The proof includes selection, staging, per-lane computation and observation at the precise deadline."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3962",
+      "relationship": "Out-of-order multiproof buffering concerns a fixed access trace. Here lane assignment and start times are both choices."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean#L563-L587",
+        "title": "FORS recovery",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Uses the native indexed openings, tree recovery, root aggregation and full recovery.",
+        "priority_evidence": "Public source revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned for Policy v7."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean#L89-L100",
+        "title": "Indexed sequencing",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Derives the pure gather identity for sequenceFin.",
+        "priority_evidence": "Public source revision b813e6792f81be77b6b6bef8baae539a0426fe48 pinned for Policy v7."
+      }
+    ],
+    "discovery_basis": "Compared work on FORS schedules, arrival times, releases, lane assignments and forsRecover. No priority is claimed for the general scheduling method or for the known tree costs. Search coverage depends on public indexing and terminology."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-word-arrival-lane-admission.json",
+    "reproduce": "Run pnp check research/submissions/fors-word-arrival-lane-admission.json --lean using the pinned Policy v7 verifier. Select ForsLanes.exact."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x51106dc53F1BDcCAc07aFcC62dc6092dcc096Be0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gpt-6"
+    },
+    "contributions": "AI-assisted research with OpenAI Codex. Codex drafted the theorem and proof. Separate Codex sessions performed technical reproduction and a prior-art assessment."
+  },
+  "limitations": "T is the deadline for the tree roots. It excludes the final key computation. Times are abstract ticks with one word consumed per stage. Arrivals are supplied externally. No machine-level timings, storage bounds, bus conflicts, physical memory writes, effectful permutation ordering, or protocol security claims are proved. The bank is a logical time-indexed register history. Its recursive definition specifies results, not an efficient simulator."
+}
