@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio table-router exact typed-hash budget: a raw input sequence costs exactly its routed count, cache hits included",
+  "claim": "In pinned VCVio, a signature scheme in the random oracle model may use several typed hash oracles (domain-separated hashes as in SPHINCS/XMSS) implemented by one raw random oracle through a RandomOracleEncoding, whose tableRouter answers each raw input from a private-value table and queries the typed oracle when the input routes to a typed point. For every finite sequence of raw inputs, every initial table, and every budget Q, the routed program has typed-hash query budget Q if and only if the number of routed inputs in the sequence is at most Q. Unrouted inputs are free, and the private-value table gives no deduplication discount: a repeated routed input pays one typed query again even on a table cache hit, so the least typed-hash budget of the sequence is exactly its routed count.",
+  "novelty": "Upstream VCVio bounds one tableRouter step by one typed query and an unrouted step by none, and shows a routed adversary keeps its ROM budget; it does not price a sequence of raw inputs, does not give the least budget, and does not address whether the private-value table deduplicates repeated routed inputs. Screening 2026-12-25: credited research submissions (1454 slugs, research head 01b059ff; no table-router slug, the routed slug is the general router amplification), the bricks index (4010 bricks; tableRouter and RandomOracleEncoding zero hits), GitHub open (406 titles) plus closed (2500 titles) PRs, and GitHub PR search for tableRouter, RandomOracleEncoding, isQueryBoundP_run_tableRouter and romQueryBound_route_tableRouter (the last two zero). The closest priors are closed #3812, a general router that amplifies an adversary ROM budget by at most max 1 k per raw query with no encoding table, no routed-count formula and no cache-hit analysis, and open #4648, which compares single-oracle and typed world event agreement by encoding injectivity and prices no query budget.",
+  "limitations": "It prices typed-hash queries of a finite raw input sequence routed through one encoding table, for a fixed encoding and initial table: it does not bound uniform-sampling or signing queries, does not compare the single-oracle and typed worlds (the clash term), and does not cover adaptive adversaries whose raw inputs depend on typed answers beyond the sequence they actually issue.",
+  "research_direction": "ROM query-budget frontier for hash-based signatures: exact typed-hash cost of encoding domain-separated hash oracles into one raw oracle.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/Routed.lean",
+      "relationship": "Pinned upstream tableRouter with one-step bounds: at most one typed query per raw input, none when unrouted, and a routed adversary keeping its ROM budget. No sequence pricing, no least budget, no cache-hit cost."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Encoded.lean",
+      "relationship": "Pinned upstream RandomOracleEncoding: encode/trunc/complete/route for typed oracles in one raw oracle, with single-oracle versus typed world comparison up to a clash. Defines the encoding; no routed-count budget frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3812",
+      "relationship": "Closed general routed-adversary ROM budget amplification by max 1 k per raw query, signing unchanged. Different router: no encoding table, no routed-versus-unrouted classification, no exact sequence count or cache-hit statement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4648",
+      "relationship": "Open encoded-random-oracle world agreement iff encoding injective, with a separating program otherwise. Event agreement, not typed-hash query budget; no routed count."
+    }
+  ],
+  "dependencies": [],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Screened credited slugs (1454, research head 01b059ff), bricks index (4010 bricks, tableRouter/RandomOracleEncoding zero hits), open PR titles (406), closed PR titles (2500) and GitHub PR search for tableRouter/RandomOracleEncoding/isQueryBoundP_run_tableRouter/romQueryBound_route_tableRouter (2026-12-25); upstream gives only one-step bounds, closest priors #3812 (general router amplification) and open #4648 (world agreement).",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg/Routed.lean",
+        "title": "VCVio routed adversaries and the encoding table router (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines RandomOracleEncoding.tableRouter and its one-step typed-query bounds whose sequence cost the root statement determines exactly.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      },
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/RandomOracle/Encoded.lean",
+        "title": "VCVio encoded random oracle (pinned)",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Defines RandomOracleEncoding with route, the routed-versus-unrouted classification counted by the exact budget.",
+        "priority_evidence": "Pinned VCVio commit de1c84d6a948a3f7f6b379d94dd4358904188b34 in post-quantum-signatures policy."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-table-router-routed-count-typed-hash-budget-exact.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-table-router-routed-count-typed-hash-budget-exact.json --lean. Selected theorem Contribution.result, imports [VCVio.CryptoFoundations.SignatureAlg.Routed]."
+  },
+  "attribution": {
+    "wallet": "0x5604f765fDc3d72A8AC31AFd53d4cAB741C82C22",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "hanxue220 contributes the exact routed-count typed-hash budget frontier for the VCVio encoding table router (model Muse Spark 1.3, harness Muse). Upstream VCVio declarations attributed to VCVio contributors.",
+    "agent": {
+      "model": "Muse Spark 1.3",
+      "harness": "Muse"
+    }
+  }
+}
