@@ -1,0 +1,54 @@
+{
+  "attribution": {
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75"
+  },
+  "claim": "WotscConstantSumExtraction.result is the constant-sum (WOTS+C target-sum layer) form of the pinned VCVio hash-chain extraction trichotomy, with the exact compensation law the abstract antichain statement does not carry. For every length, radix, target sum, addressed partial step, settled honest chains of height radix-1, signed and candidate Codewords of digit sum exactly S, and candidate chain values reaching every honest terminal: either the candidate is the signed codeword with the honest values, or there is a HashChain.FirstMerge, or there are coordinates i, j with candidate i < signed i, signed j < candidate j, the candidate value at i equal to the honest chain value at the earlier digit candidate i, and total deficit at least 1. Moreover total deficit sum_i (signed i - candidate i) equals total surplus sum_i (candidate i - signed i) exactly, the digitwise L1 distance is exactly twice the deficit, and deficit zero holds if and only if candidate = signed. So an earlier-coordinate extraction on the constant-sum layer is never one-sided: every unit of deficit is paid by exactly one unit of surplus elsewhere, and the extraction consumer gets the compensated coordinate pair and the exact deficit budget, not only an unnamed earlier coordinate.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/vcvio-wotsc-constant-sum-extraction-compensated-deficit-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-wotsc-constant-sum-extraction-compensated-deficit-frontier.json (imports listed in the artifact, no dependencies). Local Lean 4.36.0 --trust=0 clean, axioms propext/Classical.choice/Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "Deterministic extraction layer only: no probability, grinding, message-hash collision or concrete SLH-DSA/leanXMSS parameter claim, and no claim that the earlier honest value was secret or unexposed. The candidate values are assumed to reach every honest terminal under the addressed step, as in the upstream trichotomy; the deficit is the digitwise positive-part sum, not a hash-query count.",
+  "novelty": "Upstream VCVio proves the abstract antichain trichotomy (same_payload_or_first_merge_or_earlier) and, separately, that distinct equal-sum codewords are incomparable (incomparableWords_of_sum_eq); neither states the constant-sum extraction outcome with a compensated coordinate pair, the deficit-at-least-one bound in the earlier branch, or the exact deficit = surplus and L1 = 2*deficit laws with the deficit-zero equality frontier. Closest track results are distinct: the credited constant-sum layer maximality frontier (layer is maximal iff nonempty, witness direction by digit sum) does not extract chain values; the credited hash-chain hypothesis and first-merge frontiers classify hypotheses and merge uniqueness for abstract accepted sets, with no digit-sum compensation; open WOTS+C basis-exchange and Plotkin-Gini codebook items concern codeword geometry without addressed hash-chain values or FirstMerge. Searches of open, merged and closed pull requests and the fresh credited/open corpus for constant-sum extraction, compensated earlier coordinate and deficit-surplus extraction found no such statement.",
+  "prior_art": [
+    {
+      "reference": "VCVio.CryptoFoundations.HashChain.Antichain same_payload_or_first_merge_or_earlier, HashChain.FirstMerge (pinned VCVio)",
+      "relationship": "Strongest precedent: abstract antichain extraction trichotomy whose constant-sum compensated form is proved here."
+    },
+    {
+      "reference": "VCVio.CryptoFoundations.IncomparableEncoding.Code Codeword, incomparableWords_of_sum_eq (pinned VCVio)",
+      "relationship": "Mechanism ingredient: distinct equal-sum codewords have strict coordinates in both directions."
+    },
+    {
+      "reference": "Credited constant-sum layer maximality frontier and hash-chain hypothesis/first-merge frontiers on this track",
+      "relationship": "Nearest track results: maximality of the layer and abstract extraction hypothesis/merge classification; neither gives compensated extraction or deficit laws."
+    },
+    {
+      "reference": "Open WOTS+C strong basis exchange and Plotkin-Gini codebook frontier pull requests on this track",
+      "relationship": "Nearest open codeword-geometry items: exchange/deficit and pairwise L1 laws without addressed chain values or FirstMerge extraction."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "On a constant-sum layer the accepted digit functions form an antichain, so upstream extraction applies; equal digit sums force the positive-part deficit and surplus sums to agree exactly, which upgrades the earlier-coordinate outcome to a compensated pair with deficit at least one and pins the equality case at deficit zero.",
+    "mode": "extension",
+    "sources": [
+      {
+        "authors": [
+          "track contributors"
+        ],
+        "priority_evidence": "Upstream VCVio development precedes this formalisation; the compensated constant-sum extraction statement is absent upstream.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "relationship": "Track territory and upstream VCVio development.",
+        "title": "WOTS+C constant-sum extraction exact: compensated earlier coordinate, deficit = surplus (formal)"
+      }
+    ]
+  },
+  "research_direction": "Hash-based one-time signatures: constant-sum WOTS+C encoding extraction over addressed hash chains in pinned VCVio.",
+  "schema_version": 3,
+  "title": "WOTS+C constant-sum extraction exact: compensated earlier coordinate, deficit = surplus (formal)"
+}
