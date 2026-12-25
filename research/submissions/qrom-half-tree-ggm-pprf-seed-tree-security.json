@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Height-Independent QROM Unforgeability of Half-Tree-Seeded Hash-Based Signature Key Derivation",
+  "claim": "Fix a target index a among 2^h leaves. Give the adversary every public key, the h sibling states on the target path and all 2^h - 1 non-target key seeds. These seeds let it derive every non-target secret key. Before its q quantum queries, it may request one target signature on a message chosen from this view.\n\nA forgery must pass base.verify at a on a message the adversary did not request. In the quantum random oracle model (QROM), the theorem proves\n\n|Pr[forge in the tree] - ε_base| ≤ 16 q^2 / 2^n.\n\nHere ε_base is the success probability of the corresponding single-key adversary. It samples the table and root independently of the challenge, derives the other keys and inserts the challenge public key at a. It forwards the optional signature request and runs the same circuit. The challenge key uses an independent uniform n-bit seed. Thus tree success is at most ε_base + 16 q^2 / 2^n, with no height factor. Returning none for every request gives the no-message case.\n\nFor positive n and h, fix a public salt and any numbering of the binary paths. Each node has a distinct row of a uniform random table. The root is uniform and independent of the table. A parent with state x and row H has children H(x) and x XOR H(x). At each leaf, deriveLeaf hashes the raw state in that leaf's own row. The deterministic map derive converts this output into a key pair.\n\nThe indexed SignatureAlg Id generates vectors of public and secret keys. It signs and verifies an indexed message with the corresponding base algorithms. The circuit's probability of guessing the raw target state is at most (8 q^2 + 2) / 2^n.\n\nThe preorder schedule visits each internal node once. Sharing each parent evaluation takes 2^h - 1 internal hashes instead of 2(2^h - 1). Reconstruction skips the target path and uses 2^h - 1 - h internal hashes. It recovers every off-path state and masks the path with zero. Full key generation also needs 2^h leaf hashes and the base key derivations.",
+  "novelty": "For fixed siblings, each step translates the hidden state by XOR. Distinct roots change disjoint table cells, including the target leaf cell. The coupled games give the circuit the same view for every root, including the optional signature. The proof projects the final state onto fresh outputs that verify, even at q = 0.\n\nEach query uses Quantum.oracleEquiv for bitwise XOR. After q queries the norm of the sum of state differences over roots is at most 2 q^2. The sum of squared norms is at most 4 q^2. The projection preserves both bounds. Each game differs from the same reference run by at most 8 q^2 / 2^n in average acceptance.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2022/1431",
+      "relationship": "Guo et al., Half-Tree: Halving the Cost of Tree Expansion in COT and DPF, EUROCRYPT 2023. The indexed scheme uses this shared expansion. The proof adds a separate leaf hash and bounds the loss for target signature forgery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/a89ec0b3b9faeeba500f3c4f05d0c240c8b7befc/research/submissions/qrom-hidden-seed-reprogramming.json",
+      "relationship": "The hidden-seed result treats the average absolute change for seed-dependent events. Here the verifier projection is common across coupled roots. The tree recursion supplies disjointness and the proof treats raw state guessing separately."
+    },
+    {
+      "reference": "https://github.com/lean-crypto-foundations/QuantumFoundations/blob/5ecbeec205ce3e9e4a5b7cb900c181884856ba19/QuantumFoundations/Oracle/Unitary.lean",
+      "relationship": "The pinned module defines Quantum.oracleEquiv, the basis permutation of Quantum.oracleUnitary. The theorem uses this permutation directly for every query. The proof derives the norm and support estimates for the punctured tree."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SignatureAlg.lean",
+      "relationship": "VCVio defines SignatureAlg. The indexed instance generates key vectors and delegates signing and verification by index. The theorem defines its own finite QROM experiment with an optional signature and an explicit fresh-message test."
+    }
+  ],
+  "research_direction": "Signature QROM: fixed-target unforgeability of indexed hash-based key derivation under exposure of all other signing seeds.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "The standalone proof couples the path and leaf rows, bounds two quantum moments and projects onto fresh signatures that verify. It imports QuantumFoundations.Oracle.Unitary and VCVio.CryptoFoundations.SignatureAlg without other research bundles."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-half-tree-ggm-pprf-seed-tree-security.json",
+    "reproduce": "With the track configuration and pinned Policy v7 image run pnp check research/submissions/qrom-half-tree-ggm-pprf-seed-tree-security.json --lean. The only exported theorem is result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the indexed construction and coupled games, formalized the expansion schedule, reconstruction, quantum bounds and signature reduction, and checked the Lean proof with AI assistance."
+  },
+  "limitations": "The reduction does not prove security or correctness of the base algorithm. Its explicit seed map replaces the base key generator. The target is fixed before sampling. The request is a deterministic function of the opening and public keys, not of any quantum query results. The circuit has arbitrary finite workspace, initial squared norm at most one and additive contractions. It gets no other advice about the table or root. The result does not cover adaptive targets, repeated target signing or key derivation directly from raw states. The counts exclude signing, verification and key serialization."
+}
