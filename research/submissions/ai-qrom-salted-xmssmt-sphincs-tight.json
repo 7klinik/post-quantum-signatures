@@ -1,0 +1,80 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Tight AI-QROM salted d-layer hypertree XMSS^MT SUF-CMA security, active-tree O(dq) bound, r-salt PK.seed floor, and full SPHINCS+ composition (formal)",
+  "claim": "Proves `AiQromXmssMt.result` (1 direct dependency `pr-3927-54c35e3fe6cb-e4deb5c547a9`, 0 self-defs in statement, `baselineOnlyStatement: true`, Policy v7 `semantics()` 31274 B, `IntakeProbe` 6 QuantumFoundations + 11 VCVio decls, `truncated: false`, `fallen: 0`, 6/6 independent kernels PASS) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`.\n\nEstablishes four end-to-end Auxiliary-Input QROM (AI-QROM) theorems for arbitrary `d >= 1`-layer domain-separated salted hypertree `XMSS^MT` (WOTS+C with injective constant-sum encoding `enc : Y -> Fin L_w -> Fin (w + 1)` and position-addressed height-`h` Merkle trees at layers `0 .. d - 1`) and full `d`-layer salted `SPHINCS+` (`XMSS^MT` + `PORS+FP` grinding at total height `d * h`) under arbitrary classical preprocessing advice `α(H) ∈ Adv` and `Q`-query quantum adversaries:\n\n1. **Tight AI-QROM Salted `d`-Layer Hypertree `XMSS^MT` SUF-CMA Upper Bound**: For every `d >= 1`, `h >= 0`, `q <= 2^(d*h)`, `1 <= k <= |Salt|`, `1 <= m`, and `Q`-query quantum adversary with classical advice `α(H) ∈ Adv` given `(s, topRoot, sigs)`: `Avg_{H,s,sk} Pr[htWin] <= min 1 (slBd(|Adv|, k, Q + d*(w*L_w + 1 + h)) + ∑_{c active} htChainBound(c))`, where `slBd` gives `(k-1)/|Salt| + |Adv|^(1/k) * 48 * (Q' + 1)^2 / |Y|` with zero `2^(d*h)` tree-size query blowup, zero `k Q^3` cubic blowup, and chain-preimage sum restricted solely to active trees `actT(τ)`.\n2. **Exact Active-Tree Cardinality Bounds**: Proves `|{τ : htTreeActive d h q τ}| <= 1 + (d - 1) * q` (linear `O(d*q)` rather than `2^((d-1)*h)`) and `= 1` when `q = 0`.\n3. **Exact 0-Query `r`-Salt `PK.seed` Sharpness Floor for `d`-Layer `XMSS^MT`**: For every `1 <= q <= 2^(d*h)`, `r <= |Salt|`, and `AdvR := Fin r -> Y -> Y`, establishes tightness of the linear `r/|Salt|` preprocessing term via a matching 0-query `r`-salt necessity floor `>= (r / |Salt|) * (1 - (1 - 1/|Y|)^{|Y| - 1})`.\n4. **Full `d`-Layer Salted `SPHINCS+` (`XMSS^MT` + `PORS+FP` Grinding) Joint-Advice Composition & Dominance**: For joint classical advice `α(H_x, H_m) ∈ Adv` over independent hypertree oracle `H_x` and message-digest+grinding oracle `H_m`, combines Part 1 with `#3927`'s `PORS+FP` grinding ITSR bound at height `d * h` (`pCov (d*h) N k_p q_s`) and Harris/FKG dominance `pCov Htot (k_p * 2^a) k_p q_s <= KeyedHash.Covering.targetCoverBound Htot a k_p q_s`.",
+  "novelty": "First machine-checked end-to-end AI-QROM (arbitrary classical advice `α(H) ∈ Adv`) tight SUF-CMA security proof for arbitrary `d >= 1`-layer salted hypertree `XMSS^MT`, linear `O(d*q)` active-tree cardinality bound, matching 0-query `r`-salt `PK.seed` sharpness floor, and full `d`-layer salted `SPHINCS+` (`XMSS^MT` + `PORS+FP` grinding) joint-advice composition in Lean 4 over VCVio.\n\nChecked 2026-12-24 against `MuncleUscles/post-quantum-signatures`: merged `#3927` and `#4341` establish single-primitive AI-QROM bounds (salted SMDT/Merkle and `PORS+FP`/`FORS+C` grinding ITSR) without `WOTS+C`, `XMSS^MT`, or `SPHINCS+`; merged `#4331` and open `#4424` treat non-AI parallel-QRPM sponges without classical preprocessing advice `α(H) ∈ Adv`. Key new proof steps: (i) full `d`-layer dependent hypertree formalization (`HtTree d h := Σ j : Fin d, Fin (2^((d-1-j)*h))`) with top-down layer induction (`htWin_decomp`) decomposing every fresh hypertree SUF-CMA event into an honest-node target-collision (Case 1) or an active-tree chain-preimage at layer `j ∈ Fin d` (Case 2); (ii) exact uniform hypertree oracle reparametrization `htPatch` (`avg_htPatch`) plus generalized `S_fix`-patched `d`-layer tracer `htPatchLayersEval` using only `d*(w*L_w+1+h)` queries (zero `2^(d*h)` blowup); (iii) partial upper-layer/above-`j_0` patching `htPatchA` (`avg_htPatchA`) with `Q + j*(w*L_w+1+h) + j_0` queries and `j_0`-step fiber-tail bound; (iv) exact `<= 1 + (d-1)*q` active-tree cardinality proof; (v) matching 0-query `r`-salt necessity floor; and (vi) joint-advice conditioning composing full `d`-layer `SPHINCS+` via `#3927`.",
+  "research_direction": "Auxiliary-Input QROM (AI-QROM) tight salted d-layer hypertree XMSS^MT SUF-CMA security, active-tree bounds, PK.seed floors, and full SPHINCS+ composition",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b3579d94dd4358904188b34",
+      "relationship": "Imported unchanged (`KeyedHash.Covering`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Compressed.{Equivalence,Phase,Size}`): compressed-oracle runtime, query bounds, and `targetCoverBound`."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #3927 (pr-3927-54c35e3fe6cb-e4deb5c547a9, merged)",
+      "relationship": "Direct formal dependency supplying the salted AI-QROM compressed-oracle predicate bound (`P.y6`), exact oracle-patching simulator (`P.wz`/`zn`/`yd`), `PORS+FP` grinding ITSR (`P.result.2.2.1`), and Harris/FKG dominance (`P.result.2.2.2.1`)."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #4341 (merged), #4331 (merged), #4424 (open)",
+      "relationship": "Complements `#4341` (single-primitive multi-user AI-QROM bounds) by lifting salted AI-QROM security to full `d >= 1`-layer hypertree `XMSS^MT` and `d`-layer `SPHINCS+` with linear `1 + (d-1)*q` active-tree pruning; complements `#4331`/`#4424` (non-AI parallel-QRPM sponges) with arbitrary classical preprocessing advice `α(H) ∈ Adv`."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/1191",
+      "relationship": "Chung-Guo-Liu-Qian (FOCS 2020) salted AI-QROM presampling framework combined here with hypertree oracle patching."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/346",
+      "relationship": "Hülsing-Kudinov multi-target tweaked hypertree `XMSS^MT`/`SPHINCS+` reduction methodology lifted here to salted AI-QROM."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/1191",
+        "title": "Tight Quantum Time-Space Tradeoffs for Function Inversion",
+        "authors": [
+          "Kai-Min Chung",
+          "Siyao Guo",
+          "Qipeng Liu",
+          "Luowen Qian"
+        ],
+        "relationship": "Salted AI-QROM presampling / moment-method framework extended via `#3927` to arbitrary `d`-layer hypertree `XMSS^MT` and full `SPHINCS+`.",
+        "priority_evidence": "FOCS 2020 / IACR ePrint 2020/1191."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hülsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Multi-target tweaked hypertree `XMSS^MT` and `SPHINCS+` security reduction lifted here to salted AI-QROM with active-tree cardinality and 0-query `PK.seed` floor.",
+        "priority_evidence": "IACR ePrint 2022/346."
+      }
+    ],
+    "discovery_basis": "Survey of `MuncleUscles/post-quantum-signatures` on 2026-12-24 found merged `#3927` and `#4341` (salted AI-QROM single-primitive bounds) and merged `#4331` (non-AI parallel-QRPM sponge XMSS^MT), with no formal AI-QROM security proof for arbitrary `d >= 1`-layer hypertree `XMSS^MT` or full `d`-layer salted `SPHINCS+`."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ai-qrom-salted-xmssmt-sphincs-tight.json",
+    "reproduce": "Run `pnp check research/submissions/ai-qrom-salted-xmssmt-sphincs-tight.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`, direct dep `pr-3927-54c35e3fe6cb-e4deb5c547a9`). Local: `lean --trust=0 -DwarningAsError=true` (25.1s), axioms `['Classical.choice', 'Quot.sound', 'propext']`, `proof_body_uses` `['pr-3927-54c35e3fe6cb-e4deb5c547a9']`, `leanexport` 289.96 MB / 5,682,637 lines, `bundle_hash` `519a447c4536a9927198d66e34a645e467351fd610611d4b8f7fae7f58fb3ac1`, `statement_hash` `d482f8f5427f96d0dbe148f9c1c9f20d22e00f42943ecfb882d2125182d9dc2c` (31274 B, 1 line), source 249005 B, bundle 252912 B, `IntakeProbe` `VCVio: 11, QuantumFoundations: 6, truncated: false, fallen: 0`, kernels: `leanchecker` 49.13s, `leanchecker-paranoid` 58.5s, `lean4lean` 62.15s, `nanoda_bin` 15.76s, `con-leche` 40.87s, `con-ron` 50.46s."
+  },
+  "dependencies": [
+    {
+      "id": "pr-3927-54c35e3fe6cb-e4deb5c547a9",
+      "use": "Invokes `B_7c02b16d...P.result` directly in `AiQromXmssMt.result`: consumes `P.result.2.2.1` (salted AI-QROM `PORS+FP` grinding ITSR at height `d * h`) in Part 4 (`ai_qrom_sphincs_d_composition`) and `P.result.2.2.2.1` (Harris/FKG dominance over `KeyedHash.Covering.targetCoverBound`) in the dominance corollary, and reuses `#3927`'s salted compressed-oracle predicate bound (`P.y6`) and exact oracle-patching simulator (`P.wz`/`zn`/`yd`) in Parts 1 and 4.",
+      "importance": "Essential foundation: supplies the salted AI-QROM compressed-oracle machinery, exact oracle-patching simulator, `PORS+FP` grinding ITSR, and Harris/FKG dominance on which this `d`-layer hypertree `XMSS^MT` and full `SPHINCS+` composition theorem is built."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `AiQromXmssMt.result` importing `pr-3927-54c35e3fe6cb-e4deb5c547a9`, and ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models non-adaptive known-message hypertree signing (`msgs : Fin q -> Y` fixed before querying) over ideal domain-separated salted random functions (`Salt × HtIn -> Y`, `Salt × MsgM -> Y_d × G`) with finite `[AddCommGroup]` codomains and classical (non-quantum) preprocessing advice `α(H) ∈ Adv`. The Case 2 chain-preimage sum retains a union bound over chains in the `<= 1 + (d - 1) * q` active trees (`2^h * L_w` chains per active tree, with inner `Fin w` sum on active non-bottom leaves whose signed child root is randomized) and an explicit `m^j_0` fiber-multiplicity factor (with tail `(2^j_0 - 1)/m!`); adaptive chosen-message signing queries and quantum preprocessing advice states remain future extensions."
+}
