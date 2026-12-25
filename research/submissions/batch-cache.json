@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "One leanXMSS key generation traversal with exact shared authentication cache for arbitrary signing batches",
+  "claim": "Given any list of leaf indices, a postorder traversal emits the pinned key generation root and exactly one entry at each address required by the native signing paths. At every level of every requested key the unique value there equals the corresponding treePath coordinate. Every other address has no entries. This includes duplicate requests, shared siblings and empty batches, without injectivity assumptions on digests.",
+  "novelty": "The native keygenFields needs treeNode at height 32 while signWithSchemeSeed needs treePath. The traversal reuses both child results for the parent and selectively records intermediate digests. The inductive invariant gives exact filtered lists for all addresses in each subtree via the quotient of the index by the remaining width factor. Disjoint child intervals eliminate duplicates, including when several requests need the same address. A separate bound shows every requested sibling lies in the root interval. This simultaneously establishes completeness, values and absence of unrelated cache entries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L371-L411",
+      "relationship": "Native root and authentication path definitions refined here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1145",
+      "relationship": "Rust key generation and fixed cache conformance. Here retention depends on the entire request list at every level."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2840",
+      "relationship": "Folds an individual path to its root. Here the root and all requested paths are constructed together."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4235",
+      "relationship": "Sibling coordinate characterization. We use the same native addresses and establish exact emitted multiplicities."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3216",
+      "relationship": "Key and signature assembly specifies the outputs served by the traversal."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1004",
+      "relationship": "Counts native calls. We make no performance claim."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/588",
+      "relationship": "Optimizes scheduling under a slot budget. Our traversal fixes the postorder and proves the exact cache contents for any request list."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3699",
+      "relationship": "Shares verifier hashes on supplied signature bytes. Our key generation traversal produces the sibling digests before signing."
+    }
+  ],
+  "research_direction": "Implementation correctness for leanXMSS key generation and signing",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L371-L411",
+        "relationship": "Native root and authentication path definitions refined here.",
+        "title": "LeanXMSS key generation and signing",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1145",
+        "relationship": "Rust key generation and fixed cache conformance. Here retention depends on the entire request list at every level.",
+        "title": "leanXMSS Rust key_gen, Merkle tree and cache, and sign path are the pinned Lean ones (formal)",
+        "authors": [
+          "busrolana1212"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2840",
+        "relationship": "Folds an individual path to its root. Here the root and all requested paths are constructed together.",
+        "title": "Exact leanXMSS authentication-path fold law: signer's treePath folds the leaf node to every level node and the root (formal)",
+        "authors": [
+          "dgho199041395"
+        ],
+        "priority_evidence": "Published before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4235",
+        "relationship": "Sibling coordinate characterization. We use the same native addresses and establish exact emitted multiplicities.",
+        "title": "Pinned leanXMSS treePath sibling exact: path entry, parent-parity iff, level width (formal)",
+        "authors": [
+          "williamscarried0-netizen"
+        ],
+        "priority_evidence": "Published before this submission."
+      }
+    ],
+    "discovery_basis": "Compared pinned key generation and signing with public work on tree construction, cache conformance, path coordinates and folding."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/batch-cache.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/batch-cache.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the selective traversal and proved subtree multiplicity, root preservation and exact native path coverage."
+  },
+  "limitations": "This is a pure Lean implementation with Id and the pinned permutation interface. It traverses the entire tree even for empty requests. Membership scans and list concatenation have costs. No runtime, memory, signing policy, Rust equivalence or security guarantee is claimed. The tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per XMSS signature. No FORS predicate or signing budget at 2^16 or 2^20 is assumed."
+}
