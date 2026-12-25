@@ -1,0 +1,70 @@
+{
+  "attribution": {
+    "contributions": "williamscarried0-netizen, with Muse Spark. The pinned definitions are leanEthereum's; the statement and proof are original to this bundle.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89"
+  },
+  "claim": "Selected theorem LeanXmssSchemeSeedInputOverlapExact.leanxmss_scheme_seed_input_overlap_exact, over the pinned leanXMSS definitions (leanEthereum/leanVM@b813e679, formal/Statement/LeanXmss.lean: seedTag, SecretKey, TweakFields, addressBytes, thInput; HashSignatures.lean: littleEndianBytes, hasherInput, PublicParameter, HashInput). The scheme seed S = H(\"leanXMSS\" || S_0) is the one leanXMSS hash that does not go through the tweakable-hash framing Th(P, A, payload) = Truncate_16(H(LE_16(P) || addressBytes A || payload)), so separation between the seed derivation and every tweakable-hash call rests on the input layouts alone. It proves in one conjunction: (1) the exact overlap iff: for every secret key, parameter, tweak fields and payload, seedTag ++ S_0.bytes = thInput P f payload iff the payload is exactly 8 bytes, LE_16(P) is the tag followed by the first 8 secret-key bytes, addressBytes f is secret-key bytes 8..23, and the payload is the last 8 secret-key bytes; (2) any such meeting forces secret-key bytes 16..23 to zero, the address's zero tail; (3) sharpness: the meeting point is attained (zero secret key, prefix the tag over eight zero bytes, zero tweak fields, eight zero payload bytes), so the separation is exactly this length-and-window law: no tweakable-hash input whose payload length differs from 8 ever equals the scheme-seed input, and at length 8 the slices above are the whole obstruction. Kernel-checked; axioms {propext, Classical.choice, Quot.sound}.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanxmss-scheme-seed-input-overlap-exact.json",
+    "kind": "formal",
+    "reproduce": "Use the track-pinned tools: pnp check research/submissions/leanxmss-scheme-seed-input-overlap-exact.json --lean (Policy v7 image, LeanVM@b813e679, Lean 4.36.0). Locally verified with the same pinned modules: lean --trust=0 exit 0, #print axioms within propext, Classical.choice, Quot.sound."
+  },
+  "kind": "lemma",
+  "limitations": "(1) Input-layout classification only: it does not prove keccakHash collision resistance, and a meeting at the input level needs a crafted parameter/address/payload triple, not a deployed call (deployed payload lengths are classified by neighbours). (2) The address slice is stated as addressBytes f equality; recovering f itself is the merged tweak-address injectivity, not reproved here.",
+  "novelty": "Dedup 2026-12-24: local contrib index (651 submissions) has seedTag in 6 submissions, thInput in 3, schemeSeedOf in 3, none classifying when the scheme-seed input equals a general tweakable-hash input. GitHub search 'seedTag' returns 0 PRs and 'schemeSeedOf thInput' 0 PRs. Nearest neighbours: merged cross-separation #711 classifies leanXMSS verification/parameter/chain-pair inputs against leanSPHINCS addressed inputs and explicitly excludes the scheme-seed hash; merged scheme-seed factorization #2270 gives the seed input's form and injectivity in the secret key only; open #2559 classifies the deployed seed-derivation inputs pairwise (seed, parameter, keygen, randomizer) but not the meeting of the seed input with an arbitrary thInput P f payload; closed-unmerged #3287 is the tagged-seed/parameter-payload/cross-scheme statement; closed #857 is the signer-input meeting matrix against leanSPHINCS addressed inputs; merged tweak-address #1393 is addressBytes injectivity/layout; merged randomizer-base #2323 separates the tag-7 input from verification and seed-derivation thInputs. None states the exact overlap iff (payload exactly 8 bytes, prefix = tag plus first 8 key bytes, address = key bytes 8..23 with bytes 16..23 forced zero, payload = last 8 key bytes) together with attainment.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned seedTag/SecretKey/TweakFields/addressBytes/thInput definitions this theorem is stated over; the overlap classification is original to this bundle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/711",
+      "relationship": "Merged leanXMSS/leanSPHINCS cross-separation for verification, parameter and chain-pair inputs; it explicitly excludes the scheme-seed hash classified here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2270",
+      "relationship": "Merged scheme-seed factorization: seed input form and injectivity in the secret key, parameter payload, key equivalence. It does not classify meetings with a general thInput."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2559",
+      "relationship": "Open seed-derivation input classification: deployed seed/parameter/keygen/randomizer inputs pairwise disjoint with sharp lengths. It does not classify the seed input against an arbitrary thInput P f payload."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3287",
+      "relationship": "Closed-unmerged seed-derivation exact: 40-byte tagged scheme seed, parameter payload, cross-scheme separation; no general thInput overlap iff or attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/857",
+      "relationship": "Closed signer-hash-input meeting matrix against leanSPHINCS addressed inputs, including the scheme-seed input at 40 bytes; it does not classify meetings with leanXMSS's own thInput framing."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1393",
+      "relationship": "Merged tweak-address exact: addressBytes layout, injectivity and domain separation of addresses. The seed-input overlap law here is at the whole-input level, not the address level."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2323",
+      "relationship": "Merged randomizer-base exact: tag-7 input joint injectivity and separation from verification and seed-derivation thInputs; the unframed scheme-seed input is not classified there."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Dedup 2026-12-24: local contrib index (651 submissions) has seedTag in 6 submissions, thInput in 3, schemeSeedOf in 3, none classifying when the scheme-seed input equals a general tweakable-hash input. GitHub search 'seedTag' returns 0 PRs and 'schemeSeedOf thInput' 0 PRs. Nearest neighbours: merged cross-separation #711 classifies leanXMSS verification/parameter/chain-pair inputs against leanSPHINCS addressed inputs and explicitly excludes the scheme-seed hash; merged scheme-seed factorization #2270 gives the seed input's form and injectivity in the secret key only; open #2559 classifies the deployed seed-derivation inputs pairwise (seed, parameter, keygen, randomizer) but not the meeting of the seed input with an arbitrary thInput P f payload; closed-unmerged #3287 is the tagged-seed/parameter-payload/cross-scheme statement; closed #857 is the signer-input meeting matrix against leanSPHINCS addressed inputs; merged tweak-address #1393 is addressBytes injectivity/layout; merged randomizer-base #2323 separates the tag-7 input from verification and seed-derivation thInputs. None states the exact overlap iff (payload exactly 8 bytes, prefix = tag plus first 8 key bytes, address = key bytes 8..23 with bytes 16..23 forced zero, payload = last 8 key bytes) together with attainment.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "relationship": "The pinned leanXMSS definitions the theorem characterizes.",
+        "title": "LeanXmss: leanXMSS scheme statement"
+      }
+    ]
+  },
+  "research_direction": "Exact pinned leanXMSS scheme-seed input frontier: when seedTag||S_0 meets a general tweakable-hash input thInput P f payload.",
+  "schema_version": 3,
+  "title": "Pinned leanXMSS scheme-seed input overlap exact: meeting iff with thInput, zero window, attainment (formal)"
+}
