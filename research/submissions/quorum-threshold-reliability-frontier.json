@@ -1,0 +1,89 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Threshold quorum reliability exact: jury step, optimal t likelihood-ratio bracket (formal)",
+  "claim": "Quorum.result prices a t-of-n threshold hash-based multisig committee whose members are independently available with probability p and corrupted with probability q. With pmf n j p = C(n,j) p^j (1-p)^(n-j), liveness live n t p = sum_{j>=t} pmf n j p and failure fail n t p = sum_{j<t} pmf n j p satisfy fail + live = 1 with live in [0,1], raising t by one moves exactly pmf n t p of mass from live to fail, and complement symmetry live n t p + live n (n+1-t) (1-p) = 1 holds. Majority committees of 2m+1 members are live with probability exactly 1/2 at p = 1/2 and at least 1/2 for p >= 1/2, and enlarging the committee by two changes liveness by exactly C(2m+1,m) (p(1-p))^(m+1) (2p-1), so bigger odd committees are at least as live when p >= 1/2. Majority failure is at most (m+1) times its largest term pmf (2m+1) m p, and at p = 3/4 is at most ((m+1)/2) (3/4)^m. For weighted two-sided failure cost C(t) = alpha*fail n t p + beta*live n t q with alpha > 0 and 0 < q < p < 1, raising t changes cost by exactly alpha*pmf n t p - beta*pmf n t q; the likelihood ratio pmf n t p / pmf n t q = ((1-p)/(1-q))^n (p(1-q)/(q(1-p)))^t makes the marginal sign single-crossing (nonnegative marginals propagate to larger thresholds), t minimizes cost over 0..n+1 iff the adjacent cost steps bracket zero (C(t)-C(t-1) <= 0 and C(t+1)-C(t) >= 0, with endpoint exemptions), a minimizer always exists, and two distinct minimizers are always adjacent. Boundary values are exact: pmf n 0 p = (1-p)^n, pmf n n p = p^n, pmf n (n+1) p = 0, live n 0 p = 1, live n (n+1) p = 0, fail n (n+1) p = 1, C(0) = beta and C(n+1) = alpha. An optimal threshold exists at the pinned committee size Sphincs.chainCount, and the pinned FORS leaf ancestor index is monotone in the leaf index.",
+  "novelty": "No credited, open or closed record states a probabilistic quorum reliability frontier: live search for Condorcet jury, quorum liveness, threshold reliability, Neyman-Pearson and likelihood-ratio threshold returns no record, and the only Condorcet hit is a WOTS+C codeword margin classification. The exact jury step C(2m+1,m)(p(1-p))^(m+1)(2p-1) with majority sign and committee-size monotonicity, the majority-failure largest-term bound with ((m+1)/2)(3/4)^m decay, and the weighted-cost minimizer bracket with geometric likelihood ratio, single-crossing propagation and adjacent-only uniqueness are new. This differs from query allocation across reused leaves, whose mechanism is log-convex exposure products; here the choice variable is the quorum threshold and the mechanism is likelihood-ratio monotonicity.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1129",
+      "relationship": "Security reduction for the concatenation threshold scheme under static corruption; limitations exclude adaptive corruption and do not claim the factor tight. No liveness probability, optimal threshold, or committee-size failure decay is stated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2202",
+      "relationship": "Deterministic quorum-intersection dichotomy for leaf-reuse safety. No probabilistic availability or corruption rates, failure probabilities, or threshold optimization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/971",
+      "relationship": "Counting-rule soundness for threshold aggregation over a fixed committee. No probability model, liveness/safety tradeoff, or optimal t."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2266",
+      "relationship": "Binomial tail sum for pooled signing retries with identical jobs. The tail there prices retry completion, not quorum liveness against corruption, and there is no threshold choice or majority jury law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/422",
+      "relationship": "Chernoff bound for hypertree bundle payload cost via MGF factorization, explicitly not exact quantiles. Different random variable; no quorum threshold frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1273",
+      "relationship": "Balanced allocation optimal for expected forged reused leaves via log-convex exposure products. The choice variable here is the quorum threshold and the mechanism is likelihood-ratio single crossing, not query allocation."
+    }
+  ],
+  "research_direction": "Hash-based threshold multisig committees: exact liveness/safety failure frontier and optimal quorum threshold choice.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1129",
+        "title": "t-of-n threshold signatures keep SUF-CMA in leanVM's random-permutation game for every scheme: static corruption of C costs a factor n - |C| (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Security reduction for the concatenation threshold scheme under static corruption; limitations exclude adaptive corruption and do not claim the factor tight. No liveness probability, optimal threshold, or committee-size failure decay is stated.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2202",
+        "title": "Exact Byzantine quorum frontier for EthLib XMSSLeafCounter: 2q > n + f prevents leanXMSS leaf reuse, constructive split below, live+safe iff n >= 3f + 1",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Deterministic quorum-intersection dichotomy for leaf-reuse safety. No probabilistic availability or corruption rates, failure probabilities, or threshold optimization.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/971",
+        "title": "Threshold aggregation soundness is exactly distinct-signer counting: entry counting collapses t-of-n to 1-of-n, even past n",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Counting-rule soundness for threshold aggregation over a fixed committee. No probability model, liveness/safety tradeoff, or optimal t.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2266",
+        "title": "Pooled signing-retry budget exact law: negative-binomial tail dominates every preallocated cap partition (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Binomial tail sum for pooled signing retries with identical jobs. The tail there prices retry completion, not quorum liveness against corruption, and there is no threshold choice or majority jury law.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Credited threshold records prove SUF-CMA preservation under static corruption, deterministic Byzantine quorum intersection, and distinct-signer counting, but none prices probabilistic liveness against safety or chooses the threshold. The exact binomial-tail frontier with jury step, likelihood-ratio single crossing and minimizer bracket was unproved in credited, open and closed records."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quorum-threshold-reliability-frontier.json",
+    "reproduce": "Compile the artifact with Lean 4.36.0 against the pinned EthLib stack (import EthLib.Cryptography.Proofs.HashSignatures) and audit Quorum.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt over the pinned upstream definitions. The threshold SUF-CMA reduction, Byzantine quorum intersection and distinct-signer counting records are the cited precedents; the exact liveness tail with complement symmetry, majority jury step with sign and committee-size monotonicity, majority-failure largest-term bound and exponential decay at p=3/4, weighted two-sided failure cost with geometric likelihood ratio, single-crossing marginal, minimizer bracket with existence and adjacent-only uniqueness, boundary values, and the pinned chainCount optimal threshold are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Independent-member model: availability and corruption are independent across members with fixed rates p and q, matching the static-corruption scope of the credited threshold SUF-CMA record; adaptive corruption, correlated outages, weighted or stake-based committees, committee rotation and the cryptographic unforgeability of member signatures are not treated. The cost weights alpha and beta and the rates p and q are parameters of the statement, not fitted to a deployed committee; the pinned clause instantiates existence of an optimal threshold at Sphincs.chainCount only."
+}
