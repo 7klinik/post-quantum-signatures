@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "An explicit worklist for pinned HashSig buildTree with effect preservation and exact digest stack and step budgets",
+  "claim": "Frame.result proves a worklist interpreter for HashSig.OverPermutation.buildTree. With an existing digest stack of length d, capacity at least d+h+1 and ticks(h) extra instructions, executing a height h visit before any pending tasks is exactly the native monadic build followed by pushing its result and running the continuation. For pure leaf and node functions with no pending tasks, execution returns exactly the native root above the original stack iff capacity suffices and the instruction budget equals ticks(h), with ticks(h)+2 = 3*2^h. Every other budget returns none.",
+  "novelty": "The implementation expands visits into two child visits and a join without materializing the full postorder list. A join consumes the right digest above the left, hashes nodePayload left right at the native level and position, and pushes one result. Capacity is checked only on actual leaf pushes. The proof covers arbitrary continuation stacks and lawful monads, without commuting sibling effects. Separate inductions prove inevitable overflow with insufficient slots and failure under every truncated instruction stream in Id. This is an executable refinement and exact acceptance test for this machine.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L130-L136",
+      "relationship": "Native recursion refined by the machine."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L371-L376",
+      "relationship": "The pinned tree construction instantiates buildTree at concrete leaf and node functions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/564",
+      "relationship": "Binary carry state and occupancy after completed leaf insertions. Here the budget is checked on actual intermediate pushes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2376",
+      "relationship": "EthLib postorder hash trace. This implementation uses the HashSig monadic builder and proves exact stack admission."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4360",
+      "relationship": "Transport across monads. Both programs here run in the same lawful monad."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4079",
+      "relationship": "Earlier EthLib aggregation compiler optimizes proof merge plans. These tasks implement fixed Merkle recursion and exact resource rejection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4576",
+      "relationship": "Selects signing path nodes during recursive traversal. The new interpreter has no path cache and preserves effectful callbacks."
+    }
+  ],
+  "research_direction": "Implementation correctness of the Merkle tree builder underlying leanXMSS key generation",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L130-L136",
+        "relationship": "Native recursion refined by the machine.",
+        "title": "HashSig buildTree",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L371-L376",
+        "relationship": "The pinned tree construction instantiates buildTree at concrete leaf and node functions.",
+        "title": "LeanXMSS treeNode",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/564",
+        "relationship": "Binary carry state and occupancy after completed leaf insertions. Here the budget is checked on actual intermediate pushes.",
+        "title": "Exact XMSS treehash signer state law: retained stack is the bit positions of the leaf count, at most h nodes, h*2^(h-1)+1 cumulative state",
+        "authors": [
+          "florenztha"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2376",
+        "relationship": "EthLib postorder hash trace. This implementation uses the HashSig monadic builder and proves exact stack admission.",
+        "title": "Pinned EthLib Merkle node exact hash-call trace: value-independent postorder, length 2^l-1, no repeats, sharp window iff (formal)",
+        "authors": [
+          "sritybissas903-art"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the pinned recursion with earlier postorder call traces, carry-stack state and monad transport work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/tree-machine.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/tree-machine.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the guarded worklist and proved the continuation law, overflow, short execution and exact budget classification."
+  },
+  "limitations": "This is a reference worklist with an exact instruction counter. Extra instructions are rejected by the empty-worklist rule. The digest bound excludes metadata, continuation storage and memory internal to monadic operations. No optimality over all machines or wall-clock improvement is claimed. For height 32 the empty-start digest budget is 33. The native leanXMSS tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A). No FORS predicate or signing budget is assumed."
+}
