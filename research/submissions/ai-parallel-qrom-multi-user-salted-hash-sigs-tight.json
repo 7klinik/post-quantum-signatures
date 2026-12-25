@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Multi-user AI-parallel-QROM (MAXDEPTH) salted hash-based signatures: SM-DT-rTCR, Merkle, PORS+FP/FORS+C ITSR, argmax floors, and q_s=1 collapse",
+  "claim": "Proves `MultiUserAiPqrom.result` (1 direct dependency `pr-4341-8d6761398ce6-e5ccddba1268`, 0 self-defs in statement, `baselineOnlyStatement: true`, Policy v7 `semantics()` 32293 B, `IntakeProbe` Init: 70, Mathlib: 78, PolyFun: 1, QuantumFoundations: 8, VCVio: 17, `truncated: false`, `fallen: 0`, 6/6 independent kernels PASS) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2`.\n\nLifts the entire `u`-user Auxiliary-Input QROM salted hash-based signature security suite (`#4341`) from sequential `Q`-query bounds `48*(Q+1)^2/|Y|` to the **Auxiliary-Input Parallel-QROM (`MAXDEPTH`)** model where adversaries execute `d` adaptive parallel query rounds of total width `Q` (arbitrary variable batch widths `w_1, ..., w_d` with `sum w_r <= Q`) given arbitrary classical preprocessing advice `α(H) ∈ Adv` and `u` uniformly sampled user salts `s : Fin u -> Salt`. For every `1 <= u`, `1 <= k`, `k * u <= |Salt|`, the multi-user salt-collision + `k`-moment presampling + parallel-depth bound is\n`min 1 (u*(u-1)/(2*|Salt|) + (k-1)/floor(|Salt|/u) + |Adv|^(1/k) * (108 * d' * Q' + 6) / |Y|)`\n(linear in `d * Q` rather than quadratic in `Q^2`, saving a factor of `Q / d` under parallel `MAXDEPTH`):\n\n1. **Part I (`u`-User AI-Parallel-QROM Salted `SM-DT-rTCR`)**: Establishes the tight multi-user `108*d*Q + 6` parallel-QROM bound for `p`-slot salted multi-target domain-separated randomized target collision resistance (`SM-DT-rTCR`), matching `#4341`'s multi-user salt terms while tightening the online query term from `(Q+1)^2` to `d*Q`.\n2. **Part II (`u`-User AI-Parallel-QROM Honest-Tree Height-`h` Salted Merkle Binding)**: Proves the tight `108*(d+h)*(Q+h) + 6` bound for `u`-user honest-tree height-`h` salted Merkle path binding with zero `2^h` tree-size query blowup via zero-overhead parallel oracle patching (`wPatch`) and an `h`-step parallel path-tracer.\n3. **Part III (`u`-User AI-Parallel-QROM Salted `PORS+FP` Grinding ITSR, `argmax` Necessity Floor & `q_s = 1` Collapse)**: Establishes (a) the exact `u`-user max-coverage envelope `pCov <= maxCov <= min 1 (u * pCov)`, (b) the `q_s = 1` multi-user collapse `maxAt 1 = pCov(h, N, k_p, 1)` (zero factor-of-`u` amplification at 1 signature per user), (c) the `108*d*Q + 6` parallel-QROM grinding ITSR upper bound with grinding rate `gRate`, and (d) an exact matching 0-query (`d = 0, Q = 0`) `argmax` necessity witness achieving `maxCov * gRate`.\n4. **Part IV (`u`-User AI-Parallel-QROM Salted `FORS+C` Grinding ITSR, `argmax` Necessity Floor, `q_s = 1` Collapse & Harris/FKG Dominance)**: Establishes the matching `u`-user `MAXDEPTH` grinding ITSR upper bound, 0-query `argmax` necessity floor, `q_s = 1` collapse, and Harris/FKG dominance `pCov(h, k_p * 2^a, k_p, q_s) <= fCov(h, a, k_p, q_s) <= KeyedHash.Covering.targetCoverBound(h, a, k_p, q_s)`.",
+  "novelty": "First machine-checked end-to-end Auxiliary-Input Parallel-QROM (`MAXDEPTH`) multi-user security proof for salted hash-based signature primitives (`SM-DT-rTCR`, honest-tree height-`h` Merkle binding, and `PORS+FP`/`FORS+C` grinding ITSR with matching 0-query `argmax` floors and `q_s = 1` collapse) in Lean 4 over VCVio.\n\nChecked 2026-12-24 against `MuncleUscles/post-quantum-signatures`: merged `#3927` and `#4341` (and open `#4571`) work strictly in the sequential QROM (`(Q+1)^2`); merged `#4331` and open `#4424`/`#4569` treat non-AI parallel-QRPM sponges without classical preprocessing advice `α(H) ∈ Adv`. Key new proof steps: (i) variable-width parallel compressed-oracle engine (`pSpec X Y`, `IsTotalQueryBound d`, `IsPointBound x Q` via `IFreeM.IsChargeBound`, `parCompRT` without `CategoryTheory`) yielding the linear-in-`d*Q` recording potential bound `(108*d*Q + 6)*t_max/|Y|` with zero `Q^2` or `k Q^3` blowup; (ii) depth- and point-preserving `k`-fold parallel tensoring (`parT`/`parK`, `eval_parK`) interleaving `k` parallel executions at unchanged depth `d` and total point width `k*Q`, enabling `k`-moment presampling without multiplying depth by `k`; (iii) zero-overhead parallel oracle-patching simulator `wPatch` (`qb_wPatch`, `pb_wPatch`, `eval_wPatch`) preserving exact `(d, Q)` via ancilla-swapped batch unitaries; and (iv) lifting all four parts of `#4341` (`SM-DT-rTCR`, honest-tree Merkle, `PORS+FP`, `FORS+C`) to `108*d*Q + 6` with matching 0-query `argmax` witnesses.",
+  "research_direction": "AI-parallel-QROM (MAXDEPTH) multi-user salted hash-based signature security: SM-DT-rTCR, Merkle binding, and PORS+FP/FORS+C grinding ITSR",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b3579d94dd4358904188b34",
+      "relationship": "Imported unchanged (`KeyedHash.Covering`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Compressed.{Equivalence,Phase}`): quantum runtime, charge/query bounds, compressed-oracle definitions, and `targetCoverBound`."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#4341 (pr-4341-8d6761398ce6-e5ccddba1268)",
+      "relationship": "Direct dependency: sequential AI-QROM multi-user salted `SM-DT-rTCR`, honest-tree Merkle, `PORS+FP`/`FORS+C` grinding ITSR, `q_s = 1` collapse, and Harris/FKG dominance with `(Q+1)^2` bound. This work lifts all four parts to the parallel-QROM (`MAXDEPTH`) model (`108*d*Q + 6`) via depth-preserving `k`-fold parallel tensoring and zero-overhead parallel oracle patching."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3927 (pr-3927-54c35e3fe6cb-e4deb5c547a9)",
+      "relationship": "Transitive ancestor via `#4341`: single-user sequential AI-QROM salted primitives."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/1191",
+      "relationship": "Chung-Guo-Liu-Qian (FOCS 2020) salted AI-QROM presampling / `k`-moment framework lifted here to variable-width parallel-QROM (`MAXDEPTH`) via depth-preserving `k`-fold tensoring."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2020/1305",
+      "relationship": "Chung-Fehr-Huang-Liao parallel compressed-oracle (`MAXDEPTH`) recording analysis adapted here to multi-user salted AI-QROM hash-based signature primitives."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2022/346",
+      "relationship": "Hülsing-Kudinov multi-target tweaked/salted `SPHINCS+` security reduction framework instantiated here in the multi-user AI-parallel-QROM setting."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2020/1191",
+        "title": "Tight Quantum Time-Space Tradeoffs for Function Inversion",
+        "authors": [
+          "Kai-Min Chung",
+          "Siyao Guo",
+          "Qipeng Liu",
+          "Luowen Qian"
+        ],
+        "relationship": "Salted AI-QROM `k`-moment presampling framework combined here with depth-preserving `k`-fold parallel tensoring.",
+        "priority_evidence": "FOCS 2020 / IACR ePrint 2020/1191."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2020/1305",
+        "title": "On the Compressed-Oracle Technique, and Post-Quantum Security of Proofs of Sequential Work",
+        "authors": [
+          "Kai-Min Chung",
+          "Serge Fehr",
+          "Yu-Hsuan Huang",
+          "Tai-Ning Liao"
+        ],
+        "relationship": "Parallel compressed-oracle recording analysis for `d`-depth `Q`-query (`MAXDEPTH`) bounds, formalized here for multi-user salted hash-based signature primitives.",
+        "priority_evidence": "EUROCRYPT 2021 / IACR ePrint 2020/1305."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2022/346",
+        "title": "Recovering the Tight Security Proof of SPHINCS+",
+        "authors": [
+          "Andreas Hülsing",
+          "Mikhail Kudinov"
+        ],
+        "relationship": "Multi-target salted `SM-DT-rTCR` and Merkle security reductions lifted here to multi-user AI-parallel-QROM (`MAXDEPTH`).",
+        "priority_evidence": "IACR ePrint 2022/346."
+      }
+    ],
+    "discovery_basis": "Survey of `MuncleUscles/post-quantum-signatures` on 2026-12-24 found merged `#3927` and `#4341` (sequential AI-QROM salted bounds with `(Q+1)^2` query scaling) and merged `#4331` / open `#4424`/`#4569` (non-AI parallel-QRPM sponges), with no formal Auxiliary-Input Parallel-QROM (`MAXDEPTH`) multi-user salted hash-based signature bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ai-parallel-qrom-multi-user-salted-hash-sigs-tight.json",
+    "reproduce": "Run `pnp check research/submissions/ai-parallel-qrom-multi-user-salted-hash-sigs-tight.json --lean` (Policy v7, `lean4:4.36.0`, `VCVio@de1c84d6`, `QuantumFoundations@5ecbeec2`, direct dep `pr-4341-8d6761398ce6-e5ccddba1268`). Local: `lean --trust=0 -DwarningAsError=true`, axioms `['Classical.choice', 'Quot.sound', 'propext']`, `proof_body_uses` `['pr-4341-8d6761398ce6-e5ccddba1268']`, `leanexport` 305.41 MB / 5,989,432 lines, `bundle_hash` `3254d22703934fa5ea0ba65b9f027f34ab0e9d98502038655ab086948a2cad86`, `statement_hash` `4f800654e2a8a0124d8c950c3a9bb5d8a1831462bf01e0a16cc694a2cfa6500d` (32293 B, 1 line), source 248001 B, bundle 250780 B, `IntakeProbe` `Init: 70, Mathlib: 78, PolyFun: 1, QuantumFoundations: 8, VCVio: 17, truncated: false, fallen: 0`, kernels: `leanchecker` 50.29s, `leanchecker-paranoid` 60.02s, `lean4lean` 62.48s, `nanoda_bin` 15.94s, `con-leche` 41.74s, `con-ron` 50.71s."
+  },
+  "dependencies": [
+    {
+      "id": "pr-4341-8d6761398ce6-e5ccddba1268",
+      "use": "Invokes `B_e54c0987...MultiUserAiQrom.result` directly in `MultiUserAiPqrom.result`: consumes `MultiUserAiQrom.result.2.2.2.2` (Harris/FKG dominance over `KeyedHash.Covering.targetCoverBound`) in Part IV, and reuses `#4341`'s exact `PORS+FP` and `FORS+C` coverage averages, `q_s = 1` multi-user collapse lemmas, `maxCovAvgOf_envelope`, honest-tree Merkle table/patching definitions (`hmNode`, `hmEvalPath`, `hmPatch`), and multi-user salt-partitioning combinatorics.",
+      "importance": "Essential foundation: supplies the multi-user coverage combinatorics, `q_s = 1` collapse, honest-tree Merkle infrastructure, and Harris/FKG dominance lifted here from sequential `(Q+1)^2` AI-QROM to parallel `108*d*Q + 6` AI-parallel-QROM (`MAXDEPTH`)."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `MultiUserAiPqrom.result` importing `pr-4341-8d6761398ce6-e5ccddba1268`, and ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models ideal domain-separated salted random functions (`Salt × K -> Y`) with finite `[AddCommGroup]` codomains, classical (non-quantum) preprocessing advice `α(H) ∈ Adv`, and variable-width parallel query circuits (`d` adaptive rounds, total point-query width `<= Q`). The online parallel bound uses explicit constant `108*d*Q + 6` (and `108*(d+h)*(Q+h) + 6` for height-`h` Merkle); tightening the leading constant, extending to adaptive chosen-message multi-user signing or quantum preprocessing advice states, and composing multi-user `MAXDEPTH` with `d`-layer hypertree `XMSS^MT` remain future work."
+}
