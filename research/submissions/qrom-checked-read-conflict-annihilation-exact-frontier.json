@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio QROM checked-read exact frontier: the filled projector vanishes iff the prescribed log conflicts at one cell",
+  "claim": "Over the pinned VCVio declarations Quantum.CompressedReplay.filledCheck and Quantum.CompressedReplay.partialCheck (VCVio@de1c84d6, module VCVio.Quantum.VC.CheckedRead), the selected theorem Contribution.filledCheck_eq_zero_iff_conflicting_prescriptions gives the exact annihilation frontier for prescribed classical checks in compressed-oracle (QROM) extraction. For a query log over k oracle indices with finite address and answer types, the successful-transcript projector filledCheck log is the zero matrix if and only if the log prescribes two different answers at one oracle cell. Consistent prescriptions, repetitions included, never annihilate: the database recording exactly the prescribed answers passes the partial check, and compression conjugation is an involution, so it cannot kill that passing diagonal entry. A conflicting pair is unsatisfiable by every database, so the partial check and its compressed conjugate both vanish. No hypothesis on the log or the number of oracles is needed beyond finite address and answer types with a nonempty answer type. This is the exact consistency boundary that checked-read extraction for hash-based signature unforgeability in the QROM relies on: prescribed classical checks either leave a nonzero successful branch or are inconsistent at a single cell.",
+  "novelty": "Searched on 2026-12-25 GitHub PR titles and bodies in MuncleUscles/post-quantum-signatures: filledCheck, partialCheck, compressDatabases, compressedReadProjector, filledCheck_eq_zero and conflicting-prescriptions all have zero hits. The live bricks index (generated 2026-12-25T04:11:02Z) contains filledCheck only inside one pq-theory brick (pr-2256, checker-distance pricing for two logs), whose statement bounds a norm discrepancy and never characterizes when a single filled projector vanishes; its semantic socket outputs are norm inequalities, not a zero-iff-conflict classification. The local ledger has no filledcheck/partialcheck/checked-read slug. The pinned module defines partialCheck and filledCheck and proves the empty-log identity and cons/product factorizations, but no vanishing criterion. This result is that exact dichotomy, and is distinct from checker-distance bounds, from compressed-oracle instability values, and from extraction theorems that assume consistent prescriptions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/VC/CheckedRead.lean",
+      "relationship": "Pinned upstream module: defines partialCheck and filledCheck, proves filledCheck_nil, filledCheck_cons and filledCheck_eq_prod. It proves no zero-iff-conflict criterion."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2019/1397",
+      "relationship": "Zhandry, How to record quantum queries, and applications to quantum indifferentiability: compressed-oracle recording behind checked classical reads in QROM extraction. The paper does not state this projector annihilation dichotomy for the pinned formalization."
+    }
+  ],
+  "research_direction": "Exact conflict-annihilation frontier of pinned VCVio QROM checked-read projector for hash-based signature extraction",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/VC/CheckedRead.lean",
+        "title": "VCVio QROM checked reads pinned module",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "relationship": "Pinned specification; the root theorem is stated directly over its filledCheck projector, imported in the artifact.",
+        "priority_evidence": "Pinned commit de1c84d6 predates this submission; track policy read on 2026-12-25."
+      }
+    ],
+    "discovery_basis": "Audited on 2026-12-25: GitHub PR title+body search filledCheck total 0, partialCheck total 0, compressDatabases total 0, compressedReadProjector total 0, filledCheck_eq_zero total 0, conflicting-prescriptions total 0; live bricks index generated 2026-12-25T04:11:02Z with filledCheck only in pq-theory pr-2256 checker-distance brick, different statement and socket outputs; local ledger slugs with no filledcheck/partialcheck/checked-read slug."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-checked-read-conflict-annihilation-exact-frontier.json",
+    "reproduce": "pnp check research/submissions/qrom-checked-read-conflict-annihilation-exact-frontier.json --lean with the track-pinned tools (Policy v7). Selected theorem Contribution.filledCheck_eq_zero_iff_conflicting_prescriptions, imports [VCVio.Quantum.VC.CheckedRead]. Local Lean 4.36.0 lean --trust=0 exit 0 against the pinned VCVio module; axioms propext, Classical.choice and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x668de695b5C5fD5646D1Bb3b51362217Fd2C94e7",
+    "contributions": "Chose the target after the three-way dedup search, wrote and compiled the Lean proof and this record. Work done by an AI coding agent operated by the account holder.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope: exact vanishing criterion for the single-log filled checked-read projector over finite address and answer types and finitely many oracle indices. It does not bound the norm or trace of a nonzero projector, checker-distance discrepancies between two logs, instability of compressed-oracle extraction, or any concrete hash-based signature security parameter; those need the quantitative extraction machinery."
+}
