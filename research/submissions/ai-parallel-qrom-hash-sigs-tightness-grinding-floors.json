@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "AI-parallel-QROM (MAXDEPTH) tightness and grinding-precomputation lower bounds for FORS+C/PORS+FP, SM-DT-rTCR, WOTS+C, XMSS^MT, and Merkle (formal)",
+  "claim": "Proves `AiParallelQromSigTightness.result` (zero dependencies `[]`, 0 self-defs in statement, `baselineOnlyStatement: true`) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2` in the auxiliary-input parallel-QROM (`MAXDEPTH`) model with depth `d` and parallel width `k` (`Q = d·k`).\n\n1. **FORS+C / PORS+FP grinding precomputation floor & salted `u`-user AI-parallel-QROM hybrid**: (a) without salting, `M`-entry offline advice `α(H) : Fin M → Msg` plus a `(d, d·k)` parallel-Grover adversary completely amortizes the `1/gRate` (`= 2^z`) grinding filter offline, achieving success `≥ ofReal(1 - 4|G|/(|Msg|·|G_ok|)) · avg_{ds} min(1/2048, min(d²k, M)·|Cov(ds)|/(2048·|Y_d|))`; (b) with `r`-salt advice and `u` users, a single `(d, d·k)` hybrid adversary simultaneously achieves `ofReal(1 - (1 - r/|Salt|)^u)·(offline-grinding bound) + ofReal((1 - r/|Salt|)^u)·(online bound)`.\n2. **Salted vs. unsalted `u`-user `SM-DT-rTCR` separation**: (a) salted `r`-advice + `(d, d·k)` online parallel Grover achieves `ofReal(1-(1-r/|Salt|)^u)·ofReal(1-(1-1/|Y|)^(|X|-1)) + ofReal((1-r/|Salt|)^u)·min(1/2048, min(d²k, |X|-1)/(2048·|Y|))`; (b) unsalted zero-advice `(d+1, d·k+1)` online multi-target parallel Grover achieves `≥ min(1/16384, u·min(d²k, |X|/2)/(16384·|Y|))`, proving an exact `u`-fold quantum speedup.\n3. **Unsalted `WOTS+C`, salted `d_ht`-layer `XMSS^MT`, & constructive `Δ = 1` unit neighbor**: (a) for EVERY fixed oracle `H` (pointwise), `M`-entry heavy-fiber advice + `(Δ, Δ)` deterministic chain advancement produces a valid `u`-user unsalted `WOTS+C` signature on `m₁ ≠ m₀` with probability `≥ 1 - (1 - M/|Y|)^u`; (b) for arbitrary `d_ht`-layer height-`h` salted `XMSS^MT` (specializing to `XMSS` at `d_ht = 1` and `WOTS+C` at `h = 0`), a `(d+Δ, d·k+Δ)` pinned-pool parallel-Grover adversary achieves `≥ min(1/2048, min(d²k, |Y|)/(2048·|Y|))`; (c) constructive `Δ = 1` constant-sum digit neighbor theorem for all `L ≥ 2, w ≥ 1, 1 ≤ S' < L·w`.\n4. **Salted `u`-user height-`h` honest-tree Merkle binding hybrid**: `r`-salt advice + `(d, d·k)` parallel Grover simultaneously hits both the `1 - (1 - r/|Salt|)^u` offline-advice regime and the `min(1/2048, min(d²k, |Y|-1)/(2048·|Y|))` online regime.\n5. **Concrete Hegotá 144-bit `leanSPHINCS` & `SLH-DSA-128/256` separations**: certifies `z = 20` Chebyshev concentration (`2·2^21·2^20 ≤ 2^23·2^20`, `8·2^20 = 2^23`), the `2^32×` `MAXDEPTH` depth-protection gap at `Q = 2^72`, and `u = 2^20` multi-user unsalted speedup across 128/144/256-bit security levels.",
+  "novelty": "First machine-checked, self-contained **matching AI-parallel-QROM (`MAXDEPTH`) lower-bound and offline-grinding separation suite** covering `FORS+C`/`PORS+FP`, `SM-DT-rTCR`, `WOTS+C`, `d_ht`-layer `XMSS^MT`, and honest-tree Merkle binding in one unified theorem with zero dependencies.\n\nChecked 2026-12-24 against `MuncleUscles/post-quantum-signatures`: prior merged PRs (`#2220`, `#3414`, `#3891`, `#3927`, `#4331`, `#4341`) establish **upper** security bounds in the parallel-QROM / AI-QROM model, whereas no prior submission proves matching `Ω(min(1, d²k/|Y|))` parallel-Grover lower bounds, the unsalted `1/gRate` (`= 2^z`) offline-grinding separation via Chebyshev concentration on offline advice, the pointwise heavy-fiber `1 - (1 - M/|Y|)^u` `WOTS+C` bound, or the exact `u`-fold unsalted `SM-DT-rTCR` multi-target parallel-Grover speedup. New proof techniques: (i) a reusable zero-side-condition `k`-branch parallel-Grover engine (`universalParGroverComp`) with both free-pool and pinned-coordinate (`idxPin`) unique-hit lower bounds over `VCVio`'s `QuantumRuntime` (zero `CategoryTheory` / untrusted `congr_simp`); (ii) Chebyshev good-subset concentration for `FORS+C`/`PORS+FP` offline advice; (iii) pointwise heavy-fiber pigeonhole for `WOTS+C` + constructive `Δ = 1` neighbor; (iv) expected distinct-target lower bound `(1 - 1/N)^t ≤ 1 - t/(2N)` yielding the `u`-fold `SM-DT-rTCR` separation.",
+  "research_direction": "AI-parallel-QROM (MAXDEPTH) tightness, salting separations, and offline-grinding lower bounds for hash-based signatures",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b3579d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Comp.Hybrid`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`): parallel quantum oracle runtime, depth and width bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #2220, #3414, #3891, #3927, #4331, #4341",
+      "relationship": "Complements these upper-bound formalizations for `FORS+C`/`PORS+FP`, `SM-DT-rTCR`, `WOTS+C`, `XMSS^MT`, and Merkle binding by proving matching AI-parallel-QROM (`MAXDEPTH`) lower bounds and unsalted-vs-salted separations."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2023/1250",
+      "relationship": "Parallel-Grover `MAXDEPTH` lower-bound framework (`Ω(d²k / N)` for `d` rounds of `k` parallel queries), extended here with auxiliary-input salting hybrids, pinned-input pools, and multi-target speedups."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/1809",
+      "relationship": "Lean Ethereum / Hegotá 144-bit `leanSPHINCS` (`WOTS+C`, `FORS+C`/`PORS+FP` `z = 16/20`, `MAXDEPTH`) design whose salting necessity against offline grinding and depth-protection gap are certified in Parts I and V."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2025/1809",
+        "title": "Hash-Based Multi-Signatures for Post-Quantum Ethereum (leanSPHINCS / Hegotá parameters)",
+        "authors": [
+          "Justin Drake",
+          "Dmitry Khovratovich",
+          "et al."
+        ],
+        "relationship": "Motivates `FORS+C`/`PORS+FP` grinding (`z = 16/20`), `WOTS+C`, `XMSS^MT`, and `MAXDEPTH` salting/security bounds whose matching AI-parallel-QROM lower bounds and offline-grinding separations are formalized here.",
+        "priority_evidence": "IACR ePrint 2025/1809."
+      }
+    ],
+    "discovery_basis": "Survey of `MuncleUscles/post-quantum-signatures` on 2026-12-24 showed parallel-QROM/AI-QROM upper bounds (`#2220`, `#3414`, `#3891`, `#3927`, `#4331`, `#4341`) with no formal matching AI-parallel-QROM lower bounds, offline-grinding separations, or multi-target `SM-DT-rTCR` speedups."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ai-parallel-qrom-hash-sigs-tightness-grinding-floors.json",
+    "reproduce": "Run `pnp check research/submissions/ai-parallel-qrom-hash-sigs-tightness-grinding-floors.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `af029a8cf4b48e06ed1491bdbd918d77352e0d0abc7354c7a414fb10d90ae7bd`, `statement_hash` `08bcf6cc8f29b8195706cdf049e619f4a6e3b557a0dff2a529933d26a724cf3a` (31848 B, 1 line), source 249988 B, bundle 254560 B, `leanexport` 258.84 MB / 4,780,118 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 44.16s, leanchecker-paranoid 51.91s, lean4lean 53.11s, nanoda_bin 13.64s, con-leche 35.67s, con-ron 44.4s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `AiParallelQromSigTightness.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models an ideal uniform random oracle `H : Dom → Y` with unbounded-computation `r`-salt / `M`-entry classical offline advice rather than concrete SHA-256/SHAKE256/Poseidon2 instantiations. Leading constants (`1/2048`, `1/16384`) are explicit non-asymptotic floors from exact `sin²` and Chebyshev/Bernoulli inequalities rather than optimal asymptotic constants. In Part I, the unsalted offline-grinding bound applies whenever the grinding filter depends only on `H(m)` without a per-signature fresh randomizer salt (salting mitigates the offline-advice regime to `1 - (1 - r/|Salt|)^u`, as quantified in Part I.2)."
+}
