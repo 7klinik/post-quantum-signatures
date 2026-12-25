@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Evaluated-read QROM collisions and one-time WOTS+C soundness",
+  "research_direction": "Target-sum signatures in the quantum random oracle model.",
+  "claim": "Let l ≥ 1 and N = |Y| = 2^l ≥ 2. For a compressed run with at most q calls including evaluation and query mass w_q, two distinct addresses have the same evaluated answer with probability at most B = (7q + 5) q min(w_q,q)/(4N). Each checked-read projector must fix the terminal branch. For any v-digit target-sum decoder over an abstract input type U (for example, a message and randomizer pair), Pr[win] ≤ Pr[lost] + B + v ε. Two valid evaluated views win if they recover the same key but differ in input or disclosed values. The lost event requires two valid views with distinct inputs and distinct digests but identical digits. Assume ε bounds the probability at each coordinate of a valid pair where the candidate starts earlier and reaches the signed value at the signed position. For any identification of Y with HashSig.Digest, the pinned LeanXmss and LeanSphincs decoders and targets each satisfy Pr[win] ≤ B + v ε.",
+  "novelty": "Omitting the empty first call covers the (1 - 1/N)^4 readback loss for N ≥ 4q. For N < 4q, induction bounds success by query mass. Evaluated collisions thus retain the database coefficient. For the pinned LeanXmss and LeanSphincs instantiations, private decoder bijectivity discharges Pr[lost] = 0 internally so the exported bound drops the lost term cleanly.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CollisionRuntime.lean",
+      "relationship": "Bounds projected database collisions, not evaluated reports."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CheckedRead.lean",
+      "relationship": "Defines the single-answer projector used twice here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5832361a12b98f4d02210dd16515a0486eed3a1f/research/submissions/hashsig-digest-digits-bijection.json",
+      "relationship": "We use digestDigits bijectivity privately to prove Pr[lost] = 0 for leanXMSS."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5832361a12b98f4d02210dd16515a0486eed3a1f/research/submissions/sphincs-counter-acceptance-rate.json",
+      "relationship": "We use base2bDigits bijectivity privately to prove Pr[lost] = 0 for leanSPHINCS."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5832361a12b98f4d02210dd16515a0486eed3a1f/research/submissions/constant-sum-layer-maximality-frontier.json",
+      "relationship": "Equal-sum incomparability gives the earlier coordinate internally."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Combined two-address readback with a first-call induction and a WOTS+C event split."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-target-sum-incomparable-encoding-qrom.json",
+    "reproduce": "Run pnp check research/submissions/wotsc-target-sum-incomparable-encoding-qrom.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Lean proof and writing with AI assistance."
+  },
+  "limitations": "Assumes injective address maps and evaluated digest, suffix and key reads. The coordinate bound ε is a premise. No claim about deployed Keccak or full trees."
+}
