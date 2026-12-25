@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned VCVio Sigma simulator challenge-uniformity exact frontier: deterministic iff one challenge, predictability separated (formal)",
+  "claim": "Over the pinned VCVio Sigma protocol simulator law simChalUniformGivenCommit (the Fiat-Shamir programming-bridge hypothesis), Contribution.result proves the exact conditional-uniformity frontier for every statement, witness, commitment, challenge and response type: (1) uniformity caps every joint commit-challenge mass at the inverse challenge-space size; (2) uniformity composed with commit predictability beta caps joint mass at beta times that inverse, exactly; (3) the commit marginal is recovered exactly by summing the uniform joint law over all challenges; (4) a deterministic simulator transcript is conditionally uniform if and only if the challenge space has exactly one element, so with two or more challenges the programmed challenge is fully predictable given the commitment; (5) commit predictability does not imply uniformity: a uniform-commitment, deterministic-challenge simulator has predictability exactly 1/2 and is not conditionally uniform. Every part is exact.",
+  "novelty": "New family for this track. Priority scan 2026-12-24: GitHub PR search in this repo simChalUniformGivenCommit 0, slug 0; live bricks index (4999 bricks, generated 2026-12-24T04:14Z) find simChalUniformGivenCommit 0; slug submissions/artifacts double 404 on research. Nearest neighbours: simCommitPredictability floor (closed #3966, commit marginal only, no conditional law), Sigma unique responses (closed #4030), HVZK transfer (closed #3612 / open #4294 sigma-to-abort bridge). No credited, bricks or PR statement gives the joint-mass cap, the predictability composition, marginal recovery, the deterministic-simulator iff, or the predictability/uniformity separation proved here over the pinned declarations.",
+  "prior_art": [
+    {
+      "reference": "VCVio.CryptoFoundations.SigmaProtocol pinned formalization (Policy v7, VCVio@de1c84d6)",
+      "relationship": "Defines ChallengeVerifyProtocol, simChalUniformGivenCommit and simCommitPredictability, and notes the conditional-uniformity law is the hypothesis required by the Fiat-Shamir programming-oracle bridge. It does not state the joint-mass cap, predictability composition, marginal recovery, deterministic-simulator dichotomy, or separation; those are proved here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures closed PR #3966 and open PR #4294 (2026-12-24 scan)",
+      "relationship": "Nearest neighbours: #3966 prices the simulator commit-predictability floor (marginal only); #4294 is the sigma-to-abort HVZK bridge. Neither states the conditional-uniformity frontier here."
+    }
+  ],
+  "research_direction": "Fiat-Shamir Sigma signatures: pinned VCVio simulator challenge conditional-uniformity exact frontier",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/SigmaProtocol.lean",
+        "title": "VCVio SigmaProtocol (pinned Policy v7 commit): ChallengeVerifyProtocol, HVZK, simCommitPredictability, simChalUniformGivenCommit",
+        "relationship": "Pinned upstream declarations the root theorem is anchored on: ChallengeVerifyProtocol, ChallengeVerifyProtocol.simChalUniformGivenCommit, ChallengeVerifyProtocol.simCommitPredictability.",
+        "priority_evidence": "2026-12-24 scan: PR search simChalUniformGivenCommit 0, slug 0; live bricks 4999 find simChalUniformGivenCommit 0; slug double 404.",
+        "authors": [
+          "VCVio contributors"
+        ]
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures",
+        "title": "post-quantum-signatures research ledger and pull requests",
+        "relationship": "Priority scan target: credited slugs, bricks index and open/merged PRs searched for the simChalUniformGivenCommit anchor before choosing this target.",
+        "priority_evidence": "2026-12-24: as above; SM-DT-UD occupied by open #4325, SM-DT-DSPR by open #4365/#4227, SM-DT-rTCR credited brick #3955, cma-nma/tagged/forking families blocked or rejected, Sigma conditional-uniformity frontier unoccupied.",
+        "authors": [
+          "MuncleUscles contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "After PQS #4115 cma-nma was proof-invalid on 2026-12-24 and the SM-DT-UD and SM-DT-DSPR reserves were blocked by open competing PRs #4325 and #4365/#4227, territory anchor scans under the merit-shape gate (security/failure/recovery iff dichotomy, no readout/counts, no credited/in-judging second piece) rejected tweakable-hash games, aggregate/sync/hash-commitment and Fischlin families as occupied, while the pinned Sigma simChalUniformGivenCommit law had no PR or brick at all and a clean exact failure/separation frontier, so it was formalized over the pinned declarations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-sigma-simulator-challenge-uniformity-frontier.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-sigma-simulator-challenge-uniformity-frontier.json; hosted Lean verifies the bundle (imports [VCVio.CryptoFoundations.SigmaProtocol]) over Lean 4.36.0. Locally the pinned module was built from VCVio@de1c84d6 (6429 jobs) and the assembled and namespace-wrapped sources compiled with lean --trust=0, exit 0, axioms [propext, Classical.choice, Quot.sound], no sorry/native_decide/bv_decide; Contribution.result is the root theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x1F6D3A6E9dbE4F3c5F9839120B0F8E8c8410BaB0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the unoccupied pinned Sigma conditional-uniformity frontier after cma-nma proof-invalid and tweakable-hash reserves were blocked, derived the joint-mass cap, predictability composition, marginal recovery, deterministic-simulator dichotomy and predictability/uniformity separation, and formalized it over the pinned VCVio declarations, with AI assistance."
+  },
+  "limitations": "Simulator-law frontier only: no concrete Fiat-Shamir unforgeability bound for any instantiated Sigma protocol, and the separation witness is a degenerate Boolean protocol showing commit predictability cannot replace the conditional-uniformity hypothesis in general."
+}
