@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Matching parallel-QRPM (MAXDEPTH) lower bounds for sponge WOTS+C, XMSS, Merkle, FORS+C/PORS+FP, and SPHINCS+ with c=288 capacity necessity (formal)",
+  "claim": "Proves `QrpmSigTightness.result` (zero dependencies `[]`, 0 self-defs in statement, `baselineOnlyStatement: true`) over pinned `VCVio@de1c84d6` and `QuantumFoundations@5ecbeec2` for ONE unified bidirectional random permutation `φ ∈ Perm (X × C)` queried in parallel batches of depth `d` and width `k` (`Q = d·k`).\n\n1. **WOTS+C & height-`h` XMSS adaptive SUF-CMA matching lower bounds**: for every `w ≥ 1`, encoding `ec`, and message pair `(m₁, m₂)` with `ec m₁ ℓ* = 1`, `ec m₂ ℓ* = 0`, `ec m₁ ℓ ≤ ec m₂ ℓ` (`ℓ ≠ ℓ*`), and chain gap `Δ`, there exist 2-stage adaptive adversaries (`(0,0)` stage 1, `(d + Δ, d·k + Δ)` stage 2) achieving fresh forgery probability `≥ min(1/16384, d²k / (16384·|X|))` (forward rate) AND `≥ min(1/16384, d²k / (16384·|C|))` (inverse capacity) for both sponge `WOTS+C` and any sound height-`h` (`h ≥ 0`) sponge `XMSS`.\n2. **Constructive `Δ = 1` constant-sum `WOTS+C` unit-neighbor theorem**: for all `L' ≥ 2, w' ≥ 1, 1 ≤ S' ≤ (L'-1)·w'`, explicit constant-sum digit vectors `v₁, v₂` of sum `S'` exist with `v₁(0)=1, v₂(0)=0`, `v₁ ≤ v₂` elsewhere, and `Δ = 1`.\n3. **Height-`h` (`h ≥ 1`) sponge Merkle binding**: for any rate-pair bijection `e2 : X ≃ Y × Y`, explicit `(d+1, d·k+1)` adversaries break leaf-0 binding with probability `≥ min(1/32768, d²k / (32768·|Y|))` (`|Y| ≥ 3`, forward) and `≥ min(1/65536, d²k / (65536·|C|))` (`|Y|, |C| ≥ 2`, inverse).\n4. **FORS+C / PORS+FP grinding ITSR & inverse capacity bypass**: for any `eG : X ≃ Dig × Rest`, (a) a `(d, d·k)` forward Grover adversary achieves fiber probability `≥ min(1/32768, min(|Msg|-s, d²k)·|CSet|·|PSet| / (32768·|Dig|·|Rest|))` for any covering set `Cov` and grinding set `PSet`; (b) an inverse-oracle adversary achieves `≥ min(1/131072, (|Msg|-1)/(131072·|X|), d²k·(|Msg|-1)/(131072·|X|·|C|))`, which at full rate `|Msg| = |X|` gives a `(d+1, d·k+1)` 1-query `SPHINCS+` EUF-CMA forgery at `≥ min(1/262144, d²k / (262144·|C|))`, independent of `|Dig|, K, a, N, P, h`.\n5. **Concrete Hegotá 144-bit & SLH-DSA-256 bounds + `c = 288` necessity**: certifies the 5 concrete collision/capacity error bounds (`≤ 2^-230, 2^-256, 2^-262, 2^-454, 2^-480`) and proves that at `d = 2^72, k = 1`, `c = 144` saturates the inverse-Grover floor to constant `2^-18` while `c = 288` keeps it at `2^-162`.",
+  "novelty": "First machine-checked, self-contained suite of **matching bidirectional parallel-QRPM (`MAXDEPTH`) quantum lower bounds** (explicit parallel-Grover adversaries + exact permutation-fiber probability bounds) across the entire sponge hash-based signature stack (`WOTS+C`, `XMSS`, height-`h` Merkle, `FORS+C`/`PORS+FP` grinding ITSR, and `SPHINCS+`).\n\nChecked 2026-12-24 against `MuncleUscles/post-quantum-signatures`: merged `#3974`, `#3908`, `#3559` and open `#4331`, `#4424` prove **upper** security bounds (`O(d²k/|X| + d²k/|C|)`) in this model, with at most 0/1/2-query classical floors; none prove matching `Ω(d²k/|X|)` and `Ω(d²k/|C|)` quantum lower bounds for multi-round parallel-Grover adversaries over a random permutation. New proof steps: (i) a reusable `k`-branch parallel-Grover engine (`parGroverUnitComp`) with exact `sin²((2r+1)θ)` and `Ω(min(1, d²k·|T|/|S|))` fiber lower bounds over conditioned permutation fibers `φ(fixA) = fixB` (both forward `φ` and inverse `φ⁻¹`), avoiding `CategoryTheory` and untrusted `congr_simp` lemmas; (ii) deterministic `WOTS+C` chain-advancement circuits + constructive `Δ = 1` unit-neighbor proof for constant-sum encodings; (iii) forward rate and inverse capacity binding/ITSR/EUF-CMA reductions proving both `Ω(d²k/|X|)` and `Ω(d²k/|C|)` terms are tight; (iv) machine-checked Hegotá `c = 288` vs `c = 144` inverse-Grover capacity necessity.",
+  "research_direction": "Matching parallel-QRPM (MAXDEPTH) quantum lower bounds for sponge WOTS+C, XMSS, Merkle, FORS+C/PORS+FP, and SPHINCS+",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/tree/de1c84d6a948a3f7f6b3579d94dd4358904188b34",
+      "relationship": "Imported unchanged (`Quantum.Comp.Hybrid`, `Quantum.Comp.TotalQueryBound`, `Quantum.Oracle.Model`): parallel quantum oracle runtime, total query depth and width bounds."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures #3559, #3908, #3974, #4331, #4424",
+      "relationship": "Complements these upper-bound formalizations in the exact same single-permutation bidirectional parallel-QRPM (`MAXDEPTH`) sponge model by proving matching `Ω(d²k/|X|)` forward-rate and `Ω(d²k/|C|)` inverse-capacity quantum lower bounds."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2023/1250",
+      "relationship": "Zhandry / parallel-Grover MAXDEPTH lower-bound paradigm (`Ω(d²k / N)` for `d` sequential rounds of `k` parallel queries), lifted here to conditioned fibers of a uniform random permutation `Perm (X × C)` for sponge signature primitives."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2025/1809",
+      "relationship": "Lean Ethereum / Hegotá 144-bit `leanSPHINCS` (`WOTS+C`, `FORS+C`/`PORS+FP`, `c = 288`) sponge-parameter motivation formalized in Part IV."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2025/1809",
+        "title": "Hash-Based Multi-Signatures for Post-Quantum Ethereum (leanSPHINCS / Hegotá parameters)",
+        "authors": [
+          "Justin Drake",
+          "Dmitry Khovratovich",
+          "et al."
+        ],
+        "relationship": "Motivates the single-permutation sponge `WOTS+C`, `XMSS`, Merkle, `FORS+C`/`PORS+FP`, and `c = 288` capacity design whose matching bidirectional parallel-QRPM lower bounds are formalized here.",
+        "priority_evidence": "IACR ePrint 2025/1809."
+      }
+    ],
+    "discovery_basis": "Survey of `MuncleUscles/post-quantum-signatures` on 2026-12-24 showed upper bounds for sponge WOTS+C/XMSS/Merkle/FORS+C/PORS+FP/SPHINCS+ in parallel-QRPM (`#3559`, `#3908`, `#3974`, `#4331`, `#4424`) with no formal matching `Ω(d²k/|X|)` and `Ω(d²k/|C|)` parallel-Grover lower bounds."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/parallel-qrpm-maxdepth-sponge-sigs-matching-lower-bounds.json",
+    "reproduce": "Run `pnp check research/submissions/parallel-qrpm-maxdepth-sponge-sigs-matching-lower-bounds.json --lean` (Policy v7, `lean4:4.36.0`, dependencies `[]`). Local: axioms `['Classical.choice', 'Quot.sound', 'propext']`, `bundle_hash` `c557272666c3a37468add6494d0ccae85558c51110ab02151bb3a910f00905b5`, `statement_hash` `2835008e974eac0aa603f9ef6e2a0d3dccff1e5978750abb0906e14606a51454` (32128 B, 1 line), source 249022 B, bundle 254179 B, `leanexport` 255.45 MB / 4,715,045 interned nodes, `IntakeProbe` `truncated: false, fallen: 0`, kernels: leanchecker 43.71s, leanchecker-paranoid 51.66s, lean4lean 53.21s, nanoda_bin 13.56s, con-leche 35.6s, con-ron 44.35s."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Formalized and proved `QrpmSigTightness.result` (zero dependencies), ran Policy v7 export, audit_driver, IntakeProbe, and all 6 independent kernel checks."
+  },
+  "limitations": "Models an ideal single-block tweaked sponge over a uniform random permutation `φ ∈ Perm (X × C)` rather than concrete Keccak-f[1600] or Poseidon2. Leading constant factors (`1/16384`..`1/262144`) are explicit non-optimal constants from the exact `sin²` floor and fiber-averaging inequalities rather than asymptotically sharp constants. Part III(b)'s full-rate SPHINCS+ inverse bypass assumes `|Msg| = |X|` and replay acceptance when the message-hash digest and grinding rest match; schemes using a message-dependent secret PRF or distinct randomizer salt per message require modifying the message-hash reduction."
+}
