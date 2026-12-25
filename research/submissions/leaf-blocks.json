@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Fuse ordered HashSig endpoint computation into a block sink with exact native leaf payload and monadic effects",
+  "claim": "LeafBlocks.result refines sequenceFin followed by digestsPayload and an arbitrary monadic consumer with a streaming loop. At widths at least 16 and with a shorter initial header, the concrete reverse-block collector and checked flush return the native consumer result wrapped in some. A second law supports any pure emitter whose state represents the emitted prefix, given local full-block append and short-tail finalization laws. Both preserve endpoint effects in every lawful monad.",
+  "novelty": "The loop consumes each endpoint immediately, allowing its little-endian encoding to straddle a block boundary. No endpoint function is assembled. One split per digest suffices even when width is not a multiple of 16. A representation invariant relates already emitted bytes and pending bytes to the exact prefix. A concrete instance checks every emitted length before reassembly. This bridges effectful recovery and byte layout in the native otsLeaf to leafHash transition.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L62-L100",
+      "relationship": "Source functions refined jointly."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L272-L292",
+      "relationship": "Application computes endpoints then consumes their concatenated encoding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1550",
+      "relationship": "Ordered evaluation and cost. The new loop serializes without constructing the endpoint table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3641",
+      "relationship": "Byte segments of an existing table. The loop handles partial sink blocks during effectful computation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2723",
+      "relationship": "Splits computation at endpoint boundaries. Here block boundaries can split an endpoint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4476",
+      "relationship": "State threading for the source function. The sink refinement covers arbitrary lawful monads."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4609",
+      "relationship": "That theorem reorders two tables under commutation. This loop consumes a single row in native order."
+    }
+  ],
+  "research_direction": "Implementation correctness of ordered endpoint recovery and serialization for leanXMSS leaf hashing",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L62-L100",
+        "relationship": "Source functions refined jointly.",
+        "title": "Native endpoint layout and sequenceFin",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L272-L292",
+        "relationship": "Application computes endpoints then consumes their concatenated encoding.",
+        "title": "leanXMSS leafHash and otsLeaf",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1550",
+        "relationship": "Ordered evaluation and cost. The new loop serializes without constructing the endpoint table.",
+        "title": "HashSig sequenceFin evaluates every index exactly once in order: value, trace and cost laws with pinned signer/verifier forms",
+        "authors": [
+          "ujfbeohmtahl"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3641",
+        "relationship": "Byte segments of an existing table. The loop handles partial sink blocks during effectful computation.",
+        "title": "Pinned HashSig digestsPayload exact segment law: 16 bytes per digest, block i exact, reader readback exact",
+        "authors": [
+          "mahimkhan646495-star"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared native leaf assembly with the ordered computation and existing payload segment results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leaf-blocks.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/leaf-blocks.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the fused loop and checked block sink, proved the spill invariant, abstract refinement and concrete instantiation."
+  },
+  "limitations": "The reference collector retains completed blocks. A specialized pure sink must separately establish its append and finalization laws. No permutation, padding, speedup or total memory bound is claimed. The height and signature format are unchanged. Native leanXMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A)."
+}
