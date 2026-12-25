@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "construction",
+  "title": "Parallel OptimalOTS DAGs preserve node evaluation and multiply cut antichains",
+  "claim": "For any k >= 1, one OptimalOTS graph combines k disjoint component graphs and works for every choice of cuts. A deterministic node concatenates the k roots in index order. The new root hashes that single input. The graph preserves WholeWords if every component satisfies it. Each copied node retains its parents, bit length, cost, source and hash classifications, and evalNode program for every assignment and source computation after matching bit widths.\n\nA joined cut is the union of the copied cuts. It excludes the new root. Backward traversal visits exactly the same nodes within each component as separate traversal. It reaches no undisclosed source if and only if this holds in every component. For any supplied values and one shared deterministic oracle, reconstruction agrees at every copied node with separate reconstruction on the corresponding values. The new root equals the hash of the concatenated reconstructed roots.\n\nDisclosed bit counts add. Key generation and reconstruction each cost the component sum plus ceil(k / 2) compression steps. If each finite cut family is an inclusion antichain, the joined family is an inclusion antichain with size equal to the product of the family sizes.",
+  "novelty": "The same graph realizes every tuple of cuts without replacing any component source. Restricting the joined traversal and reconstruction to a component recovers its own traversal and reconstruction. Inclusion of two joined cuts implies inclusion in each component, so distinct choices stay distinct and incomparable cuts stay incomparable.",
+  "research_direction": "Parallel composition of OptimalOTS computation graphs and disclosure cuts",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/ots.golf-dev/blob/8b140a99afa5b3e0bc785ab202c7b0a9c1f7fe7c/formal/OptimalOTS/Dag.lean",
+      "relationship": "OptimalOTS@8b140a99 defines the node kinds, evaluation, cut conditions, reconstruction and costs used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/241f753a976436da51847858bbffff5bd3a5a21b/research/submissions/wired-optimalots-dag.json",
+      "relationship": "Wires equal-width values from one graph into sources of a second graph and proves equivalence to staged evaluation. The parallel construction keeps all sources and connects the components only through their roots."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/241f753a976436da51847858bbffff5bd3a5a21b/research/submissions/optimalots-evaluate-fixpoint-frontier.json",
+      "relationship": "Characterizes full evaluation on a fixed graph by its node equations under a deterministic oracle. Here the comparison is between a new graph and its components, including reconstruction from joined cuts."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/241f753a976436da51847858bbffff5bd3a5a21b/research/submissions/optimalots-incomparable-cut-capacity.json",
+      "relationship": "Studies incomparable cuts on a fixed graph. This construction produces a graph and a family of cuts whose size is the product of the component family sizes."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Tagged each node by its component, added two nodes for the ordered root hash and proved that backward visits and reconstruction restrict to each component."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/optimalots-parallel-product-dag-and-wholewords.json",
+    "reproduce": "Run pnp check research/submissions/optimalots-parallel-product-dag-and-wholewords.json --lean under Policy v7."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Constructed the parallel graph and proved the node, cut, reconstruction and cost properties with AI assistance."
+  },
+  "limitations": "The reconstruction comparison uses the same deterministic oracle and corresponding cut values in every graph. It does not authenticate those values. Costs count hash compression steps, not elapsed time. The construction does not prove signature security or compliance with signature size and key generation limits."
+}
