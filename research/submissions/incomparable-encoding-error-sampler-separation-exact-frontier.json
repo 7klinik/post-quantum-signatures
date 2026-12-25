@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Incomparable-encoding error-mass exact frontier: failing-randomizer fraction, d/|R| threshold, zero-error sampler iff, canonical separation (formal)",
+  "claim": "Stated over the pinned VCVio declarations IncomparableEncoding, IncomparableEncoding.failureMass, IncomparableEncoding.CanonicalErrorAtMost and IncomparableEncoding.ErrorAtMost (Definition 14 of ePrint 2025/055, the WOTS+C / FORS+C incomparable-encoding layer), Contribution.incomparable_encoding_error_mass_sampler_separation_exact_frontier proves for every incomparable encoding over a finite uniform randomizer space R: (1) canonical failure mass is exactly #{r | encode pp msg r ep = none} / |R| for every input; (2) CanonicalErrorAtMost (d / |R|) holds iff at most d randomizers fail for every input; (3) zero error under some lossless sampler (ErrorAtMost sample 0) holds iff a single randomizer encodes successfully for every input; and (4) this sampler freedom strictly separates from canonical uniform sampling: a concrete encoding into the singleton code {0} with Bool randomizers has canonical failure mass exactly 1/2, hence not CanonicalErrorAtMost (1/4), yet admits a zero-error lossless sampler.",
+  "novelty": "Upstream VCVio defines failureMass, ErrorAtMost, CanonicalErrorAtMost and UniformErrorAtMost and proves the canonical/uniform predicates agree, but never evaluates the canonical failure mass, never characterises the d/|R| error threshold by failing-randomizer counts, and never determines when a non-canonical lossless sampler can achieve zero error. Here the canonical mass is evaluated exactly as the failing-randomizer fraction, the threshold is characterised by exact counts, zero error under some lossless sampler is shown equivalent to one universally successful randomizer (via positive mass of supported draws), and a concrete encoding separates sampler freedom from canonical uniform sampling with exact mass 1/2. This is the exact error frontier for signer retry over incomparable encodings.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio CryptoFoundations/IncomparableEncoding/Error.lean (failureMass, ErrorAtMost, CanonicalErrorAtMost, UniformErrorAtMost, failureMass_eq_probability, errorAtMost_uniformSample_iff).",
+      "relationship": "Upstream gives the definitions and predicate agreement only. Exact mass evaluation, count threshold, zero-error sampler characterisation and the separation witness are proved here."
+    },
+    {
+      "reference": "Duplicate search on post-quantum-signatures (2026-12-25): PR search CanonicalErrorAtMost 0 hits, UniformErrorAtMost 0 hits (open+closed); IncomparableEncoding failureMass 1 closed hit (retry mass 0/1 regimes, different statement).",
+      "relationship": "No prior submission states the canonical error-mass formula, count threshold, or sampler separation; adjacent retry submissions concern exhaustion mass powers, not Definition 14 error predicates."
+    }
+  ],
+  "research_direction": "Incomparable encodings for WOTS+C / FORS+C: exact Definition 14 error mass, thresholds, and sampler separation.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on post-quantum-signatures (2026-12-25): research-branch tree 2902 entries (no incomparable-encoding error-mass slug; incomparable slugs are code extremal, canonical error count and retry results, unrelated); PR search CanonicalErrorAtMost 0 hits, UniformErrorAtMost 0 hits, IncomparableEncoding failureMass 1 closed hit on retry-mass regimes (open+closed); bricks contain no incomparable-encoding entry."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/incomparable-encoding-error-sampler-separation-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports ['VCVio.CryptoFoundations.IncomparableEncoding.Error'] (pinned VCVio de1c84d6); root theorem Contribution.incomparable_encoding_error_mass_sampler_separation_exact_frontier. Verified locally 2026-12-25: lean --trust=0 exit 0; #print axioms reports exactly [propext, Classical.choice, Quot.sound]."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, evaluated canonical failure mass as the exact failing-randomizer fraction, characterised the d/|R| canonical threshold by counts, proved zero error under some lossless sampler iff one randomizer succeeds for all inputs, constructed the singleton-code separation witness with exact mass 1/2, and prepared the formal bundle."
+  },
+  "limitations": "The result is about the abstract Definition 14 error predicates for a finite uniform randomizer space; it does not instantiate a concrete WOTS+C/FORS+C encoding, bound retry counts, or assert computational efficiency of the separating sampler."
+}
