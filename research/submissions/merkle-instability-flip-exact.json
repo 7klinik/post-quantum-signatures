@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio one-step Merkle extraction flip is exactly 1/|Y|, not (2L-1)/|Y|: exact value with injective addresses, depth/|Y| for any address map (formal)",
+  "claim": "SELECTED THEOREM MerkleInstabilityExact.result (Lean 4.36.0, imports [VCVio.CryptoFoundations.MerkleTree.Instability], no dependencies). Setting of pinned VCVio's flip_nonExtractingCaches_acceptingCaches_le: any NodeQueryModel (view, mkQuery and its two projection laws), skeleton s, address map addressKey, leaf position idx, opening (leaf, proof), root and query bound t, with uniform answers (UniformAnswerMeasure) in a nonempty finite Y. Let F = QueryCache.flip (nonExtractingCaches ...) (acceptingCaches ...) t: the worst case, over collision-free caches with fewer than t entries whose extracted tree disagrees with the opening and over fresh points x, of the probability that one uniform answer at x makes the cache contain the authentication chain (ChainInCache). (A) If addressKey is injective, F = 1/|Y| when 1 <= idx.depth <= t and idx.depth <= |Y| + 1, and F = 0 otherwise. (B) For every addressKey, F <= idx.depth/|Y|. Upstream proves only F <= (2 * s.leafCount - 1)/|Y|. Since idx.depth <= s.leafCount - 1, (A) shows that bound is loose by exactly the factor 2L - 1 for injective addresses, and (B) lowers it to the depth for arbitrary address maps. Supporting lemmas: answer_unique (at most one completing answer, injective addresses), card_complete_le (at most idx.depth completing answers, any address map), depth_le_of_complete (a completing answer needs idx.depth - 1 cached entries with distinct responses), exists_chain_cache and disagrees_of_no_root_entry (the attaining cache). Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Closes the gap in the docstring of pinned VCVio flip_nonExtractingCaches_acceptingCaches_le (Instability.lean:293-300), which gives only an upper bound: \"the flip probability from `nonExtractingCaches` to `acceptingCaches` is at most `(2 * s.leafCount - 1) / |Y|`, for every query bound `t`. A fresh answer completes the authentication chain only if it equals one of the at most `2 * s.leafCount - 1` labels that extraction reaches from the root before the update.\" New argument: follow the chain from the root instead of counting every extracted label. mkQuery is injective by its projection laws, so in a collision-free cache each label fixes the unique cached query that answers it, and with it the next ancestor. After one fresh entry x -> u, either the root-level query is x, so u = root, or it is that unique cached query and the problem moves one level down with the ancestor fixed. With injective addresses x fits a single level, so at most one answer completes the chain. In general each level adds at most one, giving depth. A completing answer also needs depth - 1 other cached entries with distinct responses, which gives the exact zero region in t and |Y|. Attainment: cache the chain below the root level and leave the root query uncached. Nothing is logged at the root address, so extraction stops at the root and the opening disagrees, and exactly u = root completes the chain. Search 2026-12-24 over all PR states (Instability, ChainInCache, flip, mkQuery, nonExtractingCaches, acceptingCaches; titles and bodies, this track and pq-theory): no PR imports MerkleTree.Instability. VCVio after the pin changed the file only in #1619 (proof shortening, same bound).",
+  "limitations": "(1) One fixed opening and one fresh answer, as upstream: no statement about a change of the extracted tree (CMS19 Lemma 6.5), about the full instability max(flip, reverse flip), or about multi-query adversaries or the quantum compressed oracle. (2) The exact value (A) assumes addressKey injective on all internal positions, as XMSS/SPHINCS-style (height, index) addressing is; the proof uses it only along the root-to-leaf path. For repeated addresses only the upper bound depth/|Y| is proved, and its exact value is left open. (3) The zero region uses |Y| + 1 < depth, which never holds for deployed hash lengths. The deployed case is F = 1/|Y| for 1 <= depth <= t. (4) Upstream VCVio has no consumer of this lemma at the pin, so no downstream bound is improved here. (5) The attaining cache uses the root as the completing answer, so the extended cache may contain a collision; upstream allows this ('The extended cache need not be collision-free').",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6a9/VCVio/CryptoFoundations/MerkleTree/Instability.lean",
+      "relationship": "Pinned upstream file. Its flip_nonExtractingCaches_acceptingCaches_le (via updateProb_acceptingCaches_le and MerkleTreeExtractor.targets_length_le) gives the (2L-1)/|Y| bound shown loose here. Its nonExtractingCaches, acceptingCaches, not_openingDisagrees_of_chainInCache and exists_logRepresentsCache_of_finite are used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/pq-theory/pull/2955",
+      "relationship": "Merged pq-theory record over ChainInCache: a cache chain determines its root, and distinct leaves at one root force a same-address collision. That is a different statement about one cache. This record bounds the answers at a fresh point that complete a chain absent before."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3394",
+      "relationship": "Credited present-label classification of the VCVio Merkle extractor's partial trees. It describes the labels upstream counts (at most 2L-1). This record shows that only one of them can complete a fixed opening after one fresh answer. Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4326",
+      "relationship": "Open: exact three-candidate form of the VCVio Merkle extractability ROM error numerator. Different theorem (extractability_rom_bound). Not used."
+    },
+    {
+      "reference": "A. Chiesa, P. Manohar, N. Spooner, Succinct Arguments in the Quantum Random Oracle Model, TCC 2019, ePrint 2019/834, Definition 5.4 and Lemma 5.10",
+      "relationship": "Defines the flip and instability quantities formalized upstream in VCVio and bounds quantum amplitude transfer by the instability. Context only; no quantum statement is proved here."
+    }
+  ],
+  "research_direction": "Exact constants of VCVio Merkle extraction instability for hash-based signature authentication paths",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6a9/VCVio/CryptoFoundations/MerkleTree/Instability.lean",
+        "title": "VCVio MerkleTree/Instability.lean: one-step Merkle extraction instability",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Upstream bound whose docstring names the (2L-1)/|Y| constant shown loose here, and source of all definitions in the statement.",
+        "priority_evidence": "VCVio commit de1c84d6 (pinned in Policy v7), file added in VCV-io #858 (2026-10-26)."
+      }
+    ],
+    "discovery_basis": "Read ChainInCache (ExtractionKernel.lean:74), NodeQueryModel's projection laws and QueryCache.flip (Instability/Basic.lean:193) at the pin. The chain is a root-to-leaf walk through cached mkQuery entries, while upstream's count ranges over all extracted labels. The Lean proof is by induction on the leaf index."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/merkle-instability-flip-exact.json",
+    "reproduce": "Run the pinned full Lean verifier (Policy v7 image ba418ed1, protocol da044c0f) on research/artifacts/merkle-instability-flip-exact.json, root MerkleInstabilityExact.result, imports [VCVio.CryptoFoundations.MerkleTree.Instability], no dependencies. #print axioms gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
