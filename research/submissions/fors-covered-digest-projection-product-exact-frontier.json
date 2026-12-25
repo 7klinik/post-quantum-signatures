@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "FORS covered-digest exact count: coordinate-projection product, equality iff projections injective, saturation iff projections surjective (formal)",
+  "claim": "Stated over the pinned VCVio declarations KeyedHash.Covering.Digest and KeyedHash.Covering.Covered (the interleaved-target coverage model behind the FORS / SLH-DSA message-compression hop: a digest is a hypertree leaf plus k digits, covered by a logged list L when every digit is matched by a logged digest at the same leaf), Contribution.fors_covered_digest_projection_product_exact_frontier proves for every h, a, k, every finite logged list L and every leaf: (1) the number of covered digests at that leaf is exactly the product over the k coordinates of the sizes of the coordinate projections of the logged digests at that leaf; (2) for k > 0 this count attains the m^k ceiling (m = number of logged digests at the leaf) if and only if every coordinate projection is injective on the logged digests at that leaf, so any repeated digit value in any coordinate strictly lowers the covered count below m^k; (3) every digest at the leaf is covered if and only if every coordinate projection is surjective onto all 2^a digit values, so saturation at a leaf requires at least 2^a logged digests there and is decided coordinatewise.",
+  "novelty": "Upstream Covering.lean bounds the covered mass by |L| / (2^h * 2^a) using a single coordinate fiber and exhibits one saturating list; it never counts the covered set of an arbitrary logged list. Here the covered count at a leaf is computed exactly as a product of coordinate-projection sizes, with the equality case of the m^k ceiling classified (injectivity of every projection) and saturation classified coordinatewise (surjectivity of every projection). This is the exact counting obstacle behind the fixed-list coverage bound: coverage grows multiplicatively in the distinct digit values actually logged per coordinate, not in the raw number of logged digests.",
+  "prior_art": [
+    {
+      "reference": "Pinned VCVio HardnessAssumptions/KeyedHash/Covering.lean (Digest, Covered, encard_covered_le, evalDist_covered_le, satList, covered_satList).",
+      "relationship": "Upstream proves a one-coordinate-fiber upper bound on covered mass and that its explicit saturating list covers. Here the covered set of an arbitrary list is counted exactly, with equality and saturation classifications for arbitrary lists."
+    },
+    {
+      "reference": "Merged artifact vcvio-covered-reuse-bridge-exact (tuple reuse-covered iff some coordinate is fixed-list covered by the other coordinates).",
+      "relationship": "That is a qualitative bridge between tuple and fixed-list coverage. This is the exact cardinality of the fixed-list covered set at a leaf and its extremal classifications; no tuple event appears."
+    },
+    {
+      "reference": "Merged artifact fors-target-cover-bound-matching-lower-bound (per-target coverage probability against targetCoverBound).",
+      "relationship": "That bounds a probability over uniform digests. This counts covered digests for a fixed arbitrary logged list; no probability or targetCoverBound appears."
+    },
+    {
+      "reference": "Open PR #4173 (saturating-list covered set characterization: covered iff no digits or leaf in S).",
+      "relationship": "That characterizes the covered set of upstream's specific saturating list. This counts the covered set of an arbitrary list via coordinate projections; the saturating list is not mentioned."
+    }
+  ],
+  "research_direction": "FORS/SLH-DSA interleaved-target coverage: exact covered-digest counting, projection injectivity ceiling, and coordinatewise saturation threshold.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Duplicate search on post-quantum-signatures (2026-12-24): research-branch tree 2736 entries / 1305 artifacts (no projection-product or covered-digest slug; covered slugs are the reuse bridge and target-cover probability bound, distinguished above); PR search KeyedHash.Covering 4 hits (#4173 open saturating-list characterization, #3136 closed reuse bridge, two closed parallel-QROM ITSR bounds), encard_covered_le 0 hits, evalDist_covered_le 0 hits, satList 1 hit (#4173), fors_covered_digest 0 hits, Covered+injective+projection 2 unrelated hits. Bricks contain no covered/FORS entry."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fors-covered-digest-projection-product-exact-frontier.json",
+    "reproduce": "Lean 4.36.0, imports ['VCVio.CryptoFoundations.HardnessAssumptions.KeyedHash.Covering'] (pinned VCVio); root theorem Contribution.fors_covered_digest_projection_product_exact_frontier. Verified locally 2026-12-24: lean --trust=0 exit 0; #print axioms reports exactly [propext, Classical.choice, Quot.sound]; pp.all of the root statement approx 20.5KB."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7cf503dC16AC7C46EE21159d10D2afda71C88dc9",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the target after duplicate search, proved the exact covered-digest projection-product count with equality and saturation classifications over the pinned VCVio coverage model, and prepared the formal bundle."
+  },
+  "limitations": "The count is for a fixed logged list at a fixed leaf in the abstract digest model; no random-oracle probability, query budget, or byte-level digest instantiation is claimed. The m^k equality classification assumes k > 0 (at k = 0 the single empty-digit digest is covered vacuously)."
+}
