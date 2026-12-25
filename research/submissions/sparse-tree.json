@@ -1,0 +1,96 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Reconstruct native HashSig nodes from a partial cache with exact independent leaf and parent budgets",
+  "claim": "SparseTree.result proves for every sound partial node cache and pure HashSig tree that the executable loader succeeds exactly if some legal plan fits both supplied quotas. A plan can use an available node for free or expand it even when cached. Every successful result equals the pinned buildTree digest. Its consumed leaf and parent quotas are themselves attained by a legal plan and simultaneously no larger than those of every legal plan.",
+  "novelty": "The deployed representation serializes level ten and retains upper levels. This proof handles arbitrary subsets of available cells, including holes at mixed heights. On a miss the loader reserves a parent call before descending left and passes the actual residual pair to the right. An independent feasibility relation allows bypassing hits. A constructive comparison proves exact admission and coordinatewise optimality without scalarizing the two resources. The loader does not run a preliminary cost pass.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L128-L136",
+      "relationship": "Reference for every returned value and address."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L68-L70",
+      "relationship": "Documents the cache and recomputation distinction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1145",
+      "relationship": "Relates the full Rust levels to the pinned tree. Here the available subset is arbitrary and quotas can reject reconstruction."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1192",
+      "relationship": "Key cache round trip. This contribution assumes sound present entries and proves exact fallback work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4576",
+      "relationship": "My earlier traversal collects signing path entries during generation. This computes a single requested node from a partial table."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4616",
+      "relationship": "My earlier worklist bounds stack depth and interpreter instructions without cached hits. Here recursive alternatives compete on separate leaf and join quotas."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4290",
+      "relationship": "EthLib cache replay after a leaf update. Here there is no update and any sound subset can be available."
+    }
+  ],
+  "research_direction": "Implementation correctness for reconstruction from the partially available leanXMSS tree cache",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L128-L136",
+        "relationship": "Reference for every returned value and address.",
+        "title": "Native buildTree",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L68-L70",
+        "relationship": "Documents the cache and recomputation distinction.",
+        "title": "leanXMSS cached and serialized levels",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1145",
+        "relationship": "Relates the full Rust levels to the pinned tree. Here the available subset is arbitrary and quotas can reject reconstruction.",
+        "title": "leanXMSS Rust key_gen, Merkle tree and cache, and sign path are the pinned Lean ones (formal)",
+        "authors": [
+          "busrolana1212"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1192",
+        "relationship": "Key cache round trip. This contribution assumes sound present entries and proves exact fallback work.",
+        "title": "leanXMSS Rust key cache: exact round trip, and a loaded key is the built key or a located hash collision (formal lemma)",
+        "authors": [
+          "brilliantnodes"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the deployed level cache description and pinned tree recurrence with prior complete-cache conformance work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sparse-tree.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sparse-tree.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the quota-threaded partial loader and proved its exact feasibility, native value and simultaneous minimality laws."
+  },
+  "limitations": "The caller must ensure every present cell is the correct native digest for this tree. This is a functional refinement for pure callbacks, not a cache authentication or Rust deserialization proof. A leaf call counts as one unit regardless of internal work. Cache probes are free. Optimality covers recursive lookup or expansion plans for one requested node only. Native leanXMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A)."
+}
