@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Prefilled ROM cache birthday bound: qk/C honest-prefill term, collision dichotomy",
+  "claim": "PrefilledBirthday.result extends VCVio QueryTracking.Birthday (pin de1c84d6) from the empty cache to a prefilled one. (1) Dichotomy: if the starting QueryCache already has a CacheHasCollision, every computation run through cachingOracle ends colliding with probability exactly 1. (2) From a collision-free cache whose populated keys fit in a set of size at most k, any computation with total query bound q collides with probability at most sum_{j<q} (k+j)/C, C = card (Range default), under the upstream range hypothesis. (3) Closed form (q*k)/C + q(q-1)/(2C): the qk/C term is the price of honest signing queries already in the table before the adversary starts, vanishing at k=0 to recover the upstream empty-cache bound. At q=1 the bound is the exact collision probability k/C, so the prefill term cannot be improved.",
+  "novelty": "Census 2026-12-25: slug absent (404 submissions+artifacts); title search prefilled cache 0 hits, CacheHasCollision only #4606/#4183/#3746. Nearest: #4409 credited adaptive uniform-table coupling from a starting cache (equality in distribution, no collision probability bound); #4606 open log/cache collision equivalence from the empty cache, limitations explicitly exclude non-empty initial cache and birthday bounds; #4418 open ROM collision-resistance game advantage from a k-entry cache (adversary outputs a pair; not the CacheHasCollision predicate after an arbitrary q-query program); #2664 credited EthLib birthday extraction from an empty cache. Upstream public bound starts at the empty cache only. None states the prefilled predicate bound or the probability-one dichotomy.",
+  "prior_art": [
+    {
+      "reference": "VCVio prEvent_cacheCollision_le_birthday_total_tight, card_responses_creating_cacheCollision_le, CacheHasCollision, cachingOracle (QueryTracking/Birthday.lean, pin de1c84d6)",
+      "relationship": "Upstream ingredients reused: empty-cache bound and per-miss response count. No prefilled form, no dichotomy."
+    },
+    {
+      "reference": "Track #4409 adaptive uniform-table coupling exact (credited)",
+      "relationship": "Starting-cache equality in distribution; no CacheHasCollision probability bound."
+    },
+    {
+      "reference": "Track #4606 ROM log/cache collision equivalence (open)",
+      "relationship": "Empty-cache equivalence; non-empty cache and birthday bound explicitly out of scope."
+    },
+    {
+      "reference": "Track #4418 ROM collision-resistance exact optimal advantage (open)",
+      "relationship": "Collision-resistance game with k-entry cache; different predicate (output pair vs cache state after arbitrary program)."
+    },
+    {
+      "reference": "Track #2664 EthLib birthday extraction bound (credited)",
+      "relationship": "Empty initial cache; extraction form."
+    },
+    {
+      "reference": "Classical birthday bound",
+      "relationship": "Textbook origin; no priority claimed."
+    }
+  ],
+  "research_direction": "Random-oracle collision accounting for hash-based signature reductions where honest signing prefills the oracle table before adversary queries",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/OracleComp/QueryTracking/Birthday.lean",
+        "title": "ROM Birthday Bound",
+        "authors": [
+          "James Waters"
+        ],
+        "relationship": "Empty-cache public bound generalised to prefilled cache; dichotomy and closed form added.",
+        "priority_evidence": "Pinned upstream commit in Policy v7."
+      }
+    ],
+    "discovery_basis": "Gap in pinned upstream: public bound only from empty cache, while signature adversaries start from an honestly prefilled table. Census 2026-12-25 nearest #4409/#4606/#4418/#2664 read and distinguished; slug 404."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-rom-prefilled-cache-birthday-bound.json",
+    "reproduce": "pnp check research/submissions/vcvio-rom-prefilled-cache-birthday-bound.json; hosted six-checker after submit. Locally Lean 4.36.0, import VCVio.OracleComp.QueryTracking.Birthday at Policy v7 pin, lake env lean -j1; axioms exactly [propext, Classical.choice, Quot.sound]; numeric exact-rational DP check 2000 trials (bound holds, closed form matches, q=1 exact)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x09a4F43008320AfC2846B92e9D7A8f31c19e860B",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Statement selection, Lean proof by hit/miss induction with growing key budget plus collision-persistence dichotomy, numeric validation (2000 exact-rational trials), by submitter's agent."
+  },
+  "limitations": "Union-bound form, not the exact product formula for fresh distinct queries; sharp only at q=1 (exact k/C) and in the k-dependence. Requires the upstream range hypothesis (default range minimal) and a finite cover of populated keys. No per-index query-bound form. Classical birthday argument; novelty is the prefilled predicate form plus dichotomy in the pinned VCVio model, not the birthday bound itself."
+}
