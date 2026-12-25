@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "A segmented leanXMSS signature reader with exact native verification and preservation of subsequent frames",
+  "claim": "Cursor.result proves a parser for ordered lists of byte buffers. It reports incomplete exactly below signatureByteCount. Every success yields fields of a native Signature whose bytes followed by the remaining buffers recover the input. Conversely, for every signature and arbitrary trailing bytes, every segmentation of their concatenation returns exactly its fields and preserves the full suffix in order. Passing those fields to verifyFields produces the native verify result for every key, message and pure permutation.",
+  "novelty": "A contiguous slice law alone does not specify a stateful reader across buffer boundaries or what a second parser sees. The implementation advances a fragmented cursor through a four-byte index, randomizer, 64 chain values and 32 path digests. It does not flatten the entire input. Induction on buffers establishes both outputs of variable-width extraction. A dependent induction assembles the functions indexed by Fin and proves the exact remainder. A separate truncation identity connects incremental chain reads to the bounded native payload before the path.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L104-L141",
+      "relationship": "Native byte layout and field reader refined here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/677",
+      "relationship": "Direct component slices of a contiguous serialized signature."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3719",
+      "relationship": "Fixed-size codec and slice equivalence. The new reader consumes segmented buffers and returns residual data."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2507",
+      "relationship": "EthLib packed reads at bounded offsets, a different interface."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3838",
+      "relationship": "Earlier streaming work on the EthLib aggregate claim-set checker. Here the implementation constructs LeanXmss signature fields and preserves trailing frames."
+    }
+  ],
+  "research_direction": "Implementation correctness of the leanXMSS signature wire format, field reader and verification interface",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L104-L141",
+        "relationship": "Native byte layout and field reader refined here.",
+        "title": "LeanXMSS signature layout and reader",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/677",
+        "relationship": "Direct component slices of a contiguous serialized signature.",
+        "title": "Prove direct wire slices for leanXMSS signature components",
+        "authors": [
+          "zakazaka95"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3719",
+        "relationship": "Fixed-size codec and slice equivalence. The new reader consumes segmented buffers and returns residual data.",
+        "title": "Exact leanXMSS signature codec frontier: 1556-byte fields/bytes bijection, exact slices (formal)",
+        "authors": [
+          "mariyakho35-bot"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the pinned reader with the contiguous codec proofs, packed read API and earlier aggregate streaming work."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/cursor-frame.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/cursor-frame.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the fragmented cursor and proved the read, residual stream, native field and verification theorems."
+  },
+  "limitations": "The input is a finite list of ordered buffers. The parser sums lengths before decoding and uses list operations. No constant memory, zero-copy, runtime or security claim is made. Suffix preservation is bytewise rather than a promise about the shape of empty buffers. Signature parsing and signature acceptance are distinct. The leanXMSS tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A). No FORS predicate or signing budget at 2^16 or 2^20 is assumed."
+}
