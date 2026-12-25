@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact sum-Hamming-weight frontier for pinned WOTS+C digit words: accepted leanSPHINCS digest weight 64..96, leanXMSS 69..98 (formal)",
+  "claim": "Exact joint frontier of digit sum and Hamming weight for WOTS+C digit words over the pinned HashSig.WinternitzDigit (digits 0..3, Statement.LeanSphincs and Statement.LeanXmss at LeanVM b813e6792f81be77b6b6bef8baae539a0426fe48), theorem Contribution.result. For a word of n chains with digit sum s and Hamming weight p (the sum over chains of the two-bit popcount of the digit, i.e. the number of 1 bits in the digest whose two-bit chunks are the digits), the attainable pairs are exactly the lattice points with p <= s <= p + n and s <= 2p <= s + n, with no parity obstruction. The four edges are rigid: s = p forces every digit in {0,1}, s = p + n forces every digit in {2,3}, s = 2p forces every digit in {0,2}, and 2p = s + n forces every digit in {1,3}. Digitwise complementation d -> 3 - d sends (s,p) to (192 - s, 128 - p) at the pinned length 64. Hence the pinned slices are exact: an accepted leanSPHINCS codeword (Sphincs.chainCount = 64, digit sum Sphincs.targetSum = 128) has Hamming weight between 64 and 96, every value in between occurs, weight 64 only for the all-twos word and weight 96 only for the profile of 32 ones and 32 threes; an accepted leanXMSS codeword (LeanXmss.chainCount = 64, digit sum LeanXmss.targetSum = 133) has weight between 69 and 98, every value occurs, with rigid extremal profiles at both ends (59 twos and 5 threes at 69; exactly two profiles at 98). So WOTS+C acceptance in both pinned schemes is exactly a Hamming-weight bias of the accepted digest: its weight is forced above the uniform mean 64, by at least 5 in leanXMSS, and capped well below 128. Signature 5-tuples unchanged: leanSPHINCS (sig_bytes 7740, verifier_hashes unchanged, EIP-7623 gas unchanged since no bytes move, signing_hashes unchanged, q_s arbitrary) and leanXMSS (sig_bytes 1556, verifier_hashes unchanged, EIP-7623 gas unchanged, signing_hashes unchanged, q_s arbitrary), since this is a property of the codeword layer, not of a signing distribution. FORS predicate: neither the plain k-tree FORS predicate nor the compressed (k-1)-tree FORS+C predicate is changed or assumed; the theorem characterizes the WOTS+C encodings that sign the FORS roots and each hypertree layer, under either predicate.",
+  "novelty": "Checked live 2026-12-20 and rechecked 2026-12-22: 520 open PR titles, 1129 merged submission slugs on research, 2434 evidence-index entries (recent credit rate and rejected families reviewed), and full-text PR search returned 0 for the exact slug, 'sum hamming weight' and 'accepted digest weight'; 'Hamming weight codeword' returns only an open group-testing PR and 'popcount codeword' only a closed Rust-verifier PR, neither stating a sum-weight frontier. Neighbouring credited work classifies layer-constant separable costs (common-slope affine iff), pairwise interaction energies (uniform coupling iff), digitwise affine maps preserving the leanXMSS layer, and adjacent-distinct digit families, but none states the joint (digit sum, Hamming weight) attainable region, its four rigid edges, the complementation symmetry, or the exact accepted-digest weight intervals 64..96 and 69..98 for the two pinned schemes. Open digit-profile neighbours (one-count spectrum, cubic and exponential digit-weight spectra) concern other weight functions or a single profile count, not the two-bit popcount joint frontier. Our own earlier digit-cube neighbour submission (#3237, down/up one-step neighbour counts) was rejected on merit and is a different quantity; this result does not restate it. Recheck 2026-12-22: full-text search for 'sum hamming weight', the exact slug and 'Hamming weight frontier' returns only our own PR #3569, closed after the isolated Lean proof check failed before merit review; this resubmission fixes only the proof script, statement unchanged.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned Sphincs.chainCount, Sphincs.targetSum, Sphincs.ChainIndex and Sphincs.Encoding proved about, without changing them."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+      "relationship": "Pinned LeanXmss.chainCount, LeanXmss.targetSum, LeanXmss.ChainIndex and LeanXmss.Encoding proved about, without changing them."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/HashSignatures.lean",
+      "relationship": "Pinned HashSig.winternitzBits, HashSig.chainLength and HashSig.WinternitzDigit (digits 0..3, two-bit chunks of the digest) underlying both encodings."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited PR #3120 (pairwise-interaction rigidity) and PR #3183 (affine digit-map frontier)",
+      "relationship": "Closest credited classifications on the pinned layers: quadratic interaction energies constant iff uniform coupling, and digitwise affine maps preserving the leanXMSS layer. Neither states the joint digit-sum/Hamming-weight attainable region, edge rigidity, or accepted-digest weight intervals proved here."
+    },
+    {
+      "reference": "FIPS 205 section 5 (WOTS+) and the leanSPHINCS/leanXMSS WOTS+C target-sum encodings",
+      "relationship": "Source of the constant-sum digit gates: 64 chains, digits 0..3, digit sum exactly 128 (leanSPHINCS) resp. 133 (leanXMSS), read from the digest in two-bit chunks."
+    }
+  ],
+  "research_direction": "Pinned leanSPHINCS/leanXMSS WOTS+C layers: exact digit-sum/Hamming-weight frontier, edge rigidity and accepted-digest weight bias.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned source",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Pinned Sphincs.chainCount/targetSum/ChainIndex/Encoding definitions proved about.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission; definitions read verbatim from the pinned source on 2026-12-20."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "title": "Pinned source",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Pinned LeanXmss.chainCount/targetSum/ChainIndex/Encoding definitions proved about.",
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission; definitions read verbatim from the pinned source on 2026-12-20."
+      }
+    ],
+    "discovery_basis": "After the digit-cube neighbour submission (#3237) was rejected on merit/novelty, scouted the track live (open titles, merged slugs, evidence index credited vs rejected families, pinned Statement declarations) and discarded saturated families (address/domain separation, digest parsing, fiber/mod-congruence, transfer graph, moment and profile spectra already open or merged); chose the joint digit-sum/Hamming-weight frontier because full-text search found no indexed duplicate and its clauses are quantified region, attainability, edge-rigidity and extremal-profile statements that fixed tactics do not close (0/7 locally). Resubmitted 2026-12-22 after PR #3569 stopped at isolated Lean verification (omega failures in counts/compSums after simp rewrote countP predicates; merit not judged): proof script hardened with explicit countP cons equations and simp only, statement unchanged."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-sum-hamming-weight-frontier-exact-v2.json",
+    "reproduce": "pnp check research/submissions/wotsc-sum-hamming-weight-frontier-exact-v2.json --lean with track-pinned tools (Policy v7, LeanVM@b813e679). Imports: Statement.LeanSphincs, Statement.LeanXmss. Theorem Contribution.result. Proof-script fix of PR #3569 (isolated omega failures after simp rewrote countP predicates; merit not judged); statement unchanged, fragile simp-then-omega steps now explicit List.countP_cons_of_pos/neg equations plus simp only. Identical script compiled locally Lean 4.36.0 (--trust=0, warningAsError) vs core-Lean mock with verbatim pinned definitions, axioms exactly propext, Classical.choice, Quot.sound; 0/7 statement parts closed by fixed tactics locally."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6753dba61e6b09d79a3a7fe4ec54b4faee0b9094",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the sum-Hamming-weight frontier target after live open-title, merged-slug, evidence-index and full-text deduplication across the track's saturated families; designed the exact region, edge-rigidity, complementation and pinned-slice statement, wrote the Lean proof, and verified the identical proof script locally against a core-Lean mock with verbatim pinned definitions. Work done by an AI coding agent operated by the account holder."
+  },
+  "limitations": "Characterizes digit words in digit-list sum form; the Hamming weight is the sum of two-bit digit popcounts, which equals the popcount of the digest because base2bDigits (leanSPHINCS) and digestDigits (leanXMSS) partition the digest bits into the 64 two-bit digit chunks, but that bijection itself is not reproved here. It does not count codewords, bound grinding retries or acceptance probability, and says nothing about hash-chain values, FORS openings or hypertree paths. The weight bias is a property of accepted codewords, not a claim that any deployed signer leaks it."
+}
