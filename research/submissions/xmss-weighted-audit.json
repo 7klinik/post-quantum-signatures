@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Optimal weighted reconciliation of noisy leanXMSS draw logs against EthLib leaf histories",
+  "claim": "WeightedAudit.result gives a backward recurrence for the maximum weight of an order-preserving sublog realizable as an EthLib XmssLeafHistory between two fixed counters. For every threshold q it proves equivalence between the fold scoring at least q and existence of a native history retaining at least q weight. Duplicate indices may have different confidence weights. For [3,1,2,3] with weights [10,2,3,4] between counters 1 and 4 the first entry alone wins over the longer suffix.",
+  "novelty": "A fixed-log feasibility test gives no rule for which observations to keep. The proof inverts a kept draw through arbitrary skips to recover its exact residual counter and constructs a checked draw in the reverse direction. This makes the skip-or-retain recurrence tight even at the UInt64 boundary. The underlying weighted subsequence optimization is classical.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3674",
+      "relationship": "Checks an exact fixed output log between signer snapshots. Here even an inconsistent input has an optimal weighted explanation between counter endpoints."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3896",
+      "relationship": "Our earlier test asks about a single leaf within an output budget. The decision variable here is a weighted subsequence of an externally supplied log."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3948",
+      "relationship": "Serializes concurrent calls using timing constraints. Here order is fixed and the choice is which observations to retain."
+    }
+  ],
+  "research_direction": "Operational audit of stateful leanXMSS counter histories",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/7e6e4b9152463e04e21d1597bcfcd17cd3ca823c/EthLib/Cryptography/Proofs/Xmss/Leaves.lean",
+        "title": "EthLib.Cryptography.Proofs.Xmss.Leaves",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "priority_evidence": "The pinned public EthLib module predates this submission.",
+        "relationship": "Defines XmssLeafHistory, the checked draw and its counter bounds. The proof constructs actual skip and draw transitions for retained entries."
+      }
+    ],
+    "discovery_basis": "Reviewed the pinned interface and searched the Signatures evidence index and open PR titles for related results, including the work cited here. The contribution is the formal integration. No exhaustive literature search or general priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/xmss-weighted-audit.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/xmss-weighted-audit.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x711baf02226d5b6e61170b680c4bfd115ee523f7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex developed the theorem and Lean proof for metaremover. Local Lean checks used selected declarations from the pinned EthLib source. The hosted checker verifies the complete imports."
+  },
+  "limitations": "Assumes externally trusted, ordered endpoints within the key's usable range, nonnegative weights and spurious or missing observations. A compatible history is evidence consistency only. Never use the chosen sublog to lower a durable counter. The fold specifies the optimum value without a runtime or storage bound."
+}
