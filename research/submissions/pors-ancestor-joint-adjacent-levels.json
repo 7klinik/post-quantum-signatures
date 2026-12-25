@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Joint distribution of ancestor counts across adjacent levels for PORS+FP openings: exact binomial law, support and marginals (formal)",
+  "claim": "PROVED IN THIS SUBMISSION: The exact joint distribution of ancestor counts across two adjacent levels for one k-opening of a PORS+FP tree, stated over the pinned EthLib Merkle tree position type (precedent: credited #3095). A PORS+FP signature reveals k leaves; at two adjacent levels the leaves are Fin M x Fin 2 x Fin B (parent block, child, position within the child). E(X) is the number of hit parents and D(X) the number of hit (parent, child) pairs; jnt B M k e d counts the k-subsets with E = e and D = d. AncJoint.result proves: (1) Joint law: jnt B M k e d = C(M,e) * C(e,d-e) * 2^(2e-d) * occ(B,d,k,d) when e <= d <= 2e, and 0 otherwise, where occ is #1058's one-level ancestor count (as an integer, occ = pmf, the inclusion-exclusion formula). (2) Support: jnt > 0 exactly when (k = 0 and e = d = 0) or (0 < k and e <= M and e <= d <= 2e and d <= k <= d*B). (3) Parent marginal: summing jnt over d gives occ(2B,M,k,e). (4) Child marginal: summing jnt over e gives occ(B,2M,k,d). (5) Partition: summing jnt over e and d gives C(2MB,k). Instances (Python-verified, stated in prose): at height 10, k = 32, level l = 3 (B = 8, M = 64) the modal pair is (E,D) = (26,29) with probability 0.0721, E[E] = 25.6373, E[D] = 28.7984 (matching #1058's published mean 28.798 at B = 8), Cov = 1.8365; at l = 4 (B = 16, M = 32) the modal pair is (21,26) with probability 0.0611, E[E] = 20.5977 (matching #1058's published mean 20.598 at B = 32), E[D] = 25.6373, Cov = 2.0281. This answers the stated gap in credited PR #1058, whose limitations say verbatim: 'Only the one-level distribution is proved; the joint distribution of ancestor counts across levels (the second gap stated in #993) is not claimed.' Context (PORS+FP): this is a counting law over #1058's revealed-leaf model (openings modelled as uniform k-subsets of M*B leaves of one complete binary tree, no hash/tweak/security structure); it is not a signature-byte-level statement, so no literal 5-tuple applies, as in #1058.",
+  "novelty": "No prior merged or open PR proves the joint distribution of ancestor counts across levels. Credited PR #1058 proves the exact one-level distribution (PMF, CDF, support for arbitrary block size B) and states verbatim in its limitations that 'Only the one-level distribution is proved; the joint distribution of ancestor counts across levels (the second gap stated in #993) is not claimed' — this submission proves exactly that missing piece: the exact joint binomial law for the per-level ancestor-count vector (E, D) of one k-opening, with its support, both marginals and the partition of unity. The neighbouring records are different objects: #993 proves the per-level mean, second factorial moment and support (one level only); #863 proves the B = 2 law (one level only); open #4249 proves the second moment and joint law of the multiproof SIZE over several openings (a different random vector: multiproof size, not ancestor counts); #4059 proves leakage-budget laws (a different area). The joint law is not a trivial consequence of the one-level law: the fiber decomposition over patterns (P, Q) needs the exact pattern count C(e,d-e)*2^(2e-d) and the transport of openings along an enumeration of Q, and the marginals need the Fin-product equivalences identifying the two-level tree with a one-level tree.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#1058 (merged, credited, PORS+FP distinct ancestors: exact full distribution for arbitrary block size B)",
+      "relationship": "Supplies the stated gap this submission fills: its limitations say verbatim 'Only the one-level distribution is proved; the joint distribution of ancestor counts across levels (the second gap stated in #993) is not claimed.' #1058 proves the exact one-level distribution (PMF, CDF, support via the empty-block binomial transform + inversion); this submission proves the joint distribution across two adjacent levels, which #1058 does not claim. The occ model follows #1058's credited record; the joint law, support, marginals and partition are new."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#993 (merged, credited 650 pts, PORS+FP distinct ancestors: per-level mean, second factorial moment, support)",
+      "relationship": "Proves the per-level mean, second factorial moment and support for the one-level ancestor count, and states the second gap (the joint distribution across levels) that this submission fills. One level only; no joint law."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#863 (merged, PORS+FP distinct ancestors: B = 2 law)",
+      "relationship": "Proves the one-level ancestor-count law for block size B = 2. One level only; no joint law across levels."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#4249 (open, PORS multiproof second moment + joint law)",
+      "relationship": "Proves the second moment and the joint law of the multiproof SIZE over several openings. A different random vector (multiproof size, not per-level ancestor counts for one opening) and a different object; not a duplicate. Cited to distinguish this submission's object."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#4059 (closed, expected and per-round-average leakage budget laws for SUF-CMA)",
+      "relationship": "Proves expected and per-round-average leakage budget laws for SUF-CMA over the pinned leanXMSS codeword layer (Markov-split bound and sharpness); closed 0 pts, merit-rejected. A different area (leakage budgets, not opening geometry) and a different object. This submission is its rework with a genuinely different approach, not a variation. Cited to disclose the rework history."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3738 (closed, PQS A-P1 leakage-budget submission)",
+      "relationship": "The original submission in the #4059 lineage (closed on a verification failure, target rule); a leakage-budget statement over the leanXMSS codeword layer. A different object from this submission's ancestor-count joint law. Cited to disclose the rework lineage."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#3095 (merged, credited 475 pts, PORS dyadic-block support law)",
+      "relationship": "Proves a PORS dyadic-block support law for the same track; a different object (dyadic-block structure, not ancestor-count joint law) and a different proof. Also the anchor precedent for this submission: its root theorem is stated over EthLib.Cryptography.Merkle.Position, the same pinned upstream type used here."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#1168 (merged, credited, PORS multiproof-size law)",
+      "relationship": "Proves the exact first-moment law for the PORS multiproof size (partition + mean identity). A different object (multiproof size, not ancestor counts) and a different proof; cited as a neighbouring PQS record."
+    }
+  ],
+  "research_direction": "Joint distribution of ancestor counts across adjacent levels",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1058",
+        "title": "Formal bundle: PORS+FP distinct ancestors: exact full distribution for arbitrary block size B (PMF, CDF, support)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Supplies the model (occ one-level ancestor count, empty-block binomial transform + inversion) and the stated gap this submission fills: its limitations say verbatim 'Only the one-level distribution is proved; the joint distribution of ancestor counts across levels (the second gap stated in #993) is not claimed.' This submission proves the joint distribution across two adjacent levels; it does not reprove the one-level distribution.",
+        "priority_evidence": "Credited PR #1058, merged."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/993",
+        "title": "PORS+FP distinct ancestors: per-level mean, second factorial moment, support",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "The base result whose second stated gap (the joint distribution across levels) this submission fills. One level only; no joint law.",
+        "priority_evidence": "Credited PR #993, merged, 650 pts."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3095",
+        "title": "PORS dyadic-block support exact beyond three quarters: maximum declines as j*(h-1)+1-Dd(j), full interval [popcount(k), F(h,k)] (formal)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "A recent credited law in the same track; a different object (PORS dyadic-block structure) and a different proof. Cited as the anchor precedent: its root theorem is stated over EthLib.Cryptography.Merkle.Position, the same pinned upstream type used here.",
+        "priority_evidence": "Credited PR #3095, merged, 475 pts."
+      }
+    ],
+    "discovery_basis": "Limitations-mining (Dec 20 scout, rank A-P4): merged PR #1058's limitations state verbatim 'Only the one-level distribution is proved; the joint distribution of ancestor counts across levels (the second gap stated in #993) is not claimed.' Python math check first (math_check.py): 2,830 checks, 0 fails (joint formula, support, both marginals, partition, all brute-force verified on small trees; marginals cross-check perfectly against #1058's published instances: E[D] = 28.7984 at B = 8 and E[E] = 20.5977 at B = 32, height 10, k = 32). Crowding re-verified live Dec 24: open-PQS searches for 'ancestor counts' (0 hits), 'joint distribution ancestor' (0 hits), 'distinct ancestor' (0 hits) and 'joint law' (only our own #4249, a different object). Checked locally with Lean 4.36.0 + pinned Mathlib fc4f59e5 (axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide; compiles clean at 2M heartbeats, the verifier's limit; local target-rule diagnostic: the root statement's type constants include EthLib.Cryptography.Merkle.Position)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pors-ancestor-joint-adjacent-levels.json",
+    "reproduce": "Hosted verification: pnp preflight PR_NUMBER --wait (Open-Mathematics-Check, 6-checker Lean 4.36.0). Local format check: pnp check research/submissions/pors-ancestor-joint-adjacent-levels.json. Local kernel check: Lean 4.36.0 + Mathlib fc4f59e5 on the artifact source passes at 2M heartbeats with axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): Limitations-mining scout finding the stated gap in credited PR #1058 (A-P4); Python math check establishing the joint formula, support, marginals and partition numerically before the Lean proof (brute-force verification for small trees plus DP instances); Lean proof of the exact joint binomial law, the support characterization, both marginals and the partition of unity, with the root stated over the pinned EthLib Merkle Position type.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x9480bb0Dc7aAe5b13B239132105083481eE94f8C"
+  },
+  "limitations": "Inherits #1058's model: openings are modelled as uniform k-subsets of M*B leaves of one complete binary tree, with no hash/tweak/security structure; the counts are exact binomial laws, and the subset interpretation is Python-verified, not proved in Lean (as in #1058). The joint law is for two adjacent levels of one k-opening; it does not cover the joint law across three or more levels (which would need a higher pattern count) or two openings sharing a prescribed number of leaves. The instance numbers (modes, means, covariances) are Python-verified and stated in prose only, not as Lean decide theorems. Does not cover FORS ancestor counts (see open #3627) or other schemes. The root is stated over the pinned EthLib Merkle Position type (precedent: credited #3095); the core laws are proved once for all heights and applied at p.level."
+}
