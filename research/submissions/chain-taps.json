@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Check selective checkpoint capture against native HashSig walks with exact correlated endpoint and retained index order",
+  "claim": "ChainTaps.result proves two continuation equalities for a single instrumented verifier chain traversal of k+r steps. Looking up offset k together with the endpoint agrees with a native k-step walk and its r-step continuation, supplying the first result exactly when selected. Observing all retained offsets together with the endpoint agrees with a single native walk and the reverse filtered range from zero through k+r. Both hold in every lawful monad, including for walks outside the step table.",
+  "novelty": "The code computes one addressed transition per in-range iteration, keeping an internal reverse list only at mask-selected offsets. The intermediate digest and the final digest are observed on the same effectful branch. The proof establishes absence of future keys, exact capture at the current offset and preservation under all later updates. Neither an endpoint-only split law nor a schedule of ideal storage locations supplies a correctness proof for this concrete lookup operation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L102-L110",
+      "relationship": "Specifies step addressing and behavior past the table."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L261-L271",
+      "relationship": "The verifier walks a suffix beginning at the supplied digit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2034",
+      "relationship": "Native endpoint split law. Here a masked lookup is observed with that endpoint."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2630",
+      "relationship": "Executed step positions. Our retained offsets include zero and selected out-of-table returns."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4470",
+      "relationship": "Branching path classification in List. Our observer is generic in the lawful monad."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4195",
+      "relationship": "Split and boundary characterization of the native primitive without the instrumented store."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4586",
+      "relationship": "My earlier work dispatches reordered tickets. The new instrumented execution follows the native step order."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/893",
+      "relationship": "Optimizes abstract checkpoint placement. Here the mask is arbitrary and implementation correctness is proved."
+    }
+  ],
+  "research_direction": "Implementation correctness of the chain traversal used in leanXMSS verifier endpoint recovery",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L102-L110",
+        "relationship": "Specifies step addressing and behavior past the table.",
+        "title": "Native walkChain",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L261-L271",
+        "relationship": "The verifier walks a suffix beginning at the supplied digit.",
+        "title": "leanXMSS chainWalk and recoverChain",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2034",
+        "relationship": "Native endpoint split law. Here a masked lookup is observed with that endpoint.",
+        "title": "Pinned HashSig walkChain splits exactly at every point: signer opening plus verifier remainder is the full chain walk",
+        "authors": [
+          "halihalibt"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2630",
+        "relationship": "Executed step positions. Our retained offsets include zero and selected out-of-table returns.",
+        "title": "Pinned HashSig walkChain exact fiber and trace: executed positions in order, identity/overshoot classes, masking (formal)",
+        "authors": [
+          "Evernode1"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the pinned verifier walk and prior split and trace results with selective observation of a single execution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chain-taps.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/chain-taps.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the instrumented walk and proved retained-key order, absence, capture and the two continuation laws."
+  },
+  "limitations": "The observations concern one chosen lookup jointly with the endpoint, and separately the key list with endpoint. No simultaneous distribution theorem for arbitrary tuples of lookups is claimed. This is internal verifier state for public inputs, with no change to the wire format, secret storage or checkpoint optimization. Native leanXMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A)."
+}
