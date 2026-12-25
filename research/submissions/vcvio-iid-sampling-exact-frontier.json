@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact IID-sampling frontier of pinned VCVio sampleIID: product point mass, subfamily independence, exact collision sum, birthday bound, epsilon necessity",
+  "claim": "For the pinned VCVio IID sampler ProbComp.sampleIID k o over a finite type (k independent draws from o, collected as Fin k -> alpha), the point mass is exactly the product of the coordinate masses, and more generally every subfamily joint event has exactly the product mass over the selected coordinates. For distinct coordinates i and j the collision probability is exactly the sum of squared outcome masses, hence at most epsilon under a per-outcome epsilon bound. The probability that the k draws are not all distinct is at most k^2 times that exact collision sum. The per-outcome epsilon hypothesis is necessary and sufficient for every IID point mass at every length k' to be at most epsilon^k'.",
+  "novelty": "Upstream ProbComp.Basic defines sampleIID via Fin.mOfFn and states no lemmas about it. Not stated upstream: the exact product point mass, subfamily joint product law, exact pair-collision sum of squared masses, the k^2 birthday bound in terms of that exact sum, and necessity of the per-outcome epsilon hypothesis for epsilon^k bounds at all lengths. Key-function searches on the track return zero PRs and zero credited-ledger/artifact hits (2026-12-24).",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/ProbComp/Basic.lean at pinned VCVio@de1c84d6 (ProbComp.sampleIID defined via Fin.mOfFn, no lemmas stated upstream)",
+      "relationship": "Pinned upstream layer characterized here. Upstream gives only the definition; product point mass, subfamily independence, exact collision sum, birthday bound and epsilon-hypothesis necessity are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3857 (credited): expected query count; PR #3531 (credited): deferred sampling; PR #3862 (credited): weighted cap; PR #4200 (credited): marked replies; PR #4219 (credited): reachable answer sets",
+      "relationship": "Credited VCVio kernel frontiers by this author; #3857's module ExpectedQueryCount publicly imports VCVio.OracleComp.ProbComp, giving hosted-olean evidence for the import. Query counts, deferred sampling, budget refusal, marked replies and reachable answers are disjoint from IID product/collision mass."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4442 (open): hook frontier; PR #4455 (open): epsilon-cell probe; PR #4461 (open): collisionPotential charge optimality; PR #4191 (closed merit-reject 0): observation traces; PR #4224 (closed merit-reject 0): parallel-state noninterference",
+      "relationship": "In-flight/recent VCVio frontiers by this author; handler hooks, hidden-target probe mass, collision-potential charging, observation traces and separate-state handlers are disjoint from the IID sampler product law and its exact pair-collision term, which carries quantitative exact masses and bounds rather than a trace or noninterference classification."
+    }
+  ],
+  "research_direction": "ROM/QROM signature reductions: exact IID sampling (independent salts/keys/challenges) product law, collision pricing and birthday accounting",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened pinned VCVio modules with hosted-olean evidence (credited #3857 ExpectedQueryCount publicly imports VCVio.OracleComp.ProbComp, which publicly imports ProbComp.Basic defining sampleIID) against the credited ledger (711 submissions, 652 artifacts) and open+closed+merged PRs on 2026-12-24 behind in-judging #4442/#4455/#4461 and credited #3531/#3857/#3862/#4200/#4219; merit-rejects #3191/#4191/#4224 avoided by a quantitative exact-mass/bound frontier. sampleIID/iid_exact_frontier/slug zero hits in all gates; screened-dead families from pqsig-next5/6/7/8/9/10 notes not rebuilt."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-iid-sampling-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-iid-sampling-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact IID-sampling frontier for pinned VCVio ProbComp.sampleIID: product point mass, subfamily joint independence, exact pair-collision sum of squared masses with epsilon bound, k^2 birthday bound from the exact collision term, and necessity-and-sufficiency of the per-outcome epsilon hypothesis for epsilon^k point-mass bounds at all lengths. AI-assisted (Muse)."
+  },
+  "limitations": "Finite outcome type with decidable equality; the birthday bound uses ordered coordinate pairs, so its constant is k^2 rather than the sharp k(k-1)/2, while the per-pair collision term it multiplies is exact. The epsilon necessity iff quantifies over all lengths and all target vectors; for one fixed length and vector the per-outcome bound is not necessary. No claim about adaptive or without-replacement sampling."
+}
