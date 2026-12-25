@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "ROM collision resistance exact optimal advantage: 1-(1-1/|Y|)(|Y|)_t/|Y|^t at t queries, attained (formal)",
+  "claim": "RC.result proves the exact optimal advantage in the pinned VCVio ROM collision-resistance game (CollisionResistance.BoundedROMCRAdversary, romCRAdvantage): an adversary making at most t adaptive hash queries over a finite nonempty range Y, |Y|=N, then outputting a pair that the experiment verification-queries, wins with probability at most F Y t 0 = 1 - (1-1/N) * (N)_t/N^t, where (N)_t is the falling factorial, and this is attained whenever the domain contains t+2 distinct inputs. The attaining adversary queries t fixed distinct inputs, stops and outputs a colliding pair as soon as an answer repeats a seen answer, and otherwise outputs two spare inputs as a guess. The value function F Y t k generalizes to a collision-free starting cache with k populated keys, defined by F Y 0 k = 1/N and F Y (t+1) k = min(k,N)/N + ((N-k)/N) F Y t (k+1), with proved closed forms 1 - ((N-1)/N) prod_{j<t} (N-k-j)/N and 1 - (N-1)(N-k)_t/N^(t+1), monotonicity in t and k, k cached answers worth at most k extra queries, and one cached answer worth at most one query. Consequences in the root statement: one query is useless (advantage at most 1/N, as at zero queries); F Y t k = 1 iff N=1 or (1<=t and N<k+t), so certainty for the optimal t-query value iff N=1 or t>N; the quadratic bound F Y t 0 <= (t(t-1)+2)/(2N), strictly below the upstream birthday bound (t+2)(t+1)/(2N) for every t>=1, for every adversary; subsingleton domain advantage exactly 0; and an adversary with advantage 1 exists under the stated domain-size condition exactly in the certainty regime. This prices the collision term in hash-based signature binding reductions exactly as a function of the query budget and range size.",
+  "novelty": "Credited #3731 proves the zero-query frontier of this exact game (advantage at most 1/|Y|, attained) and its limitations state verbatim that it proves nothing about tightness of the birthday bound at positive query budgets. This record closes that gap at every budget: the exact optimal advantage 1-(1-1/N)(N)_t/N^t with an attaining adversary, not only a bound. The upstream lemma romCRAdvantage_le_birthday gives (t+2)(t+1)/(2N); the exact value is strictly below it for t>=1, already at t=1 where the optimum is 1/N against the upstream 3/N. Credited #2664 is a different experiment (collision-exposing extraction over EthLib's experimentWith) with the quadratic bound q(q-1)/(2N), explicitly not shown tight for a fixed adversary; here the game is the pinned VCVio BoundedROMCRAdversary/romCRAdvantage itself and the value is exact, including the verification-query guess term and the starting-cache generalization F Y t k. Neighbouring ROM bounds #3457 (same-index equivocation (Q+2h)/N), #3609 (root preimage (Q+1)/N) and #2833 (fixed multi-target preimage QT/N) are one-sided bounds for fixed-target events with no birthday term and no tightness claim; #1157 is a Keccak-sponge permutation count, not the generic ROM game; open #4183 is a log/cache collision equivalence with no probability bound, and open #4110 covers one- and two-query OptimalOTS oracle laws with no multi-query budget bound. Mechanism: induction over the adversary computation against a collision-free cache, charging each fresh answer exactly k/N collision hazard and the final guess exactly 1/N, matched by the stop-on-repeat adversary.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3731",
+      "relationship": "Strongest precedent: same pinned game at t=0, advantage exactly 1/|Y|; limitations state positive-query tightness is not treated. This record gives the exact optimal value at every t with attainment."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2664",
+      "relationship": "Different experiment (EthLib experimentWith extraction exposing a cache collision), quadratic upper bound q(q-1)/(2N), not shown tight for a fixed adversary. Here the pinned VCVio game itself, exact value including verification guess."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3457",
+      "relationship": "Fixed-root equivocation bound, no birthday term, not claimed tight. Different event from free collision search."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3609",
+      "relationship": "Fixed oracle-generated target preimage bound, not claimed tight; no collision-pair optimization."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2833",
+      "relationship": "Fixed-target hit bound, targets fixed before queries, not claimed tight; adaptive collision search is a different event."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1157",
+      "relationship": "Keccak permutation counting bound for covered byte messages, product lower bound not exact; not the generic ROM collision-resistance game."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4183",
+      "relationship": "Open: trace/cache collision predicate equivalence, explicitly no probability or birthday bound. This record is the exact advantage value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4110",
+      "relationship": "Open: one- and two-query OptimalOTS oracle laws, explicitly no adaptive multi-query or query-budget collision bound."
+    }
+  ],
+  "research_direction": "Hash-based signatures in the classical ROM: exact query-price of collision resistance for Merkle/root binding reductions over the pinned VCVio game.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3731",
+        "title": "ROM collision resistance zero-query exact: birthday bound tight at 1/|Y|, zero iff subsingleton inputs, probability one iff distinct pair and singleton range",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Strongest precedent: same pinned game at t=0, advantage exactly 1/|Y|; limitations state positive-query tightness is not treated. This record gives the exact optimal value at every t with attainment.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2664",
+        "title": "EthLib ROM experiment wins at most q(q-1)/(2N): sharp birthday bound for collision-exposing extraction (formal)",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Different experiment (EthLib experimentWith extraction exposing a cache collision), quadratic upper bound q(q-1)/(2N), not shown tight for a fixed adversary. Here the pinned VCVio game itself, exact value including verification guess.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3457",
+        "title": "Same-index equivocation bound in the ROM: two Merkle openings at one index carrying different leaves both accepted with probability at most (Q+2h)/N",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Fixed-root equivocation bound, no birthday term, not claimed tight. Different event from free collision search.",
+        "priority_evidence": "The cited record precedes this formalization."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3609",
+        "title": "Root-preimage bound in the ROM: a different child pair hashing to the oracle-generated Merkle root with probability at most (Q+1)/N, independent of height",
+        "authors": [
+          "Contributors"
+        ],
+        "relationship": "Fixed oracle-generated target preimage bound, not claimed tight; no collision-pair optimization.",
+        "priority_evidence": "The cited record precedes this formalization."
+      }
+    ],
+    "discovery_basis": "Read credited #3731 and its limitations (positive-query tightness of the birthday bound not treated) over the pinned VCVio CollisionResistance game, whose upstream bound romCRAdvantage_le_birthday is (t+2)(t+1)/(2|Y|). The exact value follows the fresh-answer hazard k/N against a collision-free cache plus the 1/N final-guess term; the stop-on-repeat adversary attains it."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rom-collision-resistance-exact-optimal-advantage.json",
+    "reproduce": "Compile the artifact with Lean 4.36.0 against the pinned VCVio stack (import VCVio.CryptoFoundations.HardnessAssumptions.CollisionResistance) and audit RC.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized this result for halihalibt over the pinned upstream definitions. The zero-query frontier is the cited credited precedent; the exact optimal advantage at every positive query budget, the starting-cache value function and the attaining stop-on-repeat adversary are new formalization, and no theorem of another record is imported."
+  },
+  "limitations": "Classical ROM only, finite nonempty hash range, and adversaries as formalized by the pinned BoundedROMCRAdversary (oracle computation over the hash spec, total query bound t; no private coins beyond oracle answers). Attainment needs t+2 distinct domain inputs (t queried, two spares); the upper bound needs no domain assumption. No QROM, concrete-hash, or deployed-scheme claim. F is defined by the stated recursion; the product and falling-factorial closed forms are proved equalities in the root statement."
+}
