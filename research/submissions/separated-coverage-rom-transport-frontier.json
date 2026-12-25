@@ -1,0 +1,59 @@
+{
+  "attribution": {
+    "contributions": "Statement and Lean proof: separated interleaved-target coverage bound transported to a lazy random-oracle run cache for arbitrary computations, with strict improvement over the single-budget charge, by coupling to the family queries and the eager-table marginal onto the upstream tape bound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x2E45d546F96a43bCb7Fe1aDb66846cFf5bE197Cc"
+  },
+  "claim": "For finite D, target queries tgt : Fin qh -> D and coverer queries cov : Fin qs -> D with jointly injective enumeration Fin.addCases tgt cov (each family injective and the families disjoint), and an arbitrary computation oa over the digest oracle D -> Digest h a k, the mass of the lazy random-oracle run of oa leaving a cache in which some target digest is interleaved-target covered by coverer digests is at most qh * targetCoverBound h a k qs, with no query-count hypothesis on oa. Moreover for 1 <= qh and 1 <= qs this separated charge is strictly below the single-budget fresh-witness sum at total budget qh+qs: the separated witness sum is a proper sub-sum of it. Upstream VCVio Covering proves the separated bound only on a tape of independent digests and transports only the single-budget event to a random-oracle run, stating in its Scope section that nothing transports the separated bound to a random-oracle run; this result closes that gap, so an SLH-DSA ITSR composition with designated hash-query targets and signing-query coverers charges qh * targetCoverBound h a k qs on the random-oracle run instead of the single-budget (qh+qs)-witness sum.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/separated-coverage-rom-transport-frontier.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/separated-coverage-rom-transport-frontier.json --lean against Lean 4.36.0 with the pinned Policy v7 libraries."
+  },
+  "kind": "lemma",
+  "limitations": "The target and coverer families are designated disjoint query sets with injective enumerations over a finite query type D; exhibiting signing-query positions inside a concrete SLH-DSA game and discharging the positional obligation remains downstream. The bound is classical random-oracle only, for the pinned VCVio Digest h a k; it does not reprove the tape coverage bound, the per-target tightness, or any full SLH-DSA security composition.",
+  "novelty": "Upstream VCVio Covering proves the separated interleaved-target bound on a tape (evalDist_answerTape_tapeCoveredSplit_le_mul_targetCoverBound) and transports only the single-budget CacheCovered event to a random-oracle run; its Scope section states nothing transports the separated bound to a random-oracle run. Credited #1932 charges (qh+1)*targetCoverBound inside a query-bounded ITSR game and credited #2563 proves per-target tightness on a tape; neither states a separated bound on an arbitrary lazy random-oracle run cache. Corpus search 2026-12-25 (fetched 2026-12-24): TapeCoveredSplit, CacheCovered and evalDist_run_randomOracle have zero credited and zero open hits, and the targetCoverBound records (#2563/#3414/#3164/#3125/#2890/#1932 credited, #4350/#4341/#4338 open) are tightness, interpolation of the cover bound, or full-scheme compositions, none a separated random-oracle transport. The new content is the transport for arbitrary oa with no query bound plus the strict proper-sub-sum improvement over the single-budget charge in the same statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean",
+      "relationship": "Pinned VCVio module defining Digest, TapeCoveredSplit, CacheCovered and targetCoverBound, proving the separated tape bound and the single-budget random-oracle transport, and stating the separated random-oracle transport is missing. This submission proves that missing transport."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1932",
+      "relationship": "Credited query-bounded ITSR in the random-oracle model charging (qh+1)*targetCoverBound inside its win relation. This submission gives the separated cache bound for arbitrary computations with designated disjoint target and coverer families, which #1932 does not state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2563",
+      "relationship": "Credited tightness of the per-target FORS coverage bound on independent uniform digests at fixed positions, with no random-oracle run. This submission transports the separated multi-target bound to a lazy random-oracle cache."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Couple the arbitrary computation to querying both designated families afterwards, so a split-covered cache forces the TapeCoveredSplit event on the exhibited digests; the eager-table marginal identifies those digests with a tape of independent uniform digests, where the upstream separated tape bound charges qh * targetCoverBound h a k qs. Strictness is a proper sub-sum argument: separated witnesses inject into single-budget fresh witnesses via castAdd/natAdd, missing e.g. a coverer-family target with all coverers in the target family, a positive term.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "Pinned commit de1c84d6a948a3f7f6b379d94dd4358904188b34 is the Policy v7 VCVio revision for the post-quantum-signatures track.",
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/CryptoFoundations/HardnessAssumptions/KeyedHash/Covering.lean",
+        "relationship": "Defines Digest/TapeCoveredSplit/CacheCovered/targetCoverBound and proves the tape bound and single-budget transport; the separated random-oracle transport proved here is stated missing in its Scope section.",
+        "title": "VCVio KeyedHash.Covering at the track pin"
+      },
+      {
+        "authors": [
+          "post-quantum-signatures contributors"
+        ],
+        "priority_evidence": "Merged and credited on post-quantum-signatures research; duplicate search 2026-12-25 found no separated random-oracle transport record.",
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1932",
+        "relationship": "Credited ITSR charge (qh+1)*targetCoverBound in a query-bounded game; the arbitrary-computation separated cache transport is the new content here.",
+        "title": "Query-bounded ITSR in the random-oracle model"
+      }
+    ]
+  },
+  "research_direction": "Separated interleaved-target FORS coverage bound transported to lazy random-oracle runs for SLH-DSA ITSR",
+  "schema_version": 3,
+  "title": "Separated FORS coverage bound on a lazy random-oracle run: cache mass at most qh * targetCoverBound, strictly below the single-budget charge"
+}
