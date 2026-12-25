@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact minimal-rate frontier of pinned VCVio LeakBound/PhaseLeakBound: phase refinement strictly helps iff a0<a1, alpha range and two-weight rate optimal iff",
+  "claim": "For the pinned VCVio compressed-oracle one-cell leak conditions Quantum.LeakBound (rate l, empty/filled drop coefficients a0,a1, flipped proportion beta>=0) and Quantum.PhaseLeakBound (extra phase coefficient d), the admissible rate is exactly classified: LeakBound holds iff beta=0 or a0,a1>0 and max(beta*(1/a0+5/a1),6*beta/a1)<=l, and PhaseLeakBound holds iff beta=0 or a0,a1>0 and max(beta*(1/a0+4/a1+1/(a1+d)),6*beta/a1)<=l, for every real d. For beta,a0,a1,d>0 the phase refinement strictly lowers the minimal rate iff a0<a1, and the two minimal rates are equal iff a1<=a0, so the phase term helps exactly in the empty-cheaper regime. The upstream normalized coefficients a0=alpha, a1=5*alpha/(alpha-1) at rate beta are admissible iff beta=0 or 1<alpha<=6. The upstream two-weight rate beta*(1/a0+5/a1) is admissible and optimal (no smaller rate works) iff a0<=a1.",
+  "novelty": "Upstream LocalPotential defines LeakBound/PhaseLeakBound and proves monotonicity in beta, the two-weight sufficient rate for a<=b, and the normalized alpha sufficient range 1<alpha<=6, but states no minimal-rate max form, no necessity for the alpha range or the a<=b hypothesis, and no comparison of the phase and occupancy minimal rates. The strict-improvement iff a0<a1 (equality iff a1<=a0) is a divergence between the two pinned conditions not stated upstream. Key-function searches on the track return zero PRs and zero credited-ledger hits (2026-12-25).",
+  "prior_art": [
+    {
+      "reference": "VCVio Quantum/Oracle/Compressed/LocalPotential.lean at pinned VCVio@de1c84d6 (LeakBound, PhaseLeakBound, LeakBound.mono, leakBound_of_pos_of_le, leakBound_alpha, posSemidef_smul_cellDiag_sub_flip, sum_norm_flipCommutator_sq_le)",
+      "relationship": "Pinned upstream layer characterized here. Upstream gives the two rate conditions, beta-monotonicity, two-weight and alpha sufficient conditions, and the operator inequalities consuming them; minimal-rate max forms, necessity of alpha range and a0<=a1, and phase-vs-occupancy rate comparison are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures merged artifact xmss-joint-node-recording importing VCVio.Quantum.Oracle.Compressed.Collision, which publicly imports CollisionPotential, which publicly imports LocalPotential",
+      "relationship": "Hosted-olean evidence for the import module (rule 53): the isolated verifier already loaded LocalPotential.olean transitively for a merged claim. That artifact is about XMSS joint node recording, disjoint from leak-rate optimality."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4461 (open): collisionPotential slack/charge optimality; PR #4191/#4224 (closed merit-reject 0): observation traces / parallel-state noninterference",
+      "relationship": "Nearest recent VCVio potential work by this author is the population potential calibration, disjoint from the one-cell leak conditions; this frontier is quantitative (minimal rates, strict-improvement and optimality iffs), not a trace/noninterference classification."
+    }
+  ],
+  "research_direction": "QROM signature reductions: exact minimal-rate calibration of compressed-oracle one-cell leak conditions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened 5 candidate families 2026-12-25 behind in-judging #4442 hook/#4455 probe-eps/#4461 collisionPotential/#4464 sampleIID and credited DeferredSampling/ExpectedQueryCount/WeightedCap/MarkedReplies/reachableWhen, avoiding merit-0 ObservationOracle trace (rule 57) and parallelStateT noninterference (rule 58): ComplementaryChecksum dead (closed #2464 same family), FirstSuccess dead (open #4362, closed #4068 distribution), uniformRange clean but classic/adjacent to in-judging sampleIID, queryMass clean but construction-heavy, LeakBound/PhaseLeakBound clean in credited ledger (711 submissions/652 artifacts/59 notes, all key terms 0) and GitHub open+closed+merged PR search (LeakBound/PhaseLeakBound/LocalPotential/leakBound_alpha and title-family leak searches 0). Hosted-olean chain: merged artifact xmss-joint-node-recording imports VCVio.Quantum.Oracle.Compressed.Collision, which publicly imports CollisionPotential, which publicly imports LocalPotential."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-leak-bound-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-leak-bound-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact minimal-rate frontier for pinned VCVio Quantum.LeakBound/PhaseLeakBound: max-form rate classification for both leak conditions, phase-refinement strict-improvement iff a0<a1 with equality iff a1<=a0, normalized alpha admissibility iff 1<alpha<=6, and two-weight rate optimality iff a0<=a1. AI-assisted (Muse)."
+  },
+  "limitations": "Exact frontier for the scalar rate conditions LeakBound/PhaseLeakBound themselves, for all real coefficients (beta>=0 in the root; phase comparison and two-weight optimality under beta,a0,a1,d>0). It does not reprove the operator inequalities (posSemidef_smul_cellDiag_sub_flip, sum_norm_flipCommutator_sq_le) that consume these conditions, and minimality is over the rate l for fixed coefficients, not over coefficient choices."
+}
