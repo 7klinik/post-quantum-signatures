@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Hash-and-sign SUF lossy exact: keyed-CR = collision + slack + verification missing mass, no lossless hypothesis (formal)",
+  "claim": "What is proved: for the pinned VCVio@de1c84d6 HashAndSign.scheme, strongSigReduction and strongCRReduction, with NO losslessness assumption on the short-message verification, there are three masses on the common HashAndSign.forgeryRun with the verification draw: the fresh-pair digest-collision mass, the slack mass (collides but not a fresh-pair verifying collision), and the verification missing mass, defined as the collision mass of the forgery run minus the collision mass after appending the possibly lossy verification draw. (1) The keyed-CR advantage of strongCRReduction equals collision + slack + missing exactly. (2) Consequently the upstream bound strong reduction + keyed-CR overestimates the scheme SUF-CMA advantage by exactly slack + missing, unconditionally. (3) Missing = 0 iff the two-term identity keyed-CR = collision + slack holds; lossless verification implies missing = 0. (4) Collision + slack and missing are each at most the keyed-CR advantage, and missing > 0 iff collision + slack is strictly below the keyed-CR advantage. Why it matters: credited #4334 prices this SUF decomposition exactly only under lossless verification and states in its limitations that without it, verification missing mass can separate the CR advantage from the joint collision and slack masses, claiming only domination. This piece closes exactly that stated gap: authors of hash-and-sign reductions whose verifier is lossy (aborting or failure-returning verification, e.g. rejection-sampling signers with a failing verify path) get the exact three-term price and the exact overestimate of the upstream bound, plus the iff criterion for when the two-term price is valid. Hypotheses are satisfiable with missing > 0: a verifier that always fails has total mass 0, so missing equals the full collision mass of the forgery run whenever a colliding forgery occurs. What is not covered: no concrete scheme or parameter set, no EUF-CMA analogue stated separately, and the missing mass is priced as a mass difference, not decomposed per verification outcome.",
+  "novelty": "First unconditional three-term exact pricing of pinned HashAndSign SUF-CMA: credited #4334 proves scheme = strong reduction + collision mass and, only under lossless verification, keyed-CR = collision + slack, explicitly leaving the lossy separation unpriced beyond domination. This piece defines the verification missing mass (collision mass lost by appending the verification draw), proves keyed-CR = collision + slack + missing and strong reduction + keyed-CR = scheme + slack + missing with no losslessness hypothesis, and characterizes missing = 0 and missing > 0 by iff criteria against the two-term sum. It is not the EUF-CMA collision partition of credited #4000 (fresh-message, no CR pricing, no strong unforgeability), nor the completeness error transport of credited #3695 (honest execution, no adversary or collision term), nor the upstream inequality HashAndSign.strongUnforgeableAdvantage_le (bound only, no decomposition or slack/missing terms).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4334",
+      "relationship": "Credited Hash-and-sign SUF exact pricing: scheme advantage = strong reduction + fresh-pair collision mass unconditionally, and keyed-CR = collision + slack only under lossless verification; its limitations state that without losslessness verification missing mass can separate the CR advantage from the joint collision and slack masses and only domination is claimed. This piece proves exactly that missing-mass term: keyed-CR = collision + slack + missing and the upstream bound overestimate is exactly slack + missing, with iff criteria for missing = 0 and missing > 0."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4000",
+      "relationship": "Credited EUF-CMA collision partition of HashAndSign.scheme: scheme advantage = digest reduction + fresh-message digest-collision mass, with limitations excluding strong unforgeability and concrete CR pricing. This piece is SUF-CMA, prices the keyed-CR term itself in three exact terms, and removes the losslessness hypothesis."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3695",
+      "relationship": "Credited Hash-and-sign completeness exact error transport: delta-complete short-message scheme gives delta-complete HashAndSign.scheme. Honest-execution correctness only; this piece prices adversarial SUF-CMA advantages and the verification missing mass in the security reduction."
+    },
+    {
+      "reference": "VCVio@de1c84d6 HashAndSign.strongUnforgeableAdvantage_le (VCVio/Schemes/HashAndSign.lean)",
+      "relationship": "Upstream bound: scheme SUF-CMA advantage at most strong reduction plus keyed-CR advantage, with no decomposition. This piece shows that bound overestimates by exactly slack + missing mass, unconditionally, so the upstream inequality is the two-term corollary of an exact three-term identity."
+    }
+  ],
+  "research_direction": "Exact lossy-verification pricing of hash-and-sign SUF-CMA reductions (collision, slack and missing mass)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Limitations gap in credited #4334 (Hash-and-sign SUF exact pricing): its keyed-CR decomposition assumes lossless verification, and its record states that without it verification missing mass can separate the CR advantage from the joint collision and slack masses, with only domination claimed. On the common forgery run, appending the verification draw splits the joint collision mass into collision + slack, while the keyed-CR advantage is the collision mass before that draw; the difference is exactly the verification missing mass, giving the unconditional three-term identity and the exact overestimate of the upstream bound."
+  },
+  "limitations": "Generic pinned HashAndSign construction with arbitrary inner scheme, keyed hash family and strong adversary; no concrete post-quantum parameter set is priced. The missing mass is the exact mass difference between the forgery-run collision event and the same event after the verification draw; it is not decomposed per verification outcome, and no EUF-CMA analogue is stated separately. Decidable equality on messages, digests and signatures is assumed, as in the pinned upstream strong bound.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/hash-and-sign-lossy-suf-three-term-exact.json",
+    "reproduce": "Run pnp check on this submission; source compiles against pinned VCVio@de1c84d6 (VCVio.Schemes.HashAndSign, VCVio.EvalDist.ProbabilityBounds) with only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the unconditional three-term exact pricing of pinned HashAndSign SUF-CMA (keyed-CR = collision + slack + verification missing mass; upstream bound overestimate exactly slack + missing; missing = 0 and missing > 0 iff criteria), closing the lossy-verification gap stated in credited #4334."
+  }
+}
