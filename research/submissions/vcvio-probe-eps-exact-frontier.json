@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact epsilon-cell probe frontier of pinned VCVio hiddenReadMany: distinct-point mass sum, duplicate waste, adaptivity no-gain, hypothesis necessity",
+  "claim": "For the pinned VCVio epsilon-cell hidden-target probe game hiddenReadMany (a target w drawn once from oa, probed by q adaptive hit/miss reads), the firing probability is exactly the sum of the target masses of the distinct all-miss read points, hence at most (number of distinct read points) times epsilon under a per-outcome epsilon bound, with the distinct count at most q and strictly below q whenever the read points are not injective, so repeated probes are exactly wasted. Adaptivity gains nothing: every adaptive strategy has a length-only strategy with the identical hiddenReadMany program for every sampler. The one-step increment is exact: read q+1 adds the mass of the new all-miss point if it is new and adds 0 if it repeats an earlier point. The per-outcome hypothesis is necessary and sufficient for the q-epsilon bound to hold for all q and strategies. For n independently drawn hidden targets, hiddenReadList is exactly the front-block drawList program followed by readManyList, and its firing probability is at most n times the distinct-point count times epsilon.",
+  "novelty": "Upstream ProbeEps proves the q-epsilon and n-q-epsilon union bounds and the all-miss read-point characterization, but not the exact distinct-point mass sum, the distinct-count refinement with strict duplicate waste, adaptivity-no-gain as program equality, the exact one-step increment, necessity of the per-outcome hypothesis, or the hiddenReadList equals drawList-then-readManyList program equality. Key-function searches on the track return zero PRs and zero credited-ledger hits (2026-12-24).",
+  "prior_art": [
+    {
+      "reference": "VCVio OracleComp/QueryTracking/RandomOracle/ProbeEps.lean at pinned VCVio@de1c84d6 (hiddenReadMany, hiddenReadList, readMany, drawList, readManyList, prEvent_hiddenReadMany_le, prEvent_hiddenReadList_le)",
+      "relationship": "Pinned upstream layer characterized here. Upstream gives the q-epsilon union bounds and all-miss point characterization; exact distinct-point sum, duplicate waste, adaptivity-no-gain, exact increment, hypothesis necessity and drawList program equality are not stated upstream."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3531 (credited): VCVio deferred sampling; PR #3857 (credited): expected query count; PR #3862 (credited): weighted cap; PR #4200 (credited): marked replies",
+      "relationship": "Credited VCVio kernel frontiers by this author; #3531's module DeferredSampling publicly imports ProbeEps, giving hosted-olean evidence for the import. Deferred sampling counts, expected counts, budget refusal and marked-reply pricing are disjoint from hidden-target probe mass."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #4219 (open): reachable answer sets; PR #4224 (open): parallel-state; PR #4442 (open): hook frontier; PR #4191 (closed merit-reject 0, 2026-12-24): observation traces",
+      "relationship": "In-flight/recent VCVio frontiers by this author; restricted answers, separate-state handlers, hook composition and observation traces are disjoint from the quantitative probe-mass frontier, which carries an exact probability formula and bound rather than a trace characterization."
+    }
+  ],
+  "research_direction": "ROM/QROM signature reductions: exact hidden-target probe (first-fire) probability accounting for committed keys/salts exposed only through membership tests",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Screened pinned VCVio modules with hosted-olean evidence (credited #3531 DeferredSampling publicly imports ProbeEps directly) against the credited ledger (711 submissions) and open+closed+merged PRs on 2026-12-24 behind in-judging #4219/#4224/#4442 and credited #3531/#3857/#3862/#4200; #4191 ObservationOracle merit-reject 0 (rule 57) avoided by a quantitative exact-mass/bound frontier. hiddenReadMany/hiddenReadList/readMany/ProbeEps/drawList zero hits in all gates; screened-dead families from pqsig-next5/6/7/8/9 notes not rebuilt."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-probe-eps-exact-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/vcvio-probe-eps-exact-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x6609AC868d93152eFaF58DC94966b9c8dcee7554",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Exact epsilon-cell probe frontier for pinned VCVio hiddenReadMany/hiddenReadList: distinct-point exact mass sum, distinct-count bound with duplicate waste, adaptivity-no-gain program equality, exact one-step increment, per-outcome hypothesis necessity iff, and multi-target drawList equality with n-times-distinct-count bound. AI-assisted (Muse)."
+  },
+  "limitations": "Exact sum and bounds are for the fixed-target hit/miss probe game and its independent multi-target form; the distinct-count bound improves the upstream q-epsilon bound only when read points repeat or are counted distinctly, and the necessity iff quantifies over all q and strategies (for a single fixed strategy the per-outcome bound is not necessary). No claim about strategies that observe more than hit/miss replies."
+}
