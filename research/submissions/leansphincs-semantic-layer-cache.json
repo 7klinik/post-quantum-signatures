@@ -1,0 +1,78 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanSPHINCS semantic layer memoization preserves all batch verification verdicts with exact cache support",
+  "claim": "For every pure deterministic Keccak-state function and every finite batch of public-key fields, messages and signature fields, the concrete memoizing verifier returns exactly the independent pinned leanSPHINCS verification verdicts, including rejection. The cache contains one result per distinct semantic layer query reached by an uncached execution, with no duplicated keys and every stored result correct. A key includes the public seed, layer, projected tree and leaf, input root/digest, and the exact serialized layer opening; cached failure is separate from a miss. For every layer, two requests with fixed seed and incoming digest share a key exactly when their indices have the same quotient after dropping the bits below that layer and their layer openings are identical. In particular, the top layer ignores the low 16 bits of the index. The proof establishes safe reuse across different full indices without relying on hash injectivity or a collision-resistance assumption.",
+  "novelty": "The result is a concrete, composable layer-result cache for the pinned verifier, not a cache of individual Keccak inputs or an assertion that valid signatures share all upper-layer values. It proves equality of the complete batch Boolean vector for arbitrary fields and an exact cache-support invariant even when an input first rejects at a layer. The cached miss/hit logic distinguishes an invalid encoding (inner none) from absence (outer none). The exact key-sharing theorem at every layer projects away the irrelevant lower index bits, and uses the pinned codec to recover the exact original opening. #600 studies faithful replay at individual permutation-call granularity and #682 its offline cache capacity. #3699 handles leanXMSS parent inputs, not the three-layer leanSPHINCS result cache. #3964 establishes the layer key fibre geometry, used here to characterize safe matching of whole layer computations. No new cost claim about generic memoization or the underlying hash is made.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned verifier and layer projection functions."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_sphincs/Sphincs/Codec.lean",
+      "relationship": "Baseline layer-opening inverse codec used to recover exactly the submitted opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/600",
+      "relationship": "Closest replay-support theorem at individual Keccak permutation input granularity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/682",
+      "relationship": "Offline capacity bound for caching individual Keccak calls."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3699",
+      "relationship": "Byte-keyed exact parent-input caching for leanXMSS; does not handle leanSPHINCS layer results or rejection."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3964",
+      "relationship": "Pinned hypertree layer-key fibre geometry; the new theorem applies it to complete layer computation keys."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1415",
+      "relationship": "Open work on cross-epoch coalescing and bounded cache warming; our result concerns exact verdict-preserving complete semantic layer evaluation keys and caches rejected results."
+    }
+  ],
+  "research_direction": "Proof-friendly hash-based signature verification using a semantic layer-result cache",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned leanSPHINCS formal verifier",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Baseline verifier and tree/leaf projections used directly",
+        "priority_evidence": "Policy v7 pins leanVM to b813e6792f81be77b6b6bef8baae539a0426fe48."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_sphincs/Sphincs/Codec.lean",
+        "title": "Pinned signature byte codecs",
+        "authors": [
+          "leanVM contributors"
+        ],
+        "relationship": "Verified roundtrip for the opening byte representation.",
+        "priority_evidence": "Same policy-pinned LeanVM checkout."
+      }
+    ],
+    "discovery_basis": "Construct a cache at the level of complete layer computations rather than permutation calls. Prove a shared schedule equivalence by induction, using an exact cache hit/miss specification and an invariant for reached queries. Independently audit recent track contributions for semantic duplication."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-semantic-layer-cache.json",
+    "reproduce": "Run pnp check research/submissions/leansphincs-semantic-layer-cache.json --lean using the pinned verifier image."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7DEDE15F9180b54bd3387cDf47be678d565f6BBd",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Contributor-directed AI-assisted formalization: developed the semantic key and two-level miss/reject encoding, implemented the shared traversal, proved cache consistency, exact query coverage and equivalence to pinned independent verification, and checked prior work."
+  },
+  "limitations": "The model uses pure deterministic Keccak functions and decoded fields. It does not assert key collisions are infeasible, that different messages always share upper roots, production batching speedup, memory optimality, or an optimal caching policy. The list cache is a correctness reference implementation, not a benchmarked production data structure. The theorem identifies exact semantic cache keys, not the minimum distinct count of individual Keccak calls."
+}
