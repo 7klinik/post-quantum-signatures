@@ -1,0 +1,76 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Agent-authored (Muse Spark, Muse harness) under the direction of the account owner: duplicate and territory scouting, statement design, Lean proof, local Lean 4.36 check against the pinned Statement modules, and submission record. No credited dependency is reused.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A"
+  },
+  "claim": "For the pinned leanVM@b813e679 random-permutation model (Statement.RandomPermutation, Common.queryPermutation), ForwardOnlyOracle.result proves scheme-wide, for both leanXMSS (Statement.LeanXmss) and leanSPHINCS (Statement.LeanSphincs), with no hypotheses: honest key generation, signing (including the WOTS+C counter-grinding loops otsSignFrom, tree building, FORS opening and hypertree layer signing) and verification satisfy AllQueriesSatisfy with predicate (fun q => exists x, q = .inr (.forward x)) — on every oracle-response path every query is a forward permutation query, never pi-inverse and never the coin oracle. Last clause: any two lawful QueryImpl interpreters agreeing on forward queries give equal simulateQ results on all six computations (keygen/sign/verify of both schemes), so honest-party simulation never needs to implement the inverse oracle or the coins; those are adversary-only resources in the SUF-CMA games of both schemes.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/forward-only-oracle-leanxmss-leansphincs.json",
+    "kind": "formal",
+    "reproduce": "Run pnp format on both JSON files, then pnp check research/submissions/forward-only-oracle-leanxmss-leansphincs.json; hosted Lean verification runs the pinned Policy v7 environment on the signed claim. Locally checked 2026-12-25 with Lean 4.36.0 against pinned leanVM Statement modules (lean -DwarningAsError=true, exit 0, axioms propext/Classical.choice/Quot.sound only; reachable-constants audit: zero upstream equation-lemma constants, zero match splitters, no private constants beyond baseline Init ones) before submission."
+  },
+  "kind": "lemma",
+  "limitations": "This classifies oracle query type only: it does not reprove correctness or SUF-CMA security of either scheme, does not bound the number of forward queries (the credited permutation-count family does), and says nothing about the adversary, who may query pi-inverse and coins. The simulateQ clause is equality of simulated computations for interpreters agreeing on forward queries, in any lawful monad; it is not by itself a security reduction.",
+  "novelty": "Fresh scan 2026-12-25: research branch 00d60532 (1,450 credited submissions, slug forward-only-oracle-leanxmss-leansphincs still free), credited-bricks queries forward-only (0 matches), simulateQ and AllQueriesSatisfy (only unrelated VCVio mapLens/signing-hazard and ROM neighbours), open-PR searches forward-only oracle / AllQueriesSatisfy / pi-inverse return no on-topic claim besides predecessors #3560 and #3918 (both closed verification-invalid on packaging only, not merit: #3560 private match splitter from unfolding absorbWith; #3918 untrusted upstream equation lemma HashSig.OverPermutation.buildTree.eq_1 outside the bundle namespace). This resubmission references no upstream equation lemma and uses no unfold on upstream definitions: pattern-matching recursions are unfolded definitionally via show, plain definitions via delta; a reachable-constants audit of the proof term shows zero .eq_* constants, zero splitters and no private constants beyond baseline Init ones. Nearest neighbours: credited permutation-count family (counts, not query type), correctness family (outputs, not oracle use), pinned-logged-oracles-exact-log-law (query logger), ethlib-tagged-lazy-permutation-provenance (tag provenance of the lazy permutation, not honest-party query type), open #2558/#3779/#3878 disclosed in prior_art. None states that pi-inverse and coins are never queried by honest keygen/sign/verify, nor the simulateQ invariance. Not a parameter increment, sweep, or split: the query-type classification of all six honest computations of both schemes.",
+  "prior_art": [
+    {
+      "reference": "leanEthereum/leanVM b813e679 formal/Statement/RandomPermutation.lean, LeanXmss.lean, LeanSphincs.lean, HashSignatures.lean",
+      "relationship": "Pinned upstream definitions characterized here: Common.RandomPermutationOracles/queryPermutation and the keygen/sign/verify computations of both schemes, imported unchanged. No upstream forward-only theorem at this pin."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited leanxmss-verify-permutation-count, leanxmss-keygen-sign-keccak-permutation-count, leansphincs-verifier-keccak-permutation-count, leansphincs-keygen-sign-keccak-permutation-count",
+      "relationship": "Credited query-count bounds for honest parties. Counts do not imply query type: a computation could in principle spend its budget on pi-inverse or coins. This bundle proves the type classification and simulateQ invariance, which the counts do not state."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures credited lv-xmss-correctness, leansphincs-correctness, leansphincs-correctness-rpm, leanxmss-rpm-correctness",
+      "relationship": "Credited sign/verify correctness in the same model. Correctness is about outputs, not about which oracles the honest computations query; no overlap with the forward-only classification."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures PR #3560 and PR #3918 (predecessors, both closed verification-invalid on packaging only), merged #3305 (lazy permutation joint laws), open #2558 (signing-failure probability), open #3779 (tagged lazy permutation provenance, since credited as ethlib-tagged-lazy-permutation-provenance), open #3878 (sponge simulator rooted chain)",
+      "relationship": "#3560/#3918 are this same result, invalid only for packaging: #3560 generated a private match splitter by unfolding absorbWith; #3918 referenced the upstream equation lemma buildTree.eq_1, which is outside the verifier's trusted baseline. Fixed here by definitional unfolding (show/delta) with zero equation-lemma or splitter constants in the proof term. The others are distribution/failure/provenance/simulator laws; none restricts honest-party query type or proves simulateQ invariance."
+    }
+  ],
+  "problem": "post-quantum-signatures",
+  "provenance": {
+    "discovery_basis": "Prior-art search 2026-12-20, re-scans 2026-12-22 and fresh re-scan 2026-12-25 over credited submission slugs on research (00d60532, 1,450 submissions), credited bricks (forward-only 0 matches; simulateQ/AllQueriesSatisfy only unrelated neighbours) and open PRs by simulateQ / AllQueriesSatisfy / forward-only oracle / pi-inverse; closest are credited permutation-count, correctness, logged-oracle and tagged-lazy-permutation-provenance families plus #2558/#3779/#3878, distinguished in prior_art. Limits: GitHub title/body search, credited slug list and bricks query, not full artifact text.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "The pinned commit b813e679 is the LeanVM revision in this track's Policy v7 library stack; the definitions are imported from it directly, not transcribed.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/RandomPermutation.lean",
+        "relationship": "Source of the random-permutation oracle spec and queryPermutation characterized here, imported unchanged.",
+        "title": "leanVM Statement/RandomPermutation.lean at b813e679"
+      },
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Same pinned Policy v7 LeanVM revision; imported unchanged.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanXmss.lean",
+        "relationship": "Source of the leanXMSS keygen/sign/verify definitions proved forward-only here.",
+        "title": "leanVM Statement/LeanXmss.lean at b813e679"
+      },
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Same pinned Policy v7 LeanVM revision; imported unchanged.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "relationship": "Source of the leanSPHINCS keygen/sign/verify definitions proved forward-only here.",
+        "title": "leanVM Statement/LeanSphincs.lean at b813e679"
+      }
+    ]
+  },
+  "research_direction": "Forward-only oracle-use classification of honest leanXMSS/leanSPHINCS keygen, signing and verification, with simulateQ invariance",
+  "schema_version": 3,
+  "title": "Forward-only oracle use, both pinned schemes: leanXMSS and leanSPHINCS keygen/sign/verify never query pi-inverse or coins (formal)"
+}
