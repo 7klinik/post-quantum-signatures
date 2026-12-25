@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Quantum random oracle bounds for the BUFF signature transform",
+  "claim": "Theorem result bounds three BUFF games for any base signature scheme in VCVio's SignatureAlg Id, for each fixed choice of base coins. The public key and message spaces are finite. An independent uniform function H maps key and message pairs to an additive abelian group of size N. BUFF signs d = H(k,m) and includes d with the base signature. Verification checks the digest and the base signature. The adversary makes at most q quantum queries to H.\n\nFor message binding (MBS), the adversary chooses one key and two distinct messages. For same-message exclusive ownership, it chooses two distinct keys and one message. In each game, one BUFF signature must pass both checks. Each success probability is at most (7T + 5) T min(w,T) / (4N) + 1/N. Here T = q + 2 and w is the compressed query mass plus twice the probability of returning.\n\nFor non-resignability (NR), the game draws an independent hidden message from D on M. Let p = max_m D(m). The adversary receives the public key and BUFF signature and must produce a different key and a signature that verifies on the hidden message. For any signature that verifies, the key differs and the digest matches the original exactly when H has a collision on the two key-message inputs. For any Boolean filter on the two digests, the probability of success and acceptance by the filter is at most 2/N + 8 q^2 p. This includes unequal digests and total success. For uniform messages, p = 1/|M|.",
+  "novelty": "The proof relates success in VCVio's additiveOracleRuntime to two prescribed answers in compressedRuntime. It proves the port inequalities for recorded collisions and bounds the error in the two verification reads before squaring amplitudes. For NR, the proof exchanges the hidden message row with an independent row. The hybrid charges only the query mass on that row. A translation fixes the honest key's digest and shifts all other entries. This bounds the probability of predicting the digest under a different key by 1/N in the independent experiment, even when the adversary chooses that key.",
+  "prior_art": [
+    {
+      "reference": "https://eprint.iacr.org/2020/1525",
+      "relationship": "Cremers, Düzlü, Fiedler, Fischlin and Janson define BUFF in Figure 5 and discuss quantum reductions in Sections 6.1 and 6.2. Here the bounds depend explicitly on the query budget and the NR sampler gives no auxiliary information."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5832361a12b98f4d02210dd16515a0486eed3a1f/research/submissions/buff-transform-keccak256-binding-suf-cma.json",
+      "relationship": "Proves classical permutation binding and preservation of strong unforgeability, not this quantum query bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/blob/5832361a12b98f4d02210dd16515a0486eed3a1f/research/submissions/buff-non-resignability.json",
+      "relationship": "Handles hidden messages in the classical one-block permutation game rather than coherent access to a random function."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/CollisionRuntime.lean",
+      "relationship": "Provides the coherent port certificate for database event weight, before checking output prescriptions."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/Equivalence.lean",
+      "relationship": "Supplies the compression isometry and random function register used to track both the checked log and the cached row."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6a948a3f7f6b379d94dd4358904188b34/VCVio/Quantum/Oracle/Compressed/Consistency.lean",
+      "relationship": "Bounds the operator norm of the difference between the two log checks. The proof applies this bound to the two inputs in each shared-signature game."
+    }
+  ],
+  "research_direction": "Finite quantum random oracle bounds for message binding, non-resignability and same-message exclusive ownership under BUFF.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Developed the checked-output comparison and hidden-row hybrid directly over the pinned quantum runtime. No external formalization or prior artifact is used as a dependency."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/qrom-buff-transform-mbs-nr-ceo-soundness.json",
+    "reproduce": "Run pnp check research/submissions/qrom-buff-transform-mbs-nr-ceo-soundness.json --lean with the pinned Policy v7 PQS configuration."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the reductions and formalized the games and proofs in Lean with AI assistance."
+  },
+  "limitations": "The bounds concern the BUFF transform with an independent random oracle. They establish neither security for a concrete hash function nor correctness or unforgeability of the base scheme. NR covers one hidden message without auxiliary leakage. The ownership game covers verbatim reuse from an honest transcript only when the original signature verifies and q includes the transcript's outer queries."
+}
