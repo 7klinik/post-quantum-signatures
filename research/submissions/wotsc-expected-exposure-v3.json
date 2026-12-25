@@ -1,0 +1,92 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact Expected WOTS+C Exposure on the Pinned leanSPHINCS Encoding Layer",
+  "claim": "An exact rational expression for expected exposure under uniformly sampled distinct valid signing histories on the pinned leanSPHINCS encoding layer.",
+  "novelty": "Extends deterministic multi-codeword exposure analysis to an exact finite-population expectation. Unlike PORS leaf-union exposure, the result concerns coordinate-wise upward domination in constant-sum WOTS+C codebooks. The underlying inclusion-exclusion and double-counting techniques are established mathematics.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/377",
+      "relationship": "Closely related exact first-moment inclusion-exclusion identity for two distinct checksum WOTS+ messages. The present result extends the finite-history counting method to arbitrary distinct histories on the pinned leanSPHINCS constant-sum encoding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3070",
+      "relationship": "Exact deterministic WOTS+C family exposure counts through meet-shift bounded compositions. The present result instead averages exposure over uniformly selected distinct signing histories."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2611",
+      "relationship": "Own uncredited predecessor; this is a repair, not a second result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2530",
+      "relationship": "Studies probability increments under additional distinct signatures; closely related to fresh exposure probability."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2481",
+      "relationship": "Counts full-exposure histories and thresholds rather than the mean size of the exposed layer."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3741",
+      "relationship": "Studies exact original-transcript witness compression rather than population expectation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/296",
+      "relationship": "Studies conditional unseen-codeword forgery bounds and query success. Our theorem computes an exact combinatorial exposure expectation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/97",
+      "relationship": "Provides prior constant-sum codeword definitions and research context. The revised proof expresses the constant-sum condition directly."
+    }
+  ],
+  "research_direction": "WOTS+C multi-query exposure and exact finite-population expectation on the pinned leanSPHINCS encoding layer",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://raw.githubusercontent.com/leanprover-community/mathlib4/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Combinatorics/Enumerative/InclusionExclusion.lean",
+        "title": "Mathlib: Inclusion-Exclusion Principle",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Supplies the established inclusion-exclusion cardinality theorem used to derive the exact count of exposed signing histories.",
+        "priority_evidence": "Existing Mathlib source at Git revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The inclusion-exclusion theorem was present in the pinned verifier before this contribution."
+      },
+      {
+        "reference": "https://raw.githubusercontent.com/leanprover-community/mathlib4/fc4f59e577feb1a4956671bc04ac18aaaf8cd842/Mathlib/Data/Finset/Powerset.lean",
+        "title": "Mathlib: Finite Powersets",
+        "authors": [
+          "Mathlib contributors"
+        ],
+        "relationship": "Supplies finite subset cardinality and binomial counting lemmas used to count distinct signing histories and normalize the expectation.",
+        "priority_evidence": "Existing Mathlib source at Git revision fc4f59e577feb1a4956671bc04ac18aaaf8cd842. The powerset counting lemmas precede this WOTS+C specialization."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "title": "Pinned leanSPHINCS encoding and target-sum validity",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "relationship": "Provides the native Encoding, chainCount and TargetSum.Valid declarations used in the root theorem.",
+        "priority_evidence": "Pinned upstream source inspected and verified on December 24, 2026."
+      }
+    ],
+    "discovery_basis": "Established inclusion-exclusion and double-counting techniques applied to finite distinct signing histories. Repairs uncredited PR #2611 by removing unused credited dependencies and specializing the root theorem to the native pinned leanSPHINCS encoding. Additional reviewed prior art: https://github.com/MuncleUscles/post-quantum-signatures/pull/488: Studies exact PORS leaf-union exposure and variance. Our result concerns coordinate-wise domination of constant-sum WOTS+C codewords. https://github.com/MuncleUscles/post-quantum-signatures/pull/830: Studies exposure majorization and coefficient comparisons rather than the expected exposure identity established here. https://github.com/MuncleUscles/post-quantum-signatures/pull/4184: Studies deterministic two-transcript lattice and exposure-size identities. https://github.com/MuncleUscles/post-quantum-signatures/pull/3857: Studies expected charged-query counts in VCVio."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/wotsc-expected-exposure-v3.json",
+    "reproduce": "pnp check research/submissions/wotsc-expected-exposure-v3.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x06aAf86d2C0CcB046A494743F85e5595A217ED94",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Contributor directed the research and executed local verification. ChatGPT assisted with mathematical formalization, proof development, prior-art review and native upstream specialization.",
+    "agent": {
+      "model": "GPT-6.2",
+      "harness": "ChatGPT"
+    }
+  },
+  "limitations": "Conditional combinatorial result for uniformly sampled distinct valid codewords. Not a ROM, QROM or EUF-CMA security reduction. Does not establish a new signature-size, gas or signing-work frontier. The expression is exact but potentially exponential in the number of coordinates. No claim of a new cryptographic parameter tuple is made. The root theorem is specialized to the native leanSPHINCS encoding and validity predicate. The full signature parameter tuple is not applicable to this finite encoding-layer theorem."
+}
