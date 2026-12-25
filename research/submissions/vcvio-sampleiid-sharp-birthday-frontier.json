@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Sharp birthday frontier of pinned VCVio sampleIID: non-injectivity at most C(k,2) collision mass, equality iff k<=2 or mass zero (formal)",
+  "claim": "What is proved: over the pinned VCVio@de1c84d6 IID sampler ProbComp.sampleIID k o on a finite outcome type, writing S = sum_b Pr[o = b]^2 for the exact pair-collision mass, (1) Pr[the k draws are not injective] <= C(k,2) * S, where C(k,2) = k.choose 2 counts unordered coordinate pairs; (2) equality in (1) holds iff k <= 2 or S = 0, so for every k >= 3 with S > 0 the bound is strict, with the gap at least the triple-collision mass sum_b Pr[o = b]^3; (3) consequently a per-outcome bound Pr[o = b] <= epsilon for all b charges Pr[not injective] <= C(k,2) * epsilon. Why it matters: credited #4464 proves the exact IID point-mass/subfamily/pair-collision laws but charges the birthday event by ordered pairs, k^2 * S, and states in its limitations that this constant is not the sharp k(k-1)/2. This piece closes exactly that stated gap: every IID salt/seed/digest collision charge in a hash-signature security argument that quotes sampleIID can halve the ordered-pair charge, and the equality classification shows the sharp charge is never attained for k >= 3, so no extremal sampler saturates it. Hypotheses are satisfiable: o uniform on Fin 2 and k = 3 gives S = 1/2 and Pr[not injective] = 1 < 3/2; k = 2 attains equality for every o. What is not covered: no adaptive or without-replacement sampling, no exact non-injectivity value (that needs the elementary symmetric sums of the point masses), and no concrete scheme instantiation; the statement is the sampler-level frontier those arguments consume.",
+  "novelty": "First sharp-constant birthday frontier for pinned VCVio sampleIID: #4464 (merged, credited) proves point mass, subfamily independence, exact pair collision S and the ordered-pair bound k^2 * S, explicitly leaving the sharp k(k-1)/2 constant unproved. This piece proves the unordered-pair charge C(k,2) * S, the equality classification (iff k <= 2 or S = 0, strict for k >= 3 via a triple-collision correction), and the halved epsilon charge. It is not the epsilon-cell probe frontier of credited #4455 (fixed-target hit/miss reads, distinct-point mass), nor the adaptive uniform-table coupling of credited #4409 (table versus fresh transcript laws, no birthday charge), nor the FORS covered-digest count of credited #4420 (deterministic projection product at a fixed leaf, no sampler probability).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4464",
+      "relationship": "Credited exact IID-sampling frontier of pinned VCVio sampleIID: product point mass, subfamily independence, exact pair-collision sum S, birthday bound k^2 * S by ordered pairs, epsilon necessity. Its limitations state the birthday constant k^2 is not the sharp k(k-1)/2. This piece proves exactly that sharp constant C(k,2), adds the equality classification and triple-collision strictness gap, and halves the epsilon charge."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4455",
+      "relationship": "Credited epsilon-cell probe frontier of pinned VCVio hiddenReadMany: distinct-point mass sum for a fixed hidden target probed by hit/miss reads. Different experiment: this piece prices collisions among k IID draws themselves, with no hidden target or probe strategy."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4409",
+      "relationship": "Credited adaptive uniform-table coupling: fresh answers equal table reads iff no reachable repeat. A law-equality frontier for oracle tables; it states no birthday probability or collision-mass charge for IID draws."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4420",
+      "relationship": "Credited FORS covered-digest exact count: coordinate-projection product for a fixed logged list at a fixed leaf, no random-oracle probability. This piece is the sampler-level collision probability such coverage arguments charge, for arbitrary finite outcome types and draw counts."
+    }
+  ],
+  "research_direction": "Sharp collision charges for IID sampling in hash-signature security arguments (salt/seed/digest birthday terms)",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Limitations gap in credited #4464 (exact IID-sampling frontier of pinned VCVio sampleIID): its record states the birthday bound uses ordered coordinate pairs, so its constant is k^2 rather than the sharp k(k-1)/2, while the per-pair collision term is exact. Counting colliding unordered pairs per outcome tuple gives the C(k,2) charge, and tuples with a triple collision are counted at least three times, which yields strictness for k >= 3 and the equality classification."
+  },
+  "limitations": "Finite outcome type with decidable equality, as in #4464. The bound is the sharp unordered-pair charge but is not attained for k >= 3 when S > 0 (equality classification is part of the theorem); the exact non-injectivity probability, which depends on higher elementary symmetric sums of the point masses, is not computed. No adaptive or without-replacement sampling and no concrete scheme instantiation is claimed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-sampleiid-sharp-birthday-frontier.json",
+    "reproduce": "Run pnp check on this submission; source compiles against pinned VCVio@de1c84d6 (VCVio.OracleComp.ProbComp, VCVio.EvalDist.IndepProduct) with only propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulated and proved the sharp birthday frontier of pinned VCVio ProbComp.sampleIID (C(k,2) collision-mass charge, equality iff k <= 2 or mass zero, halved epsilon charge), closing the sharp-constant gap stated in credited #4464."
+  }
+}
