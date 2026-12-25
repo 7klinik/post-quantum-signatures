@@ -1,0 +1,100 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Validate addressed Merkle rows before hashing and recover the pinned HashSig fold in every lawful monad",
+  "claim": "AddressFold.result characterizes acceptance of arbitrary lists of (level, sibling index, digest) by a quotient cursor. Exactly the enumerations of the prescribed height with the canonical sibling coordinates pass. For each such enumeration, the subsequent left fold computes the native HashSig.OverPermutation.foldPath followed by wrapping its digest in some, with the same effects in any lawful monad. For all other lists the reader returns pure none before starting the fold.",
+  "novelty": "A sequential consumer gets its parent coordinate and payload order solely from each sibling address. It need not reread the leaf index during hashing. A separate structural pass carries the current quotient and checks all tags and the final length. The proof reconstructs a total sibling function from every accepted list and then reconciles the forward monadic loop with native recursive exponentiation and bit tests. This permits validating an addressed cache response in full before invoking a stateful hash device.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L115-L126",
+      "relationship": "Defines sibling order, parent addresses and callback effects."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L296-L299",
+      "relationship": "Concrete use of the native fold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2645",
+      "relationship": "Fin-indexed paths at permitted depths. Here rows are unchecked lists with explicit sibling coordinates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3029",
+      "relationship": "Option failure inside native folding. Here malformed rows are rejected before callbacks in arbitrary lawful monads."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4363",
+      "relationship": "Transports node actions across monads. This proves a different input representation within one monad."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3369",
+      "relationship": "Batch traversal chains EthLib paths. Here tags address individual siblings."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4588",
+      "relationship": "Wire framing without cache metadata."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4616",
+      "relationship": "Full tree construction with different traversal and inputs."
+    }
+  ],
+  "research_direction": "Implementation correctness of the authentication path fold used by leanXMSS verification",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/HashSignatures.lean#L115-L126",
+        "relationship": "Defines sibling order, parent addresses and callback effects.",
+        "title": "HashSig foldPath",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L296-L299",
+        "relationship": "Concrete use of the native fold.",
+        "title": "LeanXMSS treeFold",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2645",
+        "relationship": "Fin-indexed paths at permitted depths. Here rows are unchecked lists with explicit sibling coordinates.",
+        "title": "Formal: Dependently typed authentication-path folding for pinned leanXMSS",
+        "authors": [
+          "segzydamy"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3029",
+        "relationship": "Option failure inside native folding. Here malformed rows are rejected before callbacks in arbitrary lawful monads.",
+        "title": "HashSig foldPath exact failure spec: Option success iff intermediate chain, failure iff first failing level",
+        "authors": [
+          "lingjiu556-ui"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared the native fold specification and prior typed path, Option failure and monad transport results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/address-fold.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/address-fold.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented the quotient validator and sibling-driven fold and proved both directions of structural acceptance and the lawful-monad refinement."
+  },
+  "limitations": "The tags are internal cache metadata, not part of the signature wire format. Structural admission says nothing about digest contents. The caller supplies the intended height. The two passes require stable rows. No time improvement or cryptographic guarantee is claimed. Native leanXMSS (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A)."
+}
