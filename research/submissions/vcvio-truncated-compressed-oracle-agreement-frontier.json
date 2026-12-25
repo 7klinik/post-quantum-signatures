@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact truncated/compressed-oracle agreement frontier: agreement on size-at-most-n support iff n < t or |X| <= t (formal)",
+  "claim": "For the pinned VCVio@de1c84d6 compressed-oracle database register (Quantum.Database, Quantum.compressedOracle, Quantum.truncatedOracle = P_size^(t) cO P_size^(t) of ePrint 2025/2166 section 4.3, the QROM recording machinery behind hash-based signature security), with nontrivial answer type Y, one theorem proves the exact frontier: conjugation by the truncated oracle agrees with conjugation by the compressed oracle on every operator supported on databases with at most n nonempty cells (Quantum.DatabaseSupportedOn n) if and only if n < t or Fintype.card X <= t. The n < t direction is the upstream invisibility regime; the card X <= t case is the register-capacity degeneracy where the size projector is the identity. Necessity is sharp at the boundary n = t: when t <= n and t < |X|, a basis operator on a database with exactly t nonempty cells and an empty queried cell is moved by the compressed oracle to a database with t+1 nonempty cells with amplitude -(1/|Y|)*cellAmp Y != 0 (for a nonzero response shift), an entry the truncation kills, so the two conjugations differ already on that operator.",
+  "novelty": "Upstream proves only sufficiency: amplify_conj_truncatedOracle_eq assumes n < t, and jointPost_truncatedRuntime assumes q <= t; neither states necessity, the boundary behaviour at n = t, nor the register-capacity case card X <= t. This submission closes the frontier exactly: the hypothesis n < t in the pinned lemma is optimal for every nontrivial Y and every database register with more than t cells, with an explicit basis-operator witness at n = t, and the only escape is the capacity degeneracy. Duplicate sweep with control (checksum encoding returns merged #3796): truncatedOracle, sizeProjector, DatabaseSupportedOn, amplify_conj_truncatedOracle, truncatedRuntime and jointPost_truncatedRuntime all return zero PRs in this track.",
+  "prior_art": [
+    {
+      "reference": "VCVio@de1c84d6 VCVio/Quantum/Oracle/Compressed/Truncation.lean: truncatedOracle, sizeProjector, amplify_conj_truncatedOracle_eq, jointPost_truncatedRuntime",
+      "relationship": "Pinned baseline. amplify_conj_truncatedOracle_eq gives agreement under n < t (framed by a remainder); this submission proves the unframed agreement for all supported operators is equivalent to n < t or card X <= t, i.e. the pinned hypothesis is necessary outside capacity degeneracy."
+    },
+    {
+      "reference": "VCVio@de1c84d6 VCVio/Quantum/Oracle/Compressed/Size.lean: DatabaseSupportedOn, DatabaseSupportedOn.conj_compressedOracle, size_le_of_compressedOracle_apply_ne_zero",
+      "relationship": "Pinned support invariant used for the n < t direction; upstream bounds size growth by one per call but does not attain it. The necessity witness attains the +1 growth at the truncation boundary."
+    },
+    {
+      "reference": "VCVio@de1c84d6 VCVio/Quantum/Oracle/Compressed/Action.lean: compressedOracle_mulVec_single",
+      "relationship": "Pinned basis action used to compute the nonzero boundary amplitude -(1/|Y|)*cellAmp Y; no frontier statement upstream."
+    },
+    {
+      "reference": "post-quantum-signatures PR #4604 (open): compressed-oracle instability-zero label-stability frontier",
+      "relationship": "Nearest neighbour, distinct root: instability of a database labelling, not truncated-vs-compressed agreement; no shared statement or witness."
+    },
+    {
+      "reference": "post-quantum-signatures PR #3796 (merged, credited): checksum-encoding frontier",
+      "relationship": "Sweep control only; unrelated root (WOTS checksum incomparability), distinct from this QROM truncation frontier and from the open AXU key-size floor #4637."
+    }
+  ],
+  "research_direction": "Signature QROM compressed-oracle recording: exact truncation-invisibility frontier for the database-size projector",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Read pinned VCVio Quantum/Oracle/Compressed/Truncation.lean at de1c84d6: amplify_conj_truncatedOracle_eq and jointPost_truncatedRuntime assume n < t / q <= t with no necessity or capacity case. Checked the boundary n = t against compressedOracle_mulVec_single: a size-t database with an empty cell has a nonzero amplitude to a size-(t+1) database for nontrivial Y, which P_size^(t) kills; and card X <= t makes P_size^(t) the identity. Sweep with checksum-encoding control (merged #3796) returned zero PRs for truncatedOracle/sizeProjector/DatabaseSupportedOn/truncatedRuntime."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-truncated-compressed-oracle-agreement-frontier.json",
+    "reproduce": "With pinned Policy v7 tools run pnp format on both JSON files, then pnp check research/submissions/vcvio-truncated-compressed-oracle-agreement-frontier.json --lean. Locally compiled with Lean 4.36.0 against the pinned VCVio@de1c84d6 Truncation closure built from pinned source (QuantumFoundations@5ecbeec2): exit 0, axioms [propext, Classical.choice, Quot.sound], no sorry/native_decide. Automation self-test on the single iff part: simp leaves unsolved goals, aesop times out (0/1 parts closed)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2d488ad69619dbd68061f8C7130F242387AA2c1b",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Agent-authored formalisation: identified the missing necessity/capacity frontier for the pinned truncated compressed oracle, constructed the boundary basis-operator witness, and proved the exact iff."
+  },
+  "limitations": "Classification of the pinned truncated/compressed oracle agreement only, for nontrivial Y: no unforgeability reduction, concrete parameter set, byte/hash/gas floor or 5-tuple claim is made, so the parameter-submission requirements do not apply. The framed (amplify) form and the runtime joint-post form are not restated; necessity for those forms at q = t+1 is not claimed."
+}
