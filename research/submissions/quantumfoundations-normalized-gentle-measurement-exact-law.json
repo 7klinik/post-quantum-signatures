@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Exact normalized gentle-measurement law: conditioned state fixed by the test, trace distance two-sided (formal)",
+  "claim": "Contribution.result, anchored directly on the pinned QuantumFoundations gentle-measurement projector (QuantumFoundations@5ecbeec2 Quantum.GentleMeasurement.Projector, Quantum.traceDist and Quantum.traceNormH -- the QROM disturbance tool for a likely projective test on a signer's quantum state), proves for every projector P, density matrix rho and failure budget epsilon with acceptance probability p = tr(P rho).re at least 1 - epsilon, as quantified conjuncts with a baseline-only root (only pinned declarations and core operations, no candidate definition in the statement), the exact normalized gentle-measurement law that upstream explicitly does not treat. The acceptance probability lies in [0, 1]. Whenever p > 0, the normalized post-measurement state P rho P / p is positive semidefinite of trace one, is fixed by the same sandwich P . P, and is accepted by P with probability exactly 1, so repeating the test cannot flip the outcome. Its trace distance from rho is two-sided: at least the exact failure probability 1 - p and at most sqrt(epsilon) + epsilon / 2. Acceptance is certain, p = 1, exactly when the sandwich already fixes rho. This is the reusable conditioned-state classification for QROM compressed-oracle and signing-oracle disturbance arguments, where the state after a likely test is the normalized state, not the subnormalized sandwich upstream bounds.",
+  "novelty": "Collision scout 2026-12-25 on MuncleUscles/post-quantum-signatures before building, plain anchor phrases over open, merged and closed PRs: 'gentle measurement' [closed #2982 exact two-sided subnormalized disturbance frontier, closed #3999 classical-instrument dephasing, closed #3023 fair-coin mixture entropy], 'normalized post-measurement' [], 'normalized gentle' [], 'post-measurement' [closed #3999, closed #4310 projective measurement outcomes, closed #4290 query budgets, closed #2982], 'traceNormH' [closed #4300 trace-distance distinguishing, closed #2982], slug absent from the research branch. Neighbouring results disclosed: closed #2982 (subnormalized disturbance e <= ||rho - P rho P||_1 <= 2 sqrt(e), vanishing iff sure acceptance, endpoints -- this record contains no subnormalized frontier conjunct; it classifies the normalized conditioned state itself: density, sandwich fixed point, repeat-test certainty, and the two-sided trace-distance law 1 - p <= D(rho, P rho P / p) <= sqrt(epsilon) + epsilon / 2, none of which #2982 states) and closed #4310 (distinct outcomes orthogonal, second measurement cannot flip the first, for the instrument outcomes -- here the fixed-point and certainty statements are for the normalized conditioned state of an arbitrary projector and density matrix, with the exact distance law). Upstream QuantumFoundations GentleMeasurement proves the subnormalized bound ||rho - P rho P||_1 <= 2 sqrt(epsilon) and states in its header that the normalized post-measurement state P rho P / tr(P rho) is not treated; it does not state the density, fixed-point, repeat-certainty or two-sided normalized distance law. No prior record classifies the normalized gentle-measurement state.",
+  "prior_art": [
+    {
+      "reference": "Pinned QuantumFoundations.GentleMeasurement (QuantumFoundations@5ecbeec2): Projector, gentle_measurement, trace_product_cs_bound, with Quantum.traceNormH / traceDist / effect_trace_le",
+      "relationship": "The projector, subnormalized gentle bound, Cauchy-Schwarz trace bound and trace distance are upstream, and the upstream header explicitly leaves the normalized post-measurement state untreated. This record proves the normalized state is a density fixed by the sandwich, is re-accepted with probability exactly 1, and satisfies the two-sided trace-distance law, none of which upstream states."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2982 (closed): QuantumFoundations gentle measurement exact two-sided disturbance frontier, vanishing iff sure acceptance",
+      "relationship": "Subnormalized disturbance frontier for the same pinned projector. This record contains none of those conjuncts; it classifies the normalized conditioned state and its exact two-sided trace distance instead."
+    },
+    {
+      "reference": "Winter 1999; Ogawa-Nagaoka 2007; Wilde, Quantum Information Theory, Lemma 9.4.1 (gentle measurement lemma)",
+      "relationship": "Classical literature for the subnormalized bound and the square-root disturbance scale. The formal contribution is the exact normalized-state classification over the pinned QuantumFoundations declarations."
+    }
+  ],
+  "research_direction": "Exact normalized gentle-measurement conditioned-state law over pinned QuantumFoundations",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Extension: the pinned projector, subnormalized gentle bound, decomposition, Cauchy-Schwarz trace bound, Helstrom effect bound and trace distance are upstream; the new steps are the acceptance-probability range from both sandwiches, the normalized density and sandwich fixed point, repeat-test certainty, the complementary-effect lower bound 1 - p on the normalized trace distance, the involution split of the normalized disturbance into the subnormalized term (bounded by the upstream decomposition argument at the exact failure probability) plus a renormalization term bounded by p via Cauchy-Schwarz, and the certain-acceptance iff via the upstream bound at epsilon = 0 and the spectral theorem. No candidate definition is introduced in the root statement; it references only pinned declarations.",
+    "sources": []
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/quantumfoundations-normalized-gentle-measurement-exact-law.json",
+    "reproduce": "pnp format + pnp check research/submissions/quantumfoundations-normalized-gentle-measurement-exact-law.json at the current protocol pin, then hosted preflight / hosted Lean in the Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x507Cb71FC9f2a5f2452FA34461587B8EAE10A408",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: normalized gentle-measurement classification, formalization, and duplicate check."
+  },
+  "limitations": "Classifies the normalized post-measurement state of the pinned QuantumFoundations projector measurement over every finite dimension, projector, density matrix and failure budget; the upper distance bound sqrt(epsilon) + epsilon / 2 is not claimed sharp (the literature sharp normalized bound is sqrt(epsilon) via purification/fidelity), and it does not prove unforgeability of any signature scheme or a QROM query bound by itself."
+}
