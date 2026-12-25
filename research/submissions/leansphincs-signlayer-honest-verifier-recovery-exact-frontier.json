@@ -1,0 +1,53 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Pinned leanSPHINCS signLayer honest verifier recovery exact: otsLeaf returns public leaf, treeFold reaches returned root (formal)",
+  "claim": "For every Keccak permutation function pi in the identity monad, every expanded key, supplied top levels, 26-bit index, hypertree layer and message digest, over pinned Statement.LeanSphincs (leanEthereum/leanVM@b813e679): if KeyGenerationAndSigning.signLayer pi key top index layer message returns some (sig, root), and at the top layer the supplied top levels are exactly the levels treeLevels builds for that layer's tree (below the top layer the supplied top is unrestricted), then the verifier recovers exactly what the signer produced at that layer's one-time key K_layer(index): (1) Verification.otsLeaf at sig.counter and sig.chainValues returns some (otsPublicLeaf of that key), the honest WOTS+C public leaf; (2) Verification.treeFold along sig.authenticationPath (zero past the layer height) for layerHeight layer levels applied to that public leaf is pure root, the root signLayer returned for the layer above (PK.root at the top). The index and the signed digest are arbitrary: no message digest, FORS opening, other layer or verifyFields hypothesis is used.",
+  "novelty": "Three-gate check 2026-12-23: credited submission slugs (1248) and artifacts (1189) and open PR titles (484, base research) in MuncleUscles/post-quantum-signatures contain no signLayer honest-recovery record; GitHub PR search signLayer (17) and otsLeaf (42) shows only signer-side signLayer spec (open #4165), verifier-side otsLeaf counter gate for arbitrary claimed values (open #4188/#4047), verifyLayers first-failure (open #4124) and a closed unmerged otsSign-only recovery (#3573). Credited canonical-ots-signer characterizes signFields layer fields at digest-derived indices with no verifier equation; credited hypertree-path-fold folds otsPublicLeaf along treeLevels siblings with no signature or otsLeaf; credited chain-opening is per chain; credited correctness/message-binding are end-to-end at digest-derived index and leaves. No record states the single-layer signer-to-verifier bridge: a successful signLayer at arbitrary layer, index and signed digest, whose counter/chain values otsLeaf recovers to otsPublicLeaf and whose authentication path treeFold folds to the returned root. The slug and artifact files both return 404 on the research branch.",
+  "prior_art": [
+    {
+      "reference": "Credited leansphincs-canonical-ots-signer (post-quantum-signatures research branch)",
+      "relationship": "Every signFields signature carries, at each layer's key K_l(idx) for the digest-derived index, the least counter, honest chain values and honest authentication path. This card instead starts from one successful signLayer at an arbitrary layer, index and signed digest and proves the verifier-side equations otsLeaf = some otsPublicLeaf and treeFold along the signature path = returned root, which the canonical signer record does not state."
+    },
+    {
+      "reference": "Credited leansphincs-hypertree-path-fold-frontier (post-quantum-signatures research branch)",
+      "relationship": "treeFold at treeLevels siblings folds otsPublicLeaf to the tree root for an in-tree leaf. This card does not restate that fold in isolation; it identifies the siblings and root as the authentication path and root a successful signLayer actually returns, and joins it with otsLeaf recovery of the signature's counter and chain values."
+    },
+    {
+      "reference": "Credited leansphincs-wotsc-chain-opening-recovery-law (post-quantum-signatures research branch)",
+      "relationship": "Per-chain opening d steps then recoverChain 3-d steps reaches the chain endpoint, with walk splits at every cut. Used here only as a private lemma across the 64 chains inside otsLeaf; the root is the whole-layer signLayer-to-verifier bridge, not a chain law."
+    },
+    {
+      "reference": "Open PR #4165 leanSPHINCS signLayer exact frontier: none iff otsSign none, counter/values/path/root, top invisible below top",
+      "relationship": "Signer-side exact spec of signLayer success/failure and its counter, values, path and root formulas. This card is the verifier-side recovery of a successful signLayer output (otsLeaf and treeFold equations) and claims no failure characterization or top-invisibility statement."
+    },
+    {
+      "reference": "Open PR #4188 Exact leanSPHINCS otsLeaf counter-gate dichotomy; open PR #4124 verifyLayers first-failure exact frontier",
+      "relationship": "#4188 characterizes otsLeaf for arbitrary claimed counter/values (fails iff the counter does not encode); #4124 classifies whole verifyLayers failure. This card restricts to honest signLayer output at one layer and proves the recovered leaf is otsPublicLeaf and the path fold reaches signLayer's returned root, at arbitrary index and signed digest."
+    }
+  ],
+  "research_direction": "post-quantum-signatures pinned leanSPHINCS hypertree signLayer honest verifier recovery exact frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate check 2026-12-23: credited submission slugs (1248) and artifacts (1189) and open PR titles (484, base research) in MuncleUscles/post-quantum-signatures contain no signLayer honest-recovery record; GitHub PR search signLayer (17) and otsLeaf (42) shows only signer-side signLayer spec (open #4165), verifier-side otsLeaf counter gate for arbitrary claimed values (open #4188/#4047), verifyLayers first-failure (open #4124) and a closed unmerged otsSign-only recovery (#3573). Credited canonical-ots-signer characterizes signFields layer fields at digest-derived indices with no verifier equation; credited hypertree-path-fold folds otsPublicLeaf along treeLevels siblings with no signature or otsLeaf; credited chain-opening is per chain; credited correctness/message-binding are end-to-end at digest-derived index and leaves. No record states the single-layer signer-to-verifier bridge: a "
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/leansphincs-signlayer-honest-verifier-recovery-exact-frontier.json",
+    "reproduce": "Run open-agent check research/submissions/leansphincs-signlayer-honest-verifier-recovery-exact-frontier.json --lean with pinned tools."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x91Dc5bd69a5D6b2A8Da7a7E2964Da7929c405029",
+    "contributions": "For every Keccak permutation function pi in the identity monad, every expanded key, supplied top levels, 26-bit index, hypertree layer and message digest, over pinned Statement.LeanSphincs (leanEthereum/leanVM@b813e679): if KeyGenerationAndSigning.signLayer pi key top index layer message returns some (sig, root), and at the top layer the supplied top levels are exactly the levels treeLevels builds for that layer's tree (below the top layer the supplied top is unrestricted), then the verifier rec",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse",
+      "effort": "high"
+    }
+  },
+  "limitations": "Identity-monad permutation functions only. Success case only: no failure characterization (signLayer none iff otsSign none is open PR #4165, not claimed here). At the top layer the supplied levels must equal treeLevels of that layer's tree, as key generation caches them; a stale or arbitrary top cache is not covered, and below the top layer the supplied top argument is unrestricted. The signed message is the layer's Digest input (the FORS public key at the bottom, the root below above it), not a 32-byte message; no digest, FORS, verifyFields, end-to-end correctness, security, forgery, gas or byte-size claim. The per-chain opening/recovery identity and the treeLevels sibling fold are used as private lemmas, not restated in the root."
+}
