@@ -1,0 +1,88 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Grinding-biased multiproof helpers: exact minimal-helper count of a partial stride progression (formal)",
+  "claim": "PROVED IN THIS SUBMISSION: The exact minimal-helper count of a grinding-biased multiproof selection, plus the grind bias itself. A signer grinds leaf indices, accepting only leaves x with x % 2^j = r (one in 2^j leaves pass the grind filter), and takes q of them in order, so the accepted set is the partial stride progression S = {s + i * 2^j : i < q} with s % 2^j = r. GrindingMultiproof.result proves, for 0 < q, j <= h and s + (q-1) * 2^j < 2^h: (1) |helpers(S)| = q * j + (h - j) + pc (s / 2^j) - pc (s / 2^j + q - 1), where helpers are EthLib's `helpers` (Multiproof.lean: 'the siblings of the path nodes that are not path nodes themselves'), i.e. the raw sibling union minus the ancestors, and pc is the binary popcount. The proof splits the helper set by level: below level j every leaf contributes a distinct helper (q per level, no sharing, since the stride step 2^(j-k) is even, so the XOR-1 flip changes parity while ancestors keep it); at level j + t the quotient indices form the interval [a/2^t, (a+q-1)/2^t] with a = s / 2^j, and the helpers are exactly the two interval endpoints whose sibling flips out of the interval (left iff odd, right iff even). (2) Exactly 2 ^ (h - j) of the 2 ^ h leaves pass the grind filter x % 2^j = s % 2^j. Instances (Python-verified, stated in prose): h = 10, j = 3, s = 5, q = 7 gives 26 helpers and 128 of 1024 leaves passing; h = 32, j = 5, s = 100, q = 13 gives 90 helpers and 134217728 of 2^32 leaves passing. Consistency check: the full-class special case h = 20, j = 10, s = 3, q = 1024 gives exactly 10240 helpers, the number open PR #1888 states for that corner. This answers the stated gap in credited PR #2410, whose limitations say verbatim: 'it does not model grinding-biased or correlated-but-nonconsecutive selection, hypertree layering, or reuse of a cached path across batches (#1309).' Context (XMSS multiproofs): this is a counting law over the pinned EthLib pathTo/Position.sibling positions; it counts minimal shared sibling positions, not hash/compression costs, bytes, or gas, as in #2410.",
+  "novelty": "No prior merged or open PR proves the minimal-helper count of a partial stride progression. Credited PR #2410 proves the exact union size for CONSECUTIVE leaves [s, s+q) and states verbatim in its limitations that 'it does not model grinding-biased or correlated-but-nonconsecutive selection' — this submission proves exactly that missing piece for the grinding-biased selection S = {s + i * 2^j : i < q}: the exact minimal-helper count q * j + (h - j) + pc (s / 2^j) - pc (s / 2^j + q - 1), plus the grind bias 2 ^ (h - j) of 2 ^ h leaves passing. The neighbouring records are different objects: open PRs #1888 and #2547 claim ONLY the full residue class (q = 2^d leaves, height exactly k + d, start r < 2^k) with exactly k * 2^d helpers, and their limitations state verbatim 'Full residue class only ... non-power-of-two/partial progressions ... not claimed' — the partial law with arbitrary q, start and height is unclaimed and is proved here (the full-class instance is only a consistency check reproducing their number). Open PR #4611 proves how the helper set CHANGES when enlarging the opened set (gain/loss frontier), not a count for a stride selection. #1525 is the earlier record whose limitation ('Correlated, stateful-counter, or grinding-biased leaf selection is not modelled') #2410 cites. The result is not a parameter lift of #2410: #2410 prices consecutive intervals, while the q * j bottom term (every leaf contributing a distinct helper below the stride level) and the endpoint-parity analysis at upper levels have no analogue there, and the proof does not use #2410's formula.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#2410 (merged, credited, interval-auth-path-union-popcount-extremes)",
+      "relationship": "Supplies the stated gap this submission fills: its limitations say verbatim 'it does not model grinding-biased or correlated-but-nonconsecutive selection, hypertree layering, or reuse of a cached path across batches (#1309).' #2410 proves the exact union size for CONSECUTIVE leaves [s, s+q) plus sharp dyadic alignment extremes, with the same pinned EthLib pathTo/Position.sibling positions and the same pc abbreviation; this submission proves the grinding-biased selection half, with new machinery (level split, q * j bottom term, endpoint-parity analysis). #2410's formula is prior art only; the proof does not use it."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#1888 (open, xmss-strided-residue-class-multiproof-exact-size-law)",
+      "relationship": "Claims ONLY the full residue class: power-of-two stride 2^k, m = 2^d leaves, perfect height-(k+d) tree, exactly k * m helpers, with limitations verbatim 'Full residue class only ... non-power-of-two/partial progressions and unaligned ranges (PR #1730 popcount) not claimed'. This submission proves the general partial law for arbitrary q, start s and height h; the full-class instance is only a consistency check (h = 20, j = 10, s = 3, q = 1024 reproduces exactly 10240 helpers). Cited to state the boundary crisply."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#2547 (open, xmss-strided-residue-multiproof-leanxmss-height32-helper-bytes)",
+      "relationship": "Same object as #1888 (full residue class, exactly k * 2^d helpers) plus the height-32 leanXMSS byte form 32 * (k * 2^d) helper bytes; its limitations likewise state 'Full residue class only ... non-power-of-two/partial progressions and unaligned ranges not claimed'. Different object from this submission's general partial law; cited to state the boundary."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#4611 (open, ethlib-merkle-helpers-gain-loss-exact-frontier)",
+      "relationship": "Proves how the helper set CHANGES when enlarging the opened set (loss = helpers that become ancestors of newly opened nodes; gain classification; one opening loses at most 1 helper), anchored on pinned EthLib.Cryptography.Merkle.helpers. A different object (a gain/loss frontier, not a count for a stride selection); cited as the neighbouring helpers record and as precedent that the verifier carries the pinned helpers definitions."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#1525 (merged, credited)",
+      "relationship": "The earlier record whose limitation #2410 cites: 'Correlated, stateful-counter, or grinding-biased leaf selection is not modelled'. This submission models the grinding-biased selection half. Different object (the cited limitation, not the proved law)."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#1730 (merged, credited, canonical range-proof cover)",
+      "relationship": "Proves the smaller canonical range-proof cover of consecutive leaves; #2410's limitations distinguish its union count from #1730's cover, and #1888's limitations cite #1730's popcount for unaligned ranges. A different object (range-proof cover, not a stride-selection helper count); cited as a neighbouring multiproof record."
+    },
+    {
+      "reference": "MuncleUscles/post-quantum-signatures#1309 (merged, credited)",
+      "relationship": "Cited in #2410's limitations alongside the gap this submission fills ('reuse of a cached path across batches (#1309)'); that reuse half is NOT claimed here, only the grinding-biased selection half. A different object; cited to delimit the claim."
+    }
+  ],
+  "research_direction": "Exact minimal-helper pricing of grinding-biased stride multiproof selections",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2410",
+        "title": "Interval auth-path union popcount extremes: exact union size for consecutive leaves, sharp dyadic alignment extremes (formal)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Supplies the stated gap this submission fills: its limitations say verbatim 'it does not model grinding-biased or correlated-but-nonconsecutive selection, hypertree layering, or reuse of a cached path across batches (#1309).' This submission proves the grinding-biased selection half, reusing its pinned EthLib pathTo/Position.sibling model and pc abbreviation; #2410's formula is prior art only and is not used in the proof.",
+        "priority_evidence": "Credited PR #2410, merged."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1888",
+        "title": "XMSS strided residue-class multiproof exact size law: every 2^k-th leaf carries exactly k*m helper nodes, m times a contiguous block (formal)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "The open full-residue-class record whose boundary this submission states crisply: it claims only the full class (q = 2^d, height k + d) with exactly k * 2^d helpers, and its limitations exclude partial progressions. This submission proves the general partial law; the full-class instance (h = 20, j = 10, s = 3, q = 1024 gives exactly 10240 helpers) is only a consistency check reproducing its number.",
+        "priority_evidence": "Open PR #1888, created Dec 14, 2026."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/2547",
+        "title": "XMSS strided residue-class multiproof exact helper count k*2^d, height-32 leanXMSS and 32-byte helper-node form (formal)",
+        "authors": [
+          "MuncleUscles/post-quantum-signatures contributors"
+        ],
+        "relationship": "Same full-residue-class object as #1888 plus the height-32 leanXMSS byte form; its limitations likewise exclude partial progressions. Cited to state the boundary of this submission's general partial law.",
+        "priority_evidence": "Open PR #2547, created Dec 16, 2026."
+      }
+    ],
+    "discovery_basis": "Dec 25 rework scout (rank P1, A-P3): credited PR #2410's limitations state verbatim 'it does not model grinding-biased or correlated-but-nonconsecutive selection'. Python math check first (math_check.py): 5,856 exhaustive cases (h <= 7) + 3,000 random draws (h <= 32), 7,680 total cases, 0 fails (helper formula, per-level structure, raw-union cross-check vs #2410's formula on the quotient interval, U-H = 2(q-1), acceptance count, full-class reproduction of #1888/#2547, contiguous-block cross-check). Crowding re-verified live Dec 25 ~12:20 WIB by content, not titles: 'grinding-biased' 0 slug hits, 'nonconsecutive' 0 open PRs, 'correlated-but-nonconsecutive' 0 hits; open #1888/#2547 found (full residue class only, partial progressions explicitly excluded) and open #4611 found (gain/loss frontier, different object). Checked locally with Lean 4.36.0 + pinned Mathlib fc4f59e5 (axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide; compiles clean at 2M heartbeats, the verifier's limit; local statement-closure diagnostic: root statement constants include EthLib.Cryptography.Merkle.Position, BUNDLE = 0 candidate-namespace constants, pp.all statement 6,970 B, well under the 32,768 B canonical limit)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/grinding-stride-multiproof-helpers.json",
+    "reproduce": "Hosted verification: pnp preflight PR_NUMBER --wait (Open-Mathematics-Check, 6-checker Lean 4.36.0). Local format check: pnp check research/submissions/grinding-stride-multiproof-helpers.json. Local kernel check: Lean 4.36.0 + Mathlib fc4f59e5 on the artifact source passes at 2M heartbeats with axioms propext, Classical.choice, Quot.sound only; no sorry, no native_decide. Python model check: math_check.py, 7,680 total cases, 0 fails."
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "harness": "muse",
+      "model": "muse-spark"
+    },
+    "contributions": "AI-assisted (Muse Spark via Muse harness, directed by the wallet owner): Dec 25 rework scout finding the stated gap in credited PR #2410 (rank P1); live crowding re-verification by content finding open #1888/#2547 (full residue class only) and #4611 (gain/loss frontier); Python math check establishing the helper formula, per-level structure and acceptance count numerically before the Lean proof (5,856 exhaustive + 3,000 random cases, 0 fails); Lean proof of the exact minimal-helper count and the grind bias, with the root stated inline over the pinned EthLib definitions (BUNDLE = 0).",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x9480bb0Dc7aAe5b13B239132105083481eE94f8C"
+  },
+  "limitations": "Partial stride progressions only: power-of-two stride 2^j, q leaves taken in order from a start s with s % 2^j = r, in one height-h tree; it does not model hypertree layering or reuse of a cached path across batches, the other two gaps in #2410's limitations. Helpers are minimal shared sibling positions under the pinned pathTo/Position.sibling positions, not hash/compression costs, bytes, or gas. The full-residue-class instance is a consistency check only: open PRs #1888/#2547 claim that corner (exactly k * 2^d helpers for q = 2^d, height k + d), and this submission does not re-claim it. The acceptance conjunct counts leaves passing the grind filter, not the cost of finding them (no grinding-time or negative-binomial analysis). The instance numbers are Python-verified and stated in prose only, not as Lean decide theorems. The root is stated over the pinned EthLib Merkle Position type; the core laws are proved once for all heights and applied at p.level."
+}
