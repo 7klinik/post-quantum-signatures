@@ -1,0 +1,79 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "When out-of-order leanXMSS trial batches can return the exact native signing result",
+  "claim": "Dispatch.result proves a completion rule for arbitrary partial lists of trial indices grouped by worker. Each worker reduces native Codeword.decode successes to a minimum capped by the budget n. The coordinator reduces those minima to t. It returns the exact native otsSignFrom result from trial zero, including the randomizer and all chain values or exhaustion, iff every trial below t is present. It reports pending iff a lower index is missing. The theorem also characterizes all lower bounds on t. A successful window needs no completed suffix. With no in-budget hit the rule requires full coverage.",
+  "novelty": "The serial first-hit and contiguous split laws do not give a readiness rule for overlapping, unordered and unfinished worker lists. The collector evaluates native digest predicates by index and obtains chain values with a single-trial call only for the chosen index. A fold invariant covers empty workers, duplicated work and out-of-budget indices. A separate induction connects a covered prefix and selected hit to the whole native call. No ordered partition or supplied winner is assumed.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L346-L367",
+      "relationship": "Native trial loop and requirement to take the least admissible trial."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3099",
+      "relationship": "Serial first hit. The Id bind and delta reductions in step adapt the proof technique from this work."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1189",
+      "relationship": "Serial split and attempt bounds. Here arbitrary unfinished worker lists need only cover the prefix below the reduced candidate."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1546",
+      "relationship": "Parallel race probabilities. Here completion is deterministic for a given worker state."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3216",
+      "relationship": "Assembly after OTS. This result instead keeps the OTS output unchanged under partial worker schedules."
+    }
+  ],
+  "research_direction": "Implementation correctness for the least admissible trial in leanXMSS Ots.sign",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e679/formal/Statement/LeanXmss.lean#L346-L367",
+        "relationship": "Native trial loop and requirement to take the least admissible trial.",
+        "title": "LeanXMSS Ots.sign",
+        "authors": [
+          "LeanVM contributors"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3099",
+        "relationship": "Serial first hit. The Id bind and delta reductions in step adapt the proof technique from this work.",
+        "title": "Pinned leanXMSS otsSignFrom first-hit frontier: failure iff whole window fails, least hit wins, sharp budget, monotone success (formal)",
+        "authors": [
+          "Renktkt"
+        ],
+        "priority_evidence": "Public before submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/1189",
+        "relationship": "Serial split and attempt bounds. Here arbitrary unfinished worker lists need only cover the prefix below the reduced candidate.",
+        "title": "Exact signing-retry lifecycle for pinned leanXMSS and leanSPHINCS: least valid trial, failure iff, split law and sharp attempt bound (formal)",
+        "authors": [
+          "Evernode1"
+        ],
+        "priority_evidence": "Public before submission."
+      }
+    ],
+    "discovery_basis": "Compared native least-trial semantics with the serial first-hit, retry split and parallel race results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/trial-dispatch.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/trial-dispatch.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x089aE2d7EFD134A5d5a41A334435A28A35D43DE3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex"
+    },
+    "contributions": "Codex for kirilaa implemented and proved the two-stage reduction, completion criterion and native output equality. The native unfolding argument follows the pattern in #3099."
+  },
+  "limitations": "This is pure functional equivalence under Id. Lists identify completed trials whose predicates are recomputed faithfully. No external worker trust, runtime, memory bound or speedup is claimed. Pending characterizes this collector, not every possible implementation. The theorem concerns the OTS component only. The leanXMSS tuple (sig_bytes, verifier_hashes, eip7623_total_gas, signing_hashes, q_s) is (1556, N/A, N/A, N/A, N/A) per signature. No FORS predicate or signing budget at 2^16 or 2^20 is assumed."
+}
