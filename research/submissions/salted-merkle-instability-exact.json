@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "Domain-separated salted Merkle extraction instability is exactly min(1, min(2s+1, 2^d)/|Y|): VCVio's (2s+1)/|Y| is attained, then capped at 2^d/|Y| (formal)",
+  "claim": "SELECTED THEOREM SaltedInstabilityExact.result (Lean 4.36.0, imports [VCVio.CryptoFoundations.MerkleTree.Salted.Commutativity], no dependencies). Setting of pinned VCVio's instability_onlineLabel_le: salted Merkle multi-extraction multiExtract enc d (CDHZ MTMultiExtract) over a query encoding enc, finite X, finite nonempty Y with uniform answers, finite nonempty linearly ordered Msg and Salt. Hypothesis: node and leaf inputs are domain separated, enc.node () c ≠ enc.leaf () p. (A) For every tuple tic with distinct indices, every fixed family Dfix, oracle j and position i of tic at oracle j, with depth d_i = d (Fin.castLE _ i): Database.instability (onlineLabel (multiExtract enc d) ![tic] Dfix j) (s + 1) = min 1 (min (2s+1) (2^d_i) / |Y|), for every |Y|. So upstream's bound min(1, (2s+1)/|Y|) is attained exactly for s < 2^(d_i - 1), and for larger s the true value is the query-independent cap min(1, 2^d_i/|Y|). (B) comBoundError (multiExtract enc d) s = 24 * ⨆ p, min 1 (min (2s+1) (2^(d p)) / |Y|): the instability part of the P2 commutation error is determined exactly. Supporting lemmas: card_changes_le_pow (at most 2^d changing answers), intT_sub_changes / leafT_sub_changes (every label at an internal, resp. leaf, position changes under the least fresh input), tw_ne, node_reach / leaf_reach (heap tables reaching min(2s+1,|Y|), resp. min(2^d,|Y|), distinct labels), exists_db, ol_eq_iff. Axioms: propext, Classical.choice, Quot.sound.",
+  "novelty": "Closes the gap in pinned VCVio Salted/Instability.lean (de1c84d6), which proves only the upper bound: \"a fresh answer can change the online label only at its unique root for the selected oracle or at a half-preimage. Thus databases with at most `s` entries have instability at most `min (1, (2s + 1) / |Y|)`\". New argument: role and position, not counting. Extraction rebuilds the whole perfect tree, resolving internal labels by least node preimage and leaf labels by least leaf preimage. A fresh node-role point can change only the labels at internal positions (at most 2^d - 1), a leaf-role point only the leaf labels (2^d): this new 2^d bound is independent of s, so upstream's (2s+1)/|Y| is loose whenever 2^d < min(2s+1, |Y|), and the P2 term is 24·min(1, 2^d/|Y|) whatever the query count. Attainment: the least node (resp. leaf) input overrides every label's resolution, and a changed resolution at a reached label changes the tree or a payload. Heap tables (cells (g(2v+1), g(2v+2 mod m)) -> g(v), resp. (g(2v), g(2v+1 mod m)) -> g(v)) put min(2s+1,|Y|) labels at internal positions, resp. min(2^d,|Y|) labels at the leaves with only 2^(d-1) cells, by reusing labels along paths. Differs from #3141 (half-preimage set saturation, a count with no extraction or probability) and from our open #4481 (classical one-path flip of Instability.lean, shown loose there; this is the quantum salted online label, shown exact). Search 2026-12-24, all PR states: no PR cites instability_onlineLabel, onlineLabel, multiExtract or comBoundError.",
+  "limitations": "(1) The exact value assumes domain-separated node and leaf inputs (as for tagged inputs X = (Y × Y) ⊕ (Msg × Salt)), which QueryEncoding does not require: its docstring says the two ranges may overlap. If one oracle input is both a node and a leaf input, it can change internal and leaf labels at once (e.g. 3 > 2^d for d = s = 1); that general value is left open, and only upstream's bound applies. (2) Msg and Salt are assumed nonempty. Without leaf inputs the leaf-role case is void, and the exact value is not determined here. (3) The label is the singleton tuple ![tic], as in comBoundError. The list form of Quantum/VC/Merkle/Online.lean (n + 2s) is not treated. (4) (B) determines only the supremum inside comBoundError. Whether the commutator inequality comBound_compressedVCOracle that consumes it is tight, and the cap 4 in comErrorBound, are not addressed. (5) The value is a worst case over databases. The attaining tables are explicit heap-shaped node tables, not databases an adversary is shown to reach.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6a9/VCVio/CryptoFoundations/MerkleTree/Salted/Instability.lean",
+      "relationship": "Pinned upstream file. Its instability_onlineLabel_le (via card_onlineLabel_changes_le, used here for the 2s+1 part) is the bound shown exact here."
+    },
+    {
+      "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6a9/VCVio/CryptoFoundations/MerkleTree/Salted/Commutativity.lean",
+      "relationship": "Pinned upstream consumer: comBoundError_le gives 24·min(1,(2s+1)/|Y|), and comErrorBound = min(4, 24·min(1,(2s+1)/|Y|)). Part (B) gives the exact value of the supremum in comBoundError."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/3141",
+      "relationship": "Credited: VCVio Merkle half-preimage set saturation (two child labels per supported input iff complete decoding, distinct halves, no label reuse). A statement about the set upstream counts, with no extraction or probability. Here, which half-preimages change the extraction depends on role, tree position and least-preimage resolution, and label reuse is what reaches the 2^d cap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/post-quantum-signatures/pull/4481",
+      "relationship": "Our open record on the classical Merkle flip of MerkleTree/Instability.lean (one authentication path, value 1/|Y|, upstream loose). This record is about a different object (the quantum salted online label of the CDHZ extractor) and shows the upstream bound exact rather than loose."
+    },
+    {
+      "reference": "A. Chiesa, Z. Di, Z. Hu, Y. Zheng, How to Prove Post-Quantum Security for Succinct Non-Interactive Reductions, ePrint 2025/2166, Definition 5.3, Lemma 8.8, Lemma 9.2",
+      "relationship": "Defines the instability and proves the (2s+1)/|Y| bound that VCVio formalizes. The matching lower bound and the 2^d cap are new here."
+    }
+  ],
+  "research_direction": "Exact constants of the QROM extraction error for salted Merkle vector commitments in hash-based signatures",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCV-io/blob/de1c84d6a9/VCVio/CryptoFoundations/MerkleTree/Salted/Instability.lean",
+        "title": "VCVio MerkleTree/Salted/Instability.lean: online instability of salted Merkle extraction",
+        "authors": [
+          "Quang Dao"
+        ],
+        "relationship": "Upstream bound whose exactness is settled here, and source of all definitions in the statement.",
+        "priority_evidence": "VCVio commit de1c84d6 (pinned in Policy v7). Its only later change upstream is VCV-io #1619 (proof shortening, same bound)."
+      }
+    ],
+    "discovery_basis": "Read Database.instability / instability_eq_iSup (Quantum/Oracle/Compressed/Instability.lean) and extract / treeWith / resolvePair at the pin, then checked the conjectured value min(2s+1, 2^d) by exhaustive search on small trees (d <= 3, s <= 3, |Y| <= 4), including |Y| below the count."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/salted-merkle-instability-exact.json",
+    "reproduce": "Run the pinned full Lean verifier (Policy v7 image ba418ed1, protocol da044c0f) on research/artifacts/salted-merkle-instability-exact.json, root SaltedInstabilityExact.result, imports [VCVio.CryptoFoundations.MerkleTree.Salted.Commutativity], no dependencies. #print axioms gives propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x215BF2d21A85010E3C2Fa20ca50E45dF476993CC",
+    "contributions": "AI-assisted (Claude, Anthropic) gap analysis, Lean formalization and verification; human-directed submission.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  }
+}
