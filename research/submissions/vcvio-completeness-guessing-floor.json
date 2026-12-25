@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "post-quantum-signatures",
+  "kind": "lemma",
+  "title": "VCVio completeness guessing floor: delta-complete scheme is guessable at (1-delta)/|S| in EUF-CMA, SUF-CMA and EUF-NMA, sharp (formal)",
+  "claim": "GuessFloor.result (Lean 4.36.0, Policy v7, imports VCVio.CryptoFoundations.SignatureAlg, SignatureAlg.WithPost and SampleableType.Basic of pinned VCVio@de1c84d6, no dependencies). For every message, public-key, secret-key and signature type with a finite sampleable signature space S, every scheme sig in the pinned SignatureAlg framework over the canonical runtime ProbCompRuntime.probComp, every message msg0 and every error delta, if sig is delta-complete in the pinned SignatureAlg.Complete sense then the zero-signing-query uniform-guess adversary wins each pinned experiment with probability at least (1-delta)/|S|: unforgeableAdvantage (EUF-CMA, run through the logged signing oracle, log empty), strongUnforgeableAdvantage (SUF-CMA) and eufNmaAdvantage (EUF-NMA) are all at least (1-delta)/|S|. The bundle also proves the exact accepting-mass spectrum of the guess advantage (keygen-average of the summed per-signature acceptance mass over |S|, guess_advantage_exact), the perfect-completeness corollary 1/|S| (result_perfect), and sharpness (floor_sharp): a perfectly complete one-signature scheme attains exactly 1/|S|, so no larger universal floor exists. Proof: at a fixed key pair the honest sign-then-verify acceptance mass is at most the sum over all signatures of the per-signature acceptance mass, since each term is nonnegative and the sign distribution is a subprobability; averaging over keygen gives completeness mass at most |S| times the uniform-guess mass, whose exact value is the averaged accepting mass divided by |S|. Check: source compiles clean against pinned VCVio with no output; #print axioms GuessFloor.result, guess_advantage_exact and floor_sharp list only propext, Classical.choice, Quot.sound.",
+  "novelty": "The pinned library defines SignatureAlg.Complete and the EUF-CMA/SUF-CMA/EUF-NMA advantages but proves no relation between completeness and any advantage: completeness is used only on the correctness side (e.g. hash-and-sign delta transport on this track). This bundle is the first completeness-to-advantage bridge in the pinned framework: completeness itself, with no security assumption and no signing query, forces the exact guessing floor (1-delta)/|S| simultaneously in all three pinned games, with the exact spectrum formula and a sharpness witness. It prices the signature-space size every hash-based scheme in this framework must pay for: EUF-CMA advantage below 2^-lambda needs |S| above roughly (1-delta) 2^lambda regardless of construction. Closest track work prices guessing inside specific constructions (GPV trapdoor sampler floor, key-leakage guess, seed guessing); none derives a floor from completeness for an arbitrary scheme in the pinned experiments.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/vcvio-hash-and-sign-complete-delta-exact-transport.json (merged on research)",
+      "relationship": "Transports SignatureAlg.Complete delta through the hash-and-sign construction with no loss. It is a correctness transport and states no advantage consequence; here completeness is converted into a lower bound on the pinned EUF-CMA, SUF-CMA and EUF-NMA advantages of an arbitrary scheme."
+    },
+    {
+      "reference": "PR #3968 VCVio GPV trapdoor guessing-probability floor exact (merged)",
+      "relationship": "Prices the guessing probability of one specific sampler (GPV trapdoorSample) inside one construction's bound. Here the guessed object is the signature itself, the scheme is arbitrary, and the floor comes from completeness, not from a sampler's min-entropy."
+    },
+    {
+      "reference": "research/submissions/key-leakage-suf-cma.json (merged on research)",
+      "relationship": "Bounds SUF-CMA loss from bounded key leakage in leanVM's random-permutation game, where guessing the leaked bits appears inside a reduction. Different game, different guessed object, and an upper bound on loss rather than a completeness-forced lower bound on advantage."
+    }
+  ],
+  "research_direction": "VCVio SignatureAlg completeness versus unforgeability: exact zero-query guessing floor and signature-space size pricing",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/Verified-zkEVM/VCVio/blob/de1c84d6/VCVio/CryptoFoundations/SignatureAlg.lean",
+        "title": "VCVio.CryptoFoundations.SignatureAlg",
+        "authors": [
+          "VCVio contributors"
+        ],
+        "priority_evidence": "The Policy v7 pin fixes VCVio@de1c84d6 before this contribution.",
+        "relationship": "Supplies SignatureAlg, Complete, PerfectlyComplete, the EUF-CMA/SUF-CMA/EUF-NMA experiments and advantages, and the logged signing oracle. The guessing adversary, floor, spectrum and sharpness witness are new."
+      }
+    ],
+    "discovery_basis": "Track sweep 2026-12-25: merged submissions and open PRs searched for completeness guessing, guessing floor, uniform guess signature, Complete with unforgeableAdvantage and guessAdv; no completeness-to-advantage floor found. Closest are hash-and-sign complete-delta transport (correctness only), GPV trapdoor guessing floor #3968 (specific sampler), key-leakage SUF-CMA (leakage reduction). Pinned VCVio source searched for Complete: no advantage consequence proved upstream."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/vcvio-completeness-guessing-floor.json",
+    "reproduce": "Run pnp check research/submissions/vcvio-completeness-guessing-floor.json --lean, or compile the artifact source with Lean 4.36 against pinned VCVio@de1c84d6 and Mathlib with the listed imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x95df815e80d6c6619549320A9Aaf7a336e23C273",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalised the completeness guessing floor bundle (zero-query uniform-guess adversaries for the three pinned games, experiment reductions through the logged signing oracle, accepting-mass averaging bound, exact spectrum formula, perfect-completeness corollary and sharpness witness)."
+  },
+  "limitations": "The floor is for the canonical runtime ProbCompRuntime.probComp and a finite sampleable signature space; it is a lower bound on advantage, not a security proof for any scheme, and it does not model signing-oracle queries, quantum adversaries or oracle-spec schemes beyond the ambient uniform randomness. The bound is weak when |S| is large, which is exactly the signature-size pricing it states."
+}
